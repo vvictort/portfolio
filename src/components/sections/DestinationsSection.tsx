@@ -32,9 +32,9 @@ function ProjectLinks({ proj }: { proj: Project }) {
           href={proj.github}
           target="_blank"
           rel="noreferrer"
-          className="flex-1 flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-sm py-3 text-sm font-mono tracking-wide transition-colors duration-300">
+          className="flex-1 flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-sm py-3 text-sm font-medium transition-colors duration-300">
           <FolderGit2 className="w-4 h-4" />
-          <span>REPO</span>
+          <span>Repo</span>
         </a>
       )}
       {proj.live && (
@@ -42,9 +42,9 @@ function ProjectLinks({ proj }: { proj: Project }) {
           href={proj.live}
           target="_blank"
           rel="noreferrer"
-          className="flex-1 flex items-center justify-center gap-2 bg-primary/10 hover:bg-primary/20 border border-primary/30 text-primary rounded-sm py-3 text-sm font-mono tracking-wide font-medium transition-colors duration-300">
+          className="flex-1 flex items-center justify-center gap-2 bg-primary/10 hover:bg-primary/20 border border-primary/30 text-primary rounded-sm py-3 text-sm font-medium transition-colors duration-300">
           <ExternalLink className="w-4 h-4" />
-          <span>LIVE</span>
+          <span>Live site</span>
         </a>
       )}
       {proj.devpost && (
@@ -52,9 +52,9 @@ function ProjectLinks({ proj }: { proj: Project }) {
           href={proj.devpost}
           target="_blank"
           rel="noreferrer"
-          className="flex-1 flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-sm py-3 text-sm font-mono tracking-wide transition-colors duration-300">
+          className="flex-1 flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-sm py-3 text-sm font-medium transition-colors duration-300">
           <ExternalLink className="w-4 h-4" />
-          <span>DEVPOST</span>
+          <span>Devpost</span>
         </a>
       )}
     </div>
@@ -65,8 +65,8 @@ function StatusBadge({ status }: { status: string }) {
   const landed = status === "LANDED";
   return (
     <div className="inline-flex self-start items-center gap-2 px-3 py-1.5 rounded-sm border border-white/10">
-      <span className={cn("w-1.5 h-1.5 rounded-full", landed ? "bg-green-500" : "bg-cyan-500")} />
-      <span className={cn("font-mono text-xs uppercase tracking-widest", landed ? "text-green-500" : "text-cyan-500")}>
+      <span className={cn("w-1.5 h-1.5 rounded-full", landed ? "bg-green-400" : "bg-sky-400")} />
+      <span className={cn("font-mono text-xs uppercase tracking-widest", landed ? "text-green-400" : "text-sky-400")}>
         {status}
       </span>
     </div>
@@ -112,7 +112,7 @@ export function DestinationsSection({ projects }: Props) {
           <h2 className="text-4xl md:text-5xl font-semibold tracking-tight text-white text-balance">Destinations</h2>
           <a
             href="https://github.com/vvictort"
-            className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors font-mono text-xs uppercase tracking-widest mt-2 md:mt-0">
+            className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors text-sm font-medium mt-2 md:mt-0">
             All flights on GitHub <ExternalLink className="w-4 h-4" />
           </a>
         </div>
@@ -135,7 +135,7 @@ export function DestinationsSection({ projects }: Props) {
                   GATE {proj.gate} · {proj.code}
                 </span>
                 <div className="flex items-center gap-2">
-                  <span className="text-zinc-400 font-mono text-xs uppercase tracking-widest border-b border-zinc-500/30 pb-0.5">
+                  <span className="text-zinc-400 font-mono text-xs uppercase tracking-widest">
                     {proj.context}
                   </span>
                 </div>
@@ -167,14 +167,14 @@ export function DestinationsSection({ projects }: Props) {
                       </span>
                     ))}
                     {all.length > 5 && (
-                      <span className="px-2.5 py-1 font-mono text-xs tracking-wide text-zinc-500">+{all.length - 5}</span>
+                      <span className="px-2.5 py-1 font-mono text-xs tracking-wide text-zinc-400">+{all.length - 5}</span>
                     )}
                   </div>
                 );
               })()}
 
               <div className="pt-6 border-t border-white/10 mt-auto flex flex-col gap-3">
-                <span className="font-mono text-[10px] uppercase tracking-widest text-zinc-500">
+                <span className="font-mono text-xs uppercase tracking-widest text-zinc-400">
                   Click card for flight details
                 </span>
                 <ProjectLinks proj={proj} />
@@ -218,7 +218,7 @@ export function DestinationsSection({ projects }: Props) {
             <p className="text-zinc-300 leading-relaxed text-pretty">{selected.summary}</p>
 
             <section className="flex flex-col gap-4">
-              <h4 className="font-mono text-xs uppercase tracking-widest text-zinc-500">What I did</h4>
+              <h4 className="font-mono text-xs uppercase tracking-widest text-zinc-400">What I did</h4>
               <ul className="flex flex-col gap-3">
                 {selected.contributions.map((c) => (
                   <li key={c} className="flex gap-3 text-zinc-300 text-sm leading-relaxed">
@@ -230,7 +230,7 @@ export function DestinationsSection({ projects }: Props) {
             </section>
 
             <section className="flex flex-col gap-4">
-              <h4 className="font-mono text-xs uppercase tracking-widest text-zinc-500">Tech stack</h4>
+              <h4 className="font-mono text-xs uppercase tracking-widest text-zinc-400">Tech stack</h4>
               <dl className="flex flex-col gap-3">
                 {Object.entries(selected.stack).map(([group, items]) => (
                   <div key={group} className="grid grid-cols-1 sm:grid-cols-[8rem_1fr] gap-2 sm:gap-4">

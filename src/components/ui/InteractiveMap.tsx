@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Plane, Zap } from "lucide-react";
+import { Plane } from "lucide-react";
 import {
   motion,
   AnimatePresence,
@@ -113,9 +113,9 @@ export function InteractiveMap() {
   const select = (i: number) => setActiveNodeIndex(Math.max(0, Math.min(nodes.length - 1, i)));
 
   return (
-    <div className="w-full flex flex-col md:flex-row gap-8 bg-[#050505] border border-white/10 rounded-3xl p-6 relative overflow-hidden shadow-xl group transform-gpu backface-hidden">
+    <div className="w-full flex flex-col md:flex-row gap-8 bg-[#050505] border border-white/10 rounded-sm p-4 md:p-6 relative overflow-hidden">
       {/* Map Area */}
-      <div className="flex-1 relative aspect-4/3 md:aspect-2/1 border border-white/5 bg-black/40 rounded-2xl overflow-hidden">
+      <div className="flex-1 relative aspect-4/3 md:aspect-2/1 border border-white/5 bg-black/40 rounded-sm overflow-hidden">
         <svg viewBox="0 0 1000 500" className="w-full h-full absolute inset-0" role="group" aria-label="Flight path">
           {/* Graticule */}
           <g stroke="rgba(255,255,255,0.04)" strokeWidth="1">
@@ -173,10 +173,9 @@ export function InteractiveMap() {
                   if (e.key === "ArrowRight") select(activeNodeIndex + 1);
                   if (e.key === "ArrowLeft") select(activeNodeIndex - 1);
                 }}>
-                <circle cx={stop.x} cy={stop.y} r={28} fill="transparent" />
-                {isDest && (
-                  <circle cx={stop.x} cy={stop.y} r={9} fill="none" stroke="#facc15" strokeWidth="1.5" className="animate-ping origin-center [transform-box:fill-box]" />
-                )}
+                {/* Large hit area: the SVG scales down to ~1/3 on phones. */}
+                <circle cx={stop.x} cy={stop.y} r={48} fill="transparent" />
+                {isDest && <circle cx={stop.x} cy={stop.y} r={14} fill="none" stroke="rgba(250,204,21,0.4)" strokeWidth="1" />}
                 <circle
                   cx={stop.x}
                   cy={stop.y}
@@ -185,21 +184,21 @@ export function InteractiveMap() {
                   strokeWidth="2"
                   className={cn(
                     "transition-all duration-500 group-focus-visible/node:stroke-white",
-                    isDest || visited ? "stroke-primary" : "stroke-zinc-600 group-hover/node:stroke-zinc-400",
+                    isDest || visited ? "stroke-primary" : "stroke-zinc-500 group-hover/node:stroke-zinc-300",
                   )}
                 />
-                <circle cx={stop.x} cy={stop.y} r={2} className={isDest ? "fill-black" : visited ? "fill-primary" : "fill-zinc-600"} />
+                <circle cx={stop.x} cy={stop.y} r={2} className={isDest ? "fill-black" : visited ? "fill-primary" : "fill-zinc-500"} />
                 <text
                   x={stop.x}
                   y={stop.y + 30}
                   textAnchor="middle"
                   className={cn(
-                    "font-mono text-[13px] font-bold tracking-[0.15em] uppercase transition-colors duration-500",
-                    isDest ? "fill-primary" : visited ? "fill-zinc-300" : "fill-zinc-600 group-hover/node:fill-zinc-400",
+                    "hidden md:block font-mono text-[18px] font-medium tracking-wider uppercase transition-colors duration-500",
+                    isDest ? "fill-primary" : visited ? "fill-zinc-200" : "fill-zinc-400 group-hover/node:fill-zinc-200",
                   )}>
                   {stop.code}
                 </text>
-                <text x={stop.x} y={stop.y + 46} textAnchor="middle" className="font-mono text-[10px] tracking-widest fill-zinc-600">
+                <text x={stop.x} y={stop.y + 52} textAnchor="middle" className="hidden md:block font-mono text-[18px] fill-zinc-400">
                   {i === 0 ? "ORIGIN" : nodes[i - 1].year}
                 </text>
               </g>
@@ -230,70 +229,72 @@ export function InteractiveMap() {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -20 }}
             transition={{ duration: 0.4 }}
-            className="flex flex-col h-full bg-black/55 border border-white/10 p-6 rounded-2xl">
+            className="flex flex-col h-full bg-black/55 border border-white/10 p-6 rounded-sm">
             <div className="flex justify-between items-center mb-6">
               <div className="flex flex-col">
-                <span className="text-[9px] font-mono text-zinc-500 tracking-[0.3em] uppercase mb-1">NAV LOG</span>
-                <span className="text-3xl font-mono font-bold text-primary">
+                <span className="text-xs font-mono text-zinc-400 tracking-widest uppercase mb-1">Nav log</span>
+                <span className="text-3xl font-mono font-medium text-primary">
                   {activeNode.year}
                 </span>
               </div>
               <div className="flex flex-col items-end">
-                <span className="text-[9px] font-mono text-zinc-500 tracking-widest mb-1 italic">EN ROUTE</span>
-                <div className="bg-primary/10 border border-primary/20 px-2.5 py-1 rounded-sm flex items-center gap-2">
-                  <Zap className="w-3 h-3 text-primary" />
-                  <span className="text-primary font-mono text-[10px] font-bold">GTE {activeNode.gate}</span>
-                </div>
+                <span className="text-xs font-mono text-zinc-400 tracking-widest uppercase mb-1">En route</span>
+                <span className="bg-primary/10 border border-primary/20 px-2.5 py-1 rounded-sm text-primary font-mono text-xs">
+                  GATE {activeNode.gate}
+                </span>
               </div>
             </div>
 
-            <div className="flex items-center gap-4 mb-8 bg-black/40 p-4 rounded-xl border border-white/5 relative overflow-hidden group/route">
+            <div className="flex items-center gap-4 mb-8 bg-black/40 p-4 rounded-sm border border-white/5 relative overflow-hidden">
               <div className="flex flex-col">
-                <span className="text-[8px] font-mono text-zinc-600">FROM</span>
-                <span className="text-xs font-mono font-bold text-zinc-400">{activeNode.origin}</span>
+                <span className="text-xs font-mono text-zinc-400">FROM</span>
+                <span className="text-sm font-mono text-zinc-300">{activeNode.origin}</span>
               </div>
               <div className="flex-1 relative h-4 flex items-center">
-                <div className="w-full h-px bg-zinc-800" />
+                <div className="w-full h-px bg-zinc-700" />
                 <motion.div className="absolute left-0 h-px w-full bg-primary/60 origin-left" style={{ scaleX: progress }} />
                 <motion.div className="absolute -translate-x-1/2" style={{ left: routeLeft }}>
                   <Plane className="w-3 h-3 text-primary rotate-45" />
                 </motion.div>
               </div>
               <div className="flex flex-col items-end">
-                <span className="text-[8px] font-mono text-zinc-600">TO</span>
-                <span className="text-xs font-mono font-bold text-white">{activeNode.dest}</span>
+                <span className="text-xs font-mono text-zinc-400">TO</span>
+                <span className="text-sm font-mono text-white">{activeNode.dest}</span>
               </div>
             </div>
 
             <div className="flex flex-col gap-3 flex-1">
-              <h3 className="text-lg font-mono font-bold text-white tracking-widest leading-tight uppercase">
-                {activeNode.title}
-              </h3>
-              <p className="text-zinc-400 font-mono text-xs leading-relaxed">{activeNode.desc}</p>
+              <h3 className="text-xl font-medium tracking-tight text-white leading-tight">{activeNode.title}</h3>
+              <p className="text-zinc-300 text-sm leading-relaxed">{activeNode.desc}</p>
             </div>
 
             <div className="mt-8 pt-6 border-t border-white/5 flex items-center justify-between">
               <div className="flex flex-col">
-                <span className="text-[8px] font-mono text-zinc-500 mb-1">AUTOPILOT</span>
+                <span className="text-xs font-mono text-zinc-400 tracking-widest mb-1">STATUS</span>
                 <span
                   className={cn(
-                    "font-mono text-[9px] font-bold tracking-[0.2em]",
-                    activeNode.status === "ACTIVE" ? "text-green-500" : "text-zinc-600",
+                    "font-mono text-xs tracking-widest",
+                    activeNode.status === "ACTIVE" ? "text-green-400" : "text-zinc-300",
                   )}>
                   {activeNode.status}
                 </span>
               </div>
-              <div className="flex gap-1.5">
+              <div className="flex">
                 {nodes.map((n, i) => (
                   <button
                     key={n.id}
+                    type="button"
                     onClick={() => select(i)}
                     aria-label={`Leg ${i + 1}: ${n.title}`}
-                    className={cn(
-                      "h-1.5 rounded-full transition-all duration-300",
-                      i === activeNodeIndex ? "w-5 bg-primary" : "w-1.5 bg-white/15 hover:bg-white/30",
-                    )}
-                  />
+                    aria-current={i === activeNodeIndex}
+                    className="group/leg h-8 px-1.5 flex items-center">
+                    <span
+                      className={cn(
+                        "h-1.5 rounded-full transition-all duration-300",
+                        i === activeNodeIndex ? "w-5 bg-primary" : "w-1.5 bg-white/20 group-hover/leg:bg-white/40",
+                      )}
+                    />
+                  </button>
                 ))}
               </div>
             </div>
