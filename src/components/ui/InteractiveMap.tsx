@@ -115,7 +115,7 @@ const terrain = hills.flatMap(([cx, cy, rx, ry, rot, rings, seed]) =>
   })),
 );
 
-const MONO_CHAR = 11.6; // advance of 16px JetBrains Mono at 0.12em tracking, in viewBox units
+const MONO_CHAR = 11.9; // advance of 16px JetBrains Mono at 0.14em tracking, in viewBox units
 
 export function InteractiveMap() {
   const [activeNodeIndex, setActiveNodeIndex] = useState(0);
@@ -230,7 +230,7 @@ export function InteractiveMap() {
                     x={tagX + 12}
                     y={stop.y + 5}
                     className={cn(
-                      "font-mono text-[16px] tracking-[0.12em] uppercase transition-colors duration-500",
+                      "font-mono text-[16px] tracking-[0.14em] uppercase transition-colors duration-500",
                       isDest ? "fill-black" : visited ? "fill-zinc-200" : "fill-zinc-400",
                     )}>
                     {label}
@@ -255,7 +255,7 @@ export function InteractiveMap() {
             />
             <g className="hidden md:block">
               <rect x={-28} y={-58} width={56} height={22} fill="#facc15" />
-              <text x={0} y={-42} textAnchor="middle" className="fill-black font-mono text-[16px] tracking-[0.12em]">
+              <text x={0} y={-42} textAnchor="middle" className="fill-black font-mono text-[16px] tracking-[0.14em]">
                 LOCK
               </text>
             </g>

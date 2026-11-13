@@ -118,7 +118,7 @@ function remColor(r: string): string {
   const t = r.trim();
   if (t === "DELAYED") return "#f87171";
   if (t === "BOARDING") return "#4ade80";
-  if (t === "CLOSED") return "#71717a";
+  if (t === "CLOSED") return "#a1a1aa"; // zinc-400: 6.6:1 on the #1c1c1c tile
   return "#e4e4e7";
 }
 
@@ -219,7 +219,7 @@ export const FlightBoard: React.FC = () => {
             <React.Fragment key={i}>
               <FlapField value={f.time} width={5} scramble={flip} delay={i * ROW_STAGGER_DELAY_MS} />
               <FlapField value={f.flight} width={6} wide scramble={flip} delay={i * ROW_STAGGER_DELAY_MS + 20} />
-              <FlapField value={f.iata} width={3} color="#facc15" scramble={flip} delay={i * ROW_STAGGER_DELAY_MS + 40} />
+              <FlapField value={f.iata} width={3} scramble={flip} delay={i * ROW_STAGGER_DELAY_MS + 40} />
               <FlapField value={f.destination} width={13} scramble={flip} delay={i * ROW_STAGGER_DELAY_MS + 60} />
               <FlapField value={f.gate} width={3} wide scramble={flip} delay={i * ROW_STAGGER_DELAY_MS + 80} />
               <FlapField value={f.remarks} width={8} wide color={remColor(f.remarks)} scramble={flip} delay={i * ROW_STAGGER_DELAY_MS + 100} />

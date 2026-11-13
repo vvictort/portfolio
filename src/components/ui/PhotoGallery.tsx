@@ -84,14 +84,14 @@ function PhotoCard({ photo, type, itemVars }: PhotoCardProps) {
                 type="button"
                 aria-label="Previous photo"
                 onClick={goToPrevious}
-                className="pointer-events-auto w-11 h-11 rounded-sm border border-white/10 bg-black/45 text-white/80 hover:text-primary hover:border-primary/40 transition-colors flex items-center justify-center">
+                className="pointer-events-auto w-11 h-11 rounded-sm border border-white/10 bg-black/45 text-white/80 hover:text-white hover:border-white/30 transition-colors flex items-center justify-center">
                 <ChevronLeft className="w-4 h-4" />
               </button>
               <button
                 type="button"
                 aria-label="Next photo"
                 onClick={goToNext}
-                className="pointer-events-auto w-11 h-11 rounded-sm border border-white/10 bg-black/45 text-white/80 hover:text-primary hover:border-primary/40 transition-colors flex items-center justify-center">
+                className="pointer-events-auto w-11 h-11 rounded-sm border border-white/10 bg-black/45 text-white/80 hover:text-white hover:border-white/30 transition-colors flex items-center justify-center">
                 <ChevronRight className="w-4 h-4" />
               </button>
             </div>
@@ -108,7 +108,7 @@ function PhotoCard({ photo, type, itemVars }: PhotoCardProps) {
                   <span
                     className={cn(
                       "w-1.5 h-1.5 rounded-full transition-colors",
-                      index === activeIndex ? "bg-primary" : "bg-white/25 group-hover/dot:bg-white/50",
+                      index === activeIndex ? "bg-white" : "bg-white/25 group-hover/dot:bg-white/50",
                     )}
                   />
                 </button>

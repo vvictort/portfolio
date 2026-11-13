@@ -259,7 +259,7 @@ export function ContactSection() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-x-4 md:gap-y-4">
               <div className={fieldSlotClassName}>
                 <label htmlFor="contact-name" className="block font-mono text-xs uppercase tracking-[0.14em] text-zinc-400 mb-2">
-                  Name <span className="text-primary" aria-hidden="true">*</span>
+                  Name <span className="text-zinc-500" aria-hidden="true">*</span>
                 </label>
                 <div className="relative group">
                   <input
@@ -284,7 +284,7 @@ export function ContactSection() {
               </div>
               <div className={fieldSlotClassName}>
                 <label htmlFor="contact-email" className="block font-mono text-xs uppercase tracking-[0.14em] text-zinc-400 mb-2">
-                  Email <span className="text-primary" aria-hidden="true">*</span>
+                  Email <span className="text-zinc-500" aria-hidden="true">*</span>
                 </label>
                 <div className="relative group">
                   <input
@@ -328,7 +328,7 @@ export function ContactSection() {
 
             <div className={fieldSlotClassName}>
               <label htmlFor="contact-message" className="block font-mono text-xs uppercase tracking-[0.14em] text-zinc-400 mb-2">
-                Message <span className="text-primary" aria-hidden="true">*</span>
+                Message <span className="text-zinc-500" aria-hidden="true">*</span>
               </label>
               <div className="relative group">
                 <textarea

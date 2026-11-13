@@ -67,7 +67,7 @@ export function JourneySection() {
         <motion.div
           variants={itemVars}
           className={deckPanel}>
-          <DeckBar title="Flight deck · VT2026 · Sector YVR" status="Live" />
+          <DeckBar title="Flight deck · VT2026 · Sector YVR" status="Live" tone="green" />
 
           <dl className="grid grid-cols-2 md:grid-cols-4 gap-px">
             {stats.map((s) => (

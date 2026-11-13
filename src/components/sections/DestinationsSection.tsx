@@ -210,7 +210,7 @@ export function DestinationsSection({ projects }: Props) {
               <ul className="flex flex-col gap-3">
                 {selected.contributions.map((c) => (
                   <li key={c} className="flex gap-3 text-zinc-300 text-sm leading-relaxed">
-                    <span className="mt-2 w-1 h-1 shrink-0 rounded-full bg-primary" />
+                    <span className="mt-2 w-1 h-1 shrink-0 rounded-full bg-white/40" />
                     {c}
                   </li>
                 ))}

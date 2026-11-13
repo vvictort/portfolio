@@ -177,7 +177,7 @@ export function Navigation() {
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}>
             <Plane className="w-4 h-4 rotate-45 text-primary group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform duration-300" />
-            <span className="font-mono text-sm tracking-[0.2em] text-white">VT</span>
+            <span className="font-mono text-sm tracking-[0.14em] text-white">VT</span>
           </motion.a>
 
           {/* Segmented tabs: the active section is a filled tab */}
@@ -195,7 +195,7 @@ export function Navigation() {
                   aria-current={isActive ? "location" : undefined}
                   onClick={(e) => handleNavClick(e, link.href)}
                   className={cn(
-                    "relative h-9 px-4 flex items-center rounded-[3px] font-mono text-xs tracking-wide transition-colors",
+                    "relative h-9 px-4 flex items-center rounded-[3px] font-mono text-xs tracking-[0.14em] uppercase transition-colors",
                     isActive ? "text-black" : "text-zinc-400 hover:text-white hover:bg-white/5",
                   )}>
                   {isActive && (
@@ -222,7 +222,7 @@ export function Navigation() {
             <span className="w-9 h-9 rounded-[3px] bg-primary text-black flex items-center justify-center">
               <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
             </span>
-            <span className="font-mono text-xs tracking-wide text-white">Get in touch</span>
+            <span className="text-sm font-medium text-white">Get in touch</span>
           </motion.a>
 
           {/* Mobile menu trigger */}
@@ -231,7 +231,7 @@ export function Navigation() {
             aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={isMobileMenuOpen}
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="pointer-events-auto md:hidden text-primary w-12 h-12 flex items-center justify-center rounded-sm border border-white/10 bg-black/55 backdrop-blur-md backdrop-saturate-150 hover:bg-white/10 transition-colors active:scale-95">
+            className="pointer-events-auto md:hidden text-white w-12 h-12 flex items-center justify-center rounded-sm border border-white/10 bg-black/55 backdrop-blur-md backdrop-saturate-150 hover:bg-white/10 transition-colors active:scale-95">
             {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
@@ -283,20 +283,20 @@ export function Navigation() {
                       className={cn(
                         "group relative flex items-center justify-between p-5 rounded-sm transition-all duration-300 transform-gpu backface-hidden",
                         isActive
-                          ? "bg-primary/10 text-primary border border-primary/30"
+                          ? "bg-white/5 text-white border border-white/30"
                           : "bg-white/3 text-zinc-400 border border-white/5 hover:bg-white/5 hover:text-white",
                       )}>
                       <div className="flex flex-col gap-1">
                         <span
                           className={cn(
                             "font-mono text-xs tracking-[0.14em] mb-1",
-                            isActive ? "text-primary" : "text-zinc-400",
+                            "text-primary",
                           )}>
                           GATE {link.gate}
                         </span>
                         <span className="text-xl font-medium tracking-tight">{link.label}</span>
                       </div>
-                      <ChevronRight className={cn("w-4 h-4", isActive ? "text-primary" : "text-zinc-500")} />
+                      <ChevronRight className={cn("w-4 h-4", isActive ? "text-white" : "text-zinc-500")} />
                     </motion.a>
                   );
                 })}
@@ -308,7 +308,7 @@ export function Navigation() {
               type="button"
               aria-label="Close menu"
               onClick={() => setIsMobileMenuOpen(false)}
-              className="absolute top-8 right-8 w-12 h-12 flex items-center justify-center rounded-sm bg-white/5 border border-white/10 text-primary active:scale-90 transition-transform">
+              className="absolute top-3 md:top-4 right-5 w-12 h-12 flex items-center justify-center rounded-sm bg-white/5 border border-white/10 text-white active:scale-90 transition-transform">
               <X className="w-6 h-6" />
             </button>
           </motion.div>
