@@ -11,7 +11,7 @@ interface Props {
 
 const {
   title,
-  description = "Personal portfolio",
+  description = "Victor Thai is a full-stack developer studying Computer Science at UBC in Vancouver. Projects, journey and contact.",
 } = Astro.props as Props;
 ---
 
@@ -30,7 +30,7 @@ const {
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
     />
   </head>
-  <body class="min-h-screen bg-bg text-fg">
+  <body class="min-h-screen">
     <SmoothScroll client:load />
     <slot />
     <Analytics />

@@ -20,13 +20,6 @@ export function JourneySection() {
         whileInView="show"
         viewport={{ once: true, margin: "-100px" }}
         className="flex flex-col relative">
-        <div className="items-center justify-center relative my-12 hidden">
-          <div className="absolute left-0 right-0 top-1/2 -translate-y-1/2 border-t border-dashed border-primary/50"></div>
-          <span className="bg-background px-4 text-zinc-400 font-mono text-xs tracking-widest uppercase relative z-10">
-            REVIEWING FLIGHT LOG
-          </span>
-        </div>
-
         <div data-scroll-anchor className="flex flex-col gap-2">
           <span className="text-zinc-400 font-mono text-xs tracking-widest uppercase">GATE B2 · JOURNEY</span>
           <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-white text-balance mb-12">Flight Path</h2>

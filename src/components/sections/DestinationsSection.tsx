@@ -117,12 +117,14 @@ export function DestinationsSection({ projects }: Props) {
               </div>
 
               <div className="flex items-center gap-4 pt-6 border-t border-white/10 mt-auto">
+                {proj.github && (
                 <a
                   href={proj.github}
                   className="flex-1 flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-sm py-3 text-sm font-mono tracking-wide transition-colors duration-300">
                   <FolderGit2 className="w-4 h-4" />
                   <span>REPO</span>
                 </a>
+                )}
                 {proj.live && (
                   <a
                     href={proj.live}
