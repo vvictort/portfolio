@@ -2,6 +2,9 @@ import React, { useEffect, useRef, useState } from "react";
 import { FolderGit2, ExternalLink, Trophy, X } from "lucide-react";
 import { motion } from "framer-motion";
 import { cn } from "../../utils";
+import { DeckBar, DeckLabel, deckCell, deckPanel } from "../ui/Deck";
+
+const pad = (n: number) => String(n).padStart(2, "0");
 
 export interface Project {
   code: string;
@@ -126,43 +129,46 @@ export function DestinationsSection({ projects }: Props) {
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, margin: "-100px" }}
-        className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
-        {projects.map((proj, i) => (
-          <motion.div
-            variants={itemVars}
-            key={i}
-            className="group relative cursor-pointer bg-[#050505] border border-white/10 rounded-sm hover:border-primary/30 transition-colors duration-300 flex flex-col overflow-hidden h-full transform-gpu backface-hidden">
-            <div className="p-8 relative z-10 flex flex-col flex-1">
-              <div className="flex items-center justify-between mb-8">
-                <span className="text-primary font-mono text-xs tracking-widest uppercase bg-primary/10 px-3 py-1 rounded-sm border border-primary/20">
-                  GATE {proj.gate} · {proj.code}
-                </span>
-                <div className="flex items-center gap-2">
-                  <span className="text-zinc-400 font-mono text-xs uppercase tracking-widest">
-                    {proj.context}
+        className={cn(deckPanel, "mt-8")}>
+        <DeckBar title={`Departures · ${pad(projects.length)} flights · Gate C3`} />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-px">
+          {projects.map((proj) => {
+            const landed = proj.status === "LANDED";
+            const all = Object.values(proj.stack).flat();
+            return (
+              <motion.div
+                variants={itemVars}
+                key={proj.title}
+                className={cn(deckCell, "group relative cursor-pointer flex flex-col hover:bg-[#0a0a0a] transition-colors duration-300")}>
+                <div className="px-6 md:px-8 h-11 flex items-center justify-between gap-4 border-b border-white/10 font-mono text-xs uppercase tracking-[0.14em]">
+                  <span className="text-primary">
+                    Gate {proj.gate} · {proj.code}
+                  </span>
+                  <span className={cn("flex items-center gap-2", landed ? "text-green-400" : "text-sky-400")}>
+                    <span className={cn("w-1.5 h-1.5 rounded-full", landed ? "bg-green-400" : "bg-sky-400")} />
+                    {proj.status}
                   </span>
                 </div>
-              </div>
 
-              <h3 className="text-2xl font-medium tracking-tight text-white mb-4 text-balance group-hover:text-primary transition-colors duration-300">
-                {/* Stretched button: the whole card opens the details, links sit above it */}
-                <button
-                  type="button"
-                  onClick={() => setSelected(proj)}
-                  className="text-left after:absolute after:inset-0 after:z-10 focus-visible:outline-none after:rounded-sm focus-visible:after:ring-2 focus-visible:after:ring-primary/60">
-                  {proj.title}
-                </button>
-              </h3>
-              <p className="text-zinc-300 text-base leading-relaxed mb-8 flex-1 max-w-[65ch] text-pretty">{proj.summary}</p>
+                <div className="p-6 md:p-8 flex flex-col flex-1">
+                  <DeckLabel>{proj.context}</DeckLabel>
+                  <h3 className="mt-3 mb-4 text-2xl font-medium tracking-[-0.02em] text-white text-balance group-hover:text-primary transition-colors duration-300">
+                    {/* Stretched button: the whole cell opens the details, links sit above it */}
+                    <button
+                      type="button"
+                      onClick={() => setSelected(proj)}
+                      className="text-left after:absolute after:inset-0 after:z-10 focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-primary/60">
+                      {proj.title}
+                    </button>
+                  </h3>
+                  <p className="text-zinc-300 text-base leading-relaxed mb-6 flex-1 max-w-[65ch] text-pretty">{proj.summary}</p>
 
-              <div className="mb-6 flex flex-wrap gap-2">
-                <StatusBadge status={proj.status} />
-                {proj.awards?.map((a) => <AwardBadge key={a} award={a} />)}
-              </div>
+                  {proj.awards && (
+                    <div className="mb-6 flex flex-wrap gap-2">
+                      {proj.awards.map((a) => <AwardBadge key={a} award={a} />)}
+                    </div>
+                  )}
 
-              {(() => {
-                const all = Object.values(proj.stack).flat();
-                return (
                   <div className="flex flex-wrap gap-2 mb-8">
                     {all.slice(0, 5).map((tag) => (
                       <span key={tag} className="px-2.5 py-1 rounded-sm font-mono text-xs tracking-wide text-zinc-300 border border-white/10">
@@ -173,18 +179,16 @@ export function DestinationsSection({ projects }: Props) {
                       <span className="px-2.5 py-1 font-mono text-xs tracking-wide text-zinc-400">+{all.length - 5}</span>
                     )}
                   </div>
-                );
-              })()}
 
-              <div className="pt-6 border-t border-white/10 mt-auto flex flex-col gap-3">
-                <span className="font-mono text-xs uppercase tracking-widest text-zinc-400">
-                  Click card for flight details
-                </span>
-                <ProjectLinks proj={proj} />
-              </div>
-            </div>
-          </motion.div>
-        ))}
+                  <div className="pt-6 border-t border-white/10 mt-auto flex flex-col gap-3">
+                    <DeckLabel>Click for flight details</DeckLabel>
+                    <ProjectLinks proj={proj} />
+                  </div>
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
       </motion.div>
 
       <dialog
