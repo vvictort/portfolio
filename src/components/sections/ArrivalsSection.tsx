@@ -1,20 +1,19 @@
 import React from "react";
-import { FolderGit2, BriefcaseBusiness, ArrowUpRight, Plane } from "lucide-react";
+import { ArrowUpRight, Plane } from "lucide-react";
 import { motion } from "framer-motion";
+import { DeckBar, deckCell, deckPanel } from "../ui/Deck";
 
 const contacts = [
   {
     id: "GIT",
     name: "GitHub",
     handle: "@vvictort",
-    icon: FolderGit2,
     link: "https://github.com/vvictort",
   },
   {
     id: "LIN",
     name: "LinkedIn",
     handle: "vvictort20",
-    icon: BriefcaseBusiness,
     link: "https://linkedin.com/in/vvictort20",
   },
 ];
@@ -25,8 +24,8 @@ export function ArrivalsSection() {
     show: { opacity: 1, transition: { staggerChildren: 0.15 } },
   };
   const itemVars = {
-    hidden: { opacity: 0, scale: 0.95, y: 20 },
-    show: { opacity: 1, scale: 1, y: 0, transition: { duration: 0.5 } },
+    hidden: { opacity: 0, y: 20 },
+    show: { opacity: 1, y: 0, transition: { duration: 0.5 } },
   };
 
   return (
@@ -36,29 +35,30 @@ export function ArrivalsSection() {
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, margin: "-100px" }}
-        className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {contacts.map((contact, i) => (
-          <motion.a
-            variants={itemVars}
-            key={i}
-            href={contact.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-[#0a0a0a] hover:bg-[#111] transition-[background-color,border-color] duration-300 border border-white/5 rounded-sm p-8 flex flex-col group relative overflow-hidden transform-gpu backface-hidden will-change-[transform,opacity]">
-            <div className="flex items-center justify-between mb-8">
-              <contact.icon className="w-7 h-7 text-zinc-400 group-hover:text-primary transition-colors duration-300" />
-              <ArrowUpRight className="w-5 h-5 text-zinc-400 opacity-50 group-hover:opacity-100 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300 ease-out" />
-            </div>
-
-            <div className="flex flex-col gap-1 z-10">
-              <span className="text-primary font-mono text-xs tracking-widest uppercase mb-2">{contact.id}</span>
-              <h3 className="text-2xl font-medium tracking-tight text-white mb-1 group-hover:text-primary transition-colors duration-300">
-                {contact.name}
-              </h3>
-              <span className="text-zinc-400 font-mono text-sm">{contact.handle}</span>
-            </div>
-          </motion.a>
-        ))}
+        className={deckPanel}>
+        <DeckBar title="Arrivals · External links" />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-px">
+          {contacts.map((contact) => (
+            <motion.a
+              variants={itemVars}
+              key={contact.id}
+              href={contact.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${deckCell} hover:bg-[#0a0a0a] transition-colors duration-300 p-6 md:p-8 flex items-center justify-between gap-6 group`}>
+              <div className="flex items-center gap-5">
+                <span className="font-display text-4xl text-primary">{contact.id}</span>
+                <div className="flex flex-col gap-1">
+                  <h3 className="text-xl font-medium tracking-[-0.02em] text-white group-hover:text-primary transition-colors duration-300">
+                    {contact.name}
+                  </h3>
+                  <span className="text-zinc-400 font-mono text-sm">{contact.handle}</span>
+                </div>
+              </div>
+              <ArrowUpRight className="w-5 h-5 text-zinc-400 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300" />
+            </motion.a>
+          ))}
+        </div>
       </motion.div>
 
       <div className="mt-24 md:mt-32 pt-8 pb-8 flex flex-col md:flex-row items-center justify-between border-t border-white/5 text-zinc-400 font-mono text-xs uppercase tracking-widest px-4 gap-4 text-center md:text-left">
