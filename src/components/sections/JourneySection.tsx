@@ -93,9 +93,9 @@ export function JourneySection() {
           </div>
 
           <div className="bg-[#050505] flex flex-col">
-            <div className="px-5 pt-5 md:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div className="px-5 md:px-6 py-3 border-b border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-1 md:gap-4">
               <span className="font-mono text-xs uppercase tracking-[0.14em] text-zinc-400">In-flight equipment</span>
-              <span className="text-xs text-zinc-500">
+              <span className="font-mono text-xs text-zinc-500">
                 Taxiing: learning · Climbing: build with it often · Cruising: comfortable
               </span>
             </div>
@@ -104,7 +104,7 @@ export function JourneySection() {
                 <div
                   key={category}
                   className={cn(
-                    "px-5 pb-5 pt-4 md:px-6 flex flex-col gap-1",
+                    "px-5 pb-5 pt-5 md:px-6 flex flex-col gap-1",
                     i > 0 && "border-t md:border-t-0 md:border-l border-white/10",
                   )}>
                   <span className="text-primary font-mono text-xs tracking-[0.14em]">{category}</span>

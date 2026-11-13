@@ -59,14 +59,27 @@ const nodes: Node[] = [
     cy: 220,
     status: "ACTIVE",
   },
+  {
+    id: "leg-4",
+    year: "2026",
+    title: "Automation Analyst @ RBC",
+    desc: "Automation Analyst on the Global Security, Identity & Access Management team at Tech@RBC.",
+    gate: "D4",
+    origin: "AI",
+    dest: "RBC",
+    cx: 0,
+    cy: 0,
+    status: "ACTIVE",
+  },
 ];
 
 // Waypoints: the origin plus each leg's destination, placed on the terrain.
 const stops = [
-  { code: nodes[0].origin, x: 140, y: 400 },
-  { code: nodes[0].dest, x: 360, y: 250 },
-  { code: nodes[1].dest, x: 600, y: 340 },
-  { code: nodes[2].dest, x: 800, y: 150 },
+  { code: nodes[0].origin, x: 110, y: 410 },
+  { code: nodes[0].dest, x: 300, y: 260 },
+  { code: nodes[1].dest, x: 500, y: 360 },
+  { code: nodes[2].dest, x: 680, y: 190 },
+  { code: nodes[3].dest, x: 860, y: 300 },
 ];
 
 // Topographic contours: [cx, cy, rx, ry, rotation, rings]
@@ -153,6 +166,7 @@ export function InteractiveMap() {
             const visited = i <= activeNodeIndex;
             const label = `${stop.code} · ${i === 0 ? "ORIGIN" : nodes[i - 1].year}`;
             const w = label.length * MONO_CHAR + 24;
+            const tagX = stop.x + 38 + w > 980 ? stop.x - 38 - w : stop.x + 38;
             return (
               <g
                 key={stop.code}
@@ -189,7 +203,7 @@ export function InteractiveMap() {
                 {/* Track tag */}
                 <g className="hidden md:block">
                   <rect
-                    x={stop.x + 38}
+                    x={tagX}
                     y={stop.y - 15}
                     width={w}
                     height={30}
@@ -200,7 +214,7 @@ export function InteractiveMap() {
                     )}
                   />
                   <text
-                    x={stop.x + 38 + 12}
+                    x={tagX + 12}
                     y={stop.y + 5}
                     className={cn(
                       "font-mono text-[16px] tracking-[0.12em] uppercase transition-colors duration-500",
