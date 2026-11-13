@@ -30,7 +30,7 @@ export function ArrivalsSection() {
   };
 
   return (
-    <div className="w-full max-w-6xl mx-auto px-8 flex flex-col pb-12">
+    <div className="w-full max-w-6xl mx-auto px-5 md:px-8 flex flex-col pb-12">
       <motion.div
         variants={containerVars}
         initial="hidden"

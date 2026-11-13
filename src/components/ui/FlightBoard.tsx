@@ -41,18 +41,19 @@ const WELCOME: Flight[] = [
   { time: "", flight: "", iata: "", destination: "", gate: "", remarks: "" },
 ];
 
+// Mobile shows only TIME / IATA / TO so the board fits a 360px screen without scrolling.
 const WELCOME_MOBILE: Flight[] = [
   { time: "", flight: "", iata: "", destination: "WELCOME TO MY", gate: "", remarks: "" },
   { time: "", flight: "", iata: "", destination: "", gate: "", remarks: "" },
-  { time: "", flight: "", iata: "", destination: "", gate: "", remarks: "" },
-  { time: "PORT", flight: "FOLIO", iata: "", destination: "", gate: "", remarks: "" },
-  { time: "", flight: "", iata: "", destination: "", gate: "", remarks: "" },
+  { time: "", flight: "", iata: "", destination: "PORTFOLIO", gate: "", remarks: "" },
   { time: "", flight: "", iata: "", destination: "", gate: "", remarks: "" },
   { time: "HOWDY", flight: "", iata: "", destination: "", gate: "", remarks: "" },
-  { time: "", flight: "THANKS", iata: "", destination: "FOR", gate: "", remarks: "" },
+  { time: "", flight: "", iata: "", destination: "THANKS FOR", gate: "", remarks: "" },
   { time: "", flight: "", iata: "", destination: "STOPPING BY", gate: "", remarks: "" },
   { time: "", flight: "", iata: "", destination: "", gate: "", remarks: "" },
-  { time: "VIEW", flight: "MY", iata: "", destination: "WORK", gate: "", remarks: "" },
+  { time: "", flight: "", iata: "", destination: "VIEW MY WORK", gate: "", remarks: "" },
+  { time: "", flight: "", iata: "", destination: "", gate: "", remarks: "" },
+  { time: "", flight: "", iata: "", destination: "", gate: "", remarks: "" },
   { time: "", flight: "", iata: "", destination: "", gate: "", remarks: "" },
 ];
 
@@ -68,9 +69,11 @@ interface FlapFieldProps {
   color?: string;
   scramble?: boolean;
   delay?: number;
+  /** Column hidden on mobile (see .fb-wide). */
+  wide?: boolean;
 }
 
-const FlapField: React.FC<FlapFieldProps> = ({ value, width, color = "#e4e4e7", scramble = false, delay = 0 }) => {
+const FlapField: React.FC<FlapFieldProps> = ({ value, width, color = "#e4e4e7", scramble = false, delay = 0, wide = false }) => {
   const padded = value.padEnd(width).slice(0, width);
   const [text, setText] = useState(padded);
   const ref = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -100,7 +103,7 @@ const FlapField: React.FC<FlapFieldProps> = ({ value, width, color = "#e4e4e7", 
   }, [padded, scramble, delay]);
 
   return (
-    <span className="flap-field">
+    <span className={wide ? "flap-field fb-wide" : "flap-field"}>
       {text.split("").map((ch, i) => (
         <span key={i} className="flap-cell" style={{ color }}>
           {ch}
@@ -177,24 +180,24 @@ export const FlightBoard: React.FC = () => {
       {/* Scrollable container for mobile */}
       <p className="sr-only">Welcome to my portfolio. Thanks for stopping by, view my work below.</p>
       <div aria-hidden="true" className="w-full overflow-x-auto pb-4 md:pb-0 scrollbar-hide">
-        <div className="fb-grid min-w-max pr-2 md:pr-0">
+        <div className="fb-grid min-w-max">
           {/* Column labels as first row */}
           <span className="fb-label">Time</span>
-          <span className="fb-label">Flight</span>
+          <span className="fb-label fb-wide">Flight</span>
           <span className="fb-label">IATA</span>
           <span className="fb-label">To</span>
-          <span className="fb-label">Gate</span>
-          <span className="fb-label">Remarks</span>
+          <span className="fb-label fb-wide">Gate</span>
+          <span className="fb-label fb-wide">Remarks</span>
 
           {/* Data rows: each FlapField is a grid cell */}
           {data.map((f, i) => (
             <React.Fragment key={i}>
               <FlapField value={f.time} width={5} scramble={flip} delay={i * ROW_STAGGER_DELAY_MS} />
-              <FlapField value={f.flight} width={6} scramble={flip} delay={i * ROW_STAGGER_DELAY_MS + 20} />
+              <FlapField value={f.flight} width={6} wide scramble={flip} delay={i * ROW_STAGGER_DELAY_MS + 20} />
               <FlapField value={f.iata} width={3} color="#facc15" scramble={flip} delay={i * ROW_STAGGER_DELAY_MS + 40} />
               <FlapField value={f.destination} width={13} scramble={flip} delay={i * ROW_STAGGER_DELAY_MS + 60} />
-              <FlapField value={f.gate} width={3} scramble={flip} delay={i * ROW_STAGGER_DELAY_MS + 80} />
-              <FlapField value={f.remarks} width={8} color={remColor(f.remarks)} scramble={flip} delay={i * ROW_STAGGER_DELAY_MS + 100} />
+              <FlapField value={f.gate} width={3} wide scramble={flip} delay={i * ROW_STAGGER_DELAY_MS + 80} />
+              <FlapField value={f.remarks} width={8} wide color={remColor(f.remarks)} scramble={flip} delay={i * ROW_STAGGER_DELAY_MS + 100} />
             </React.Fragment>
           ))}
         </div>

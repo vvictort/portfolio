@@ -126,16 +126,21 @@
 /* ── Mobile: smaller cells ───────────────────────── */
 @media (max-width: 767px) {
   .fb {
-    padding: 1rem 0.6rem;
+    padding: 1rem 0;
+  }
+
+  .fb-wide {
+    display: none;
   }
 
   .fb-grid {
-    column-gap: 6px;
+    grid-template-columns: auto auto auto;
+    column-gap: 8px;
   }
 
   .flap-cell {
-    width: 1.05em;
-    height: 1.5em;
-    font-size: 0.7rem;
+    width: 1.1em;
+    height: 1.55em;
+    font-size: 0.75rem;
   }
 }

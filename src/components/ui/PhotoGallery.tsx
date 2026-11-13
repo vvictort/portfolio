@@ -73,7 +73,7 @@ function PhotoCard({ photo, type, itemVars }: PhotoCardProps) {
           </motion.div>
         )}
 
-        <div className="absolute inset-0 bg-linear-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 p-6 flex flex-col justify-end">
+        <div className="absolute inset-0 bg-linear-to-t from-black/80 via-transparent to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-500 p-6 pb-14 flex flex-col justify-end">
           <div className="flex items-center justify-between gap-4">
             <div className="flex flex-col gap-1">
               <span className="text-xs font-mono text-primary tracking-widest uppercase">Visual Record</span>
@@ -94,30 +94,34 @@ function PhotoCard({ photo, type, itemVars }: PhotoCardProps) {
                 type="button"
                 aria-label="Previous photo"
                 onClick={goToPrevious}
-                className="pointer-events-auto w-9 h-9 rounded-full border border-white/10 bg-black/45 text-white/80 hover:text-primary hover:border-primary/40 transition-colors flex items-center justify-center">
+                className="pointer-events-auto w-11 h-11 rounded-full border border-white/10 bg-black/45 text-white/80 hover:text-primary hover:border-primary/40 transition-colors flex items-center justify-center">
                 <ChevronLeft className="w-4 h-4" />
               </button>
               <button
                 type="button"
                 aria-label="Next photo"
                 onClick={goToNext}
-                className="pointer-events-auto w-9 h-9 rounded-full border border-white/10 bg-black/45 text-white/80 hover:text-primary hover:border-primary/40 transition-colors flex items-center justify-center">
+                className="pointer-events-auto w-11 h-11 rounded-full border border-white/10 bg-black/45 text-white/80 hover:text-primary hover:border-primary/40 transition-colors flex items-center justify-center">
                 <ChevronRight className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-2 px-3 py-1 rounded-full bg-black/45 border border-white/10 backdrop-blur-sm">
+            <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-0.5 px-1 rounded-full bg-black/45 border border-white/10 backdrop-blur-sm">
               {photo.images.map((image, index) => (
                 <button
                   key={image}
                   type="button"
                   aria-label={`Go to photo ${index + 1}`}
                   onClick={() => setActiveIndex(index)}
-                  className={cn(
-                    "w-1.5 h-1.5 rounded-full transition-all",
-                    index === activeIndex ? "bg-primary" : "bg-white/25 hover:bg-white/50",
-                  )}
-                />
+                  aria-current={index === activeIndex}
+                  className="group/dot w-6 h-6 flex items-center justify-center">
+                  <span
+                    className={cn(
+                      "w-1.5 h-1.5 rounded-full transition-colors",
+                      index === activeIndex ? "bg-primary" : "bg-white/25 group-hover/dot:bg-white/50",
+                    )}
+                  />
+                </button>
               ))}
             </div>
           </>

@@ -230,7 +230,7 @@ export function ContactSection() {
   const fieldErrorClassName = "absolute top-full mt-1.5 left-1 text-sm leading-5 text-red-400";
 
   return (
-    <div className="w-full max-w-6xl mx-auto px-8 py-28 flex flex-col gap-12">
+    <div className="w-full max-w-6xl mx-auto px-5 md:px-8 py-28 flex flex-col gap-12">
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         whileInView={{ opacity: 1, y: 0 }}

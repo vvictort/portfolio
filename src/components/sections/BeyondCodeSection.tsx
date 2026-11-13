@@ -13,7 +13,7 @@ export function BeyondCodeSection() {
   };
 
   return (
-    <div className="w-full max-w-6xl mx-auto px-8 py-28 flex flex-col gap-8 text-center items-center justify-center h-full">
+    <div className="w-full max-w-6xl mx-auto px-5 md:px-8 py-28 flex flex-col gap-8 text-center items-center justify-center h-full">
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         whileInView={{ opacity: 1, y: 0 }}

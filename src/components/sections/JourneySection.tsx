@@ -13,7 +13,7 @@ export function JourneySection() {
   };
 
   return (
-    <div className="w-full max-w-6xl mx-auto px-8 py-28">
+    <div className="w-full max-w-6xl mx-auto px-5 md:px-8 py-28">
       <motion.div
         variants={containerVars}
         initial="hidden"

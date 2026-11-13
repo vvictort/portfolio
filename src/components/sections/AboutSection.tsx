@@ -51,7 +51,7 @@ export function AboutSection() {
   };
 
   return (
-    <div className="w-full max-w-6xl mx-auto px-8 py-28 flex flex-col gap-8">
+    <div className="w-full max-w-6xl mx-auto px-5 md:px-8 py-28 flex flex-col gap-8">
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -71,7 +71,7 @@ export function AboutSection() {
         className="flex flex-col gap-8">
         <motion.div
           variants={itemVars}
-          className="w-full bg-[#0a0a0a] border border-white/10 rounded-3xl flex flex-col p-8 relative overflow-hidden">
+          className="w-full bg-[#0a0a0a] border border-white/10 rounded-3xl flex flex-col p-5 md:p-8 relative overflow-hidden">
           <div className="flex flex-col md:flex-row items-center justify-between mb-8 relative z-10 gap-8 md:gap-0">
             <div className="flex flex-col text-center md:text-left">
               <span className="text-5xl md:text-6xl font-mono font-bold tracking-wider text-white">
@@ -111,7 +111,7 @@ export function AboutSection() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 relative z-10 bg-black/40 p-6 rounded-2xl border border-white/5">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 relative z-10 bg-black/40 p-4 md:p-6 rounded-2xl border border-white/5">
             <div className="flex flex-col gap-1.5">
               <span className="text-zinc-400 font-mono text-xs tracking-widest uppercase">Passenger</span>
               <span className="font-mono text-sm text-white font-bold tracking-wider">THAI, VICTOR</span>

@@ -24,7 +24,7 @@ const projects = [...projectsData].sort((a, b) => new Date(b.date).getTime() - n
 			{/* Departures Section */}
 			<section id="departures" class="min-h-screen w-full relative flex text-white flex-col items-center justify-center overflow-hidden">
 			<HeroStars client:load />
-			<div data-hero-sky-mask class="w-full max-w-6xl mx-auto px-8 relative z-10">
+			<div data-hero-sky-mask class="w-full max-w-6xl mx-auto px-5 md:px-8 relative z-10">
                 <FlightBoard client:load />
             </div>
             <ScrollToStartButton client:load />
