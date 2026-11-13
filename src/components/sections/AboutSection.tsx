@@ -130,18 +130,15 @@ export function AboutSection() {
 
         <motion.div
           variants={itemVars}
-          className="flex flex-col gap-6 mt-4 max-w-[65ch] text-zinc-300 text-lg leading-relaxed text-pretty">
+          className="flex flex-col gap-6 mt-4 mx-auto max-w-[65ch] text-center text-zinc-300 text-lg leading-relaxed text-pretty">
           <p>
-            Hey there! I'm Victor, a third-year Computer Science student at the University of British Columbia. I'm
-            passionate about building software that makes a difference - from full-stack web applications to machine
-            learning projects. Currently exploring ThreeJS, React, and deepening my skills in data science and software
-            architecture.
+            I'm Victor, a third-year Computer Science student at UBC. I mostly build full-stack web apps, and lately
+            I've been getting into machine learning and data science. Right now I'm learning Three.js and thinking a
+            lot about how to structure bigger codebases.
           </p>
           <p>
-            When I'm not coding, you'll usually find me traveling to new places or just wandering through different
-            parts of the city. I'm always looking for a good meal beyond the screen—love exploring everything from urban
-            landscapes to local food scenes. I believe the best software comes from being curious about the world and
-            staying open to new experiences.
+            Outside of school I like to travel, or pick a part of Vancouver I haven't been to and just walk around.
+            It usually ends with me looking for somewhere good to eat.
           </p>
         </motion.div>
 
