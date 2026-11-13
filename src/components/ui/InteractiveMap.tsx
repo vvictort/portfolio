@@ -109,7 +109,7 @@ function contour(cx: number, cy: number, rx: number, ry: number, rot: number, f:
 
 // Precomputed once; peaks drift slightly off-centre like real terrain.
 const terrain = hills.flatMap(([cx, cy, rx, ry, rot, rings, seed]) =>
-  Array.from({ length: rings }, (_, k) => ({
+  Array.from({ length: rings - 1 }, (_, k) => ({
     d: contour(cx + k * 5, cy + k * 3, rx, ry, rot, 1 - k / (rings + 0.5), seed),
     o: 0.05 + (k / rings) * 0.05,
   })),
