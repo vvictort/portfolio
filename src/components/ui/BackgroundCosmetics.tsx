@@ -12,7 +12,8 @@ export function BackgroundCosmetics() {
   const y = useTransform(scrollYProgress, [0, 1], ["110vh", "-10vh"]);
 
   useEffect(() => {
-    setMounted(true);
+    // The scroll-linked plane is decoration; skip it entirely for reduced motion.
+    setMounted(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   }, []);
 
   if (!mounted) return null;

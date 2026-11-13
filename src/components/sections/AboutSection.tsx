@@ -1,13 +1,10 @@
 import React from "react";
-import { Plane, MapPin, GraduationCap, Code, Timer } from "lucide-react";
+import { Plane } from "lucide-react";
 import { motion } from "framer-motion";
 import { cn } from "../../utils";
 
-const phaseToneClasses: Record<string, string> = {
-  TAXIING: "text-amber-300",
-  CLIMBING: "text-sky-400",
-  CRUISING: "text-green-400",
-};
+// Flight phase doubles as a skill level: one yellow scale instead of a colour per phase.
+const phaseLevel: Record<string, number> = { TAXIING: 1, CLIMBING: 2, CRUISING: 3 };
 
 export function AboutSection() {
   const skills = {
@@ -114,38 +111,21 @@ export function AboutSection() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 relative z-10 bg-black/40 p-4 md:p-6 rounded-sm border border-white/5">
             <div className="flex flex-col gap-1.5">
               <span className="text-zinc-400 font-mono text-xs tracking-widest uppercase">Passenger</span>
-              <span className="font-mono text-sm text-white font-medium tracking-wider">THAI, VICTOR</span>
+              <span className="font-mono text-sm text-white">THAI, VICTOR</span>
             </div>
             <div className="flex flex-col gap-1.5 border-none md:border-solid md:border-l border-white/5 md:pl-8">
               <span className="text-zinc-400 font-mono text-xs tracking-widest uppercase">Date</span>
-              <span className="font-mono text-sm text-white font-medium tracking-wider">2024-PRESENT</span>
+              <span className="font-mono text-sm text-white">2024-PRESENT</span>
             </div>
             <div className="flex flex-col gap-1.5 border-none md:border-solid md:border-l border-white/5 md:pl-8 mt-4 md:mt-0">
               <span className="text-zinc-400 font-mono text-xs tracking-widest uppercase">Flight</span>
-              <span className="font-mono text-sm text-white font-medium tracking-wider">VT2026</span>
+              <span className="font-mono text-sm text-white">VT2026</span>
             </div>
             <div className="flex flex-col gap-1.5 border-none md:border-solid md:border-l border-white/5 md:pl-8 mt-4 md:mt-0">
               <span className="text-zinc-400 font-mono text-xs tracking-widest uppercase">Seat</span>
-              <span className="font-mono text-sm text-white font-medium tracking-wider">3A</span>
+              <span className="font-mono text-sm text-white">3A</span>
             </div>
           </div>
-        </motion.div>
-
-        <motion.div variants={itemVars} className="grid grid-cols-1 md:grid-cols-4 gap-4">
-          {[
-            { icon: MapPin, label: "Location", value: "Vancouver, BC" },
-            { icon: GraduationCap, label: "Education", value: "CS @ UBC" },
-            { icon: Timer, label: "Year", value: "3rd Year" },
-            { icon: Code, label: "Focus", value: "Full-Stack Dev" },
-          ].map((item, i) => (
-            <div key={i} className="bg-[#0a0a0a] border border-white/5 rounded-sm p-6 flex flex-col gap-4">
-              <item.icon className="w-5 h-5 text-primary" />
-              <div className="flex flex-col gap-1">
-                <span className="text-zinc-400 font-mono text-xs uppercase tracking-widest">{item.label}</span>
-                <span className="font-mono text-sm text-white uppercase tracking-wider">{item.value}</span>
-              </div>
-            </div>
-          ))}
         </motion.div>
 
         <motion.div
@@ -165,30 +145,36 @@ export function AboutSection() {
           </p>
         </motion.div>
 
-        <motion.div variants={itemVars} className="flex flex-col gap-6 pt-16 md:pt-24">
-          <span className="text-zinc-400 font-mono text-sm tracking-wide uppercase">IN-FLIGHT EQUIPMENT</span>
+        <motion.div variants={itemVars} className="flex flex-col gap-3 pt-16 md:pt-20">
+          <h3 className="text-2xl font-medium tracking-tight text-white">In-flight equipment</h3>
+          <p className="text-sm text-zinc-400 max-w-[65ch]">
+            Taxiing: learning it. Climbing: building with it regularly. Cruising: comfortable.
+          </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 mt-6">
             {Object.entries(skills).map(([category, items]) => (
-              <div key={category} className="flex flex-col gap-4">
+              <div key={category} className="flex flex-col gap-2">
                 <span className="text-primary font-mono text-xs tracking-widest">{category}</span>
-                <div className="flex flex-col gap-2">
-                  {items.map((item, i) => (
-                    <div
-                      key={i}
-                      className="flex items-center justify-between bg-[#111] border border-white/5 rounded-sm px-4 py-3">
-                      <span className="font-mono text-xs text-white uppercase tracking-wider">{item.name}</span>
-                      <span
-                        className={cn(
-                          "font-mono text-xs tracking-widest",
-                          phaseToneClasses[item.status] ??
-                          "text-zinc-400",
-                        )}>
-                        {item.status}
+                <ul>
+                  {items.map((item) => (
+                    <li
+                      key={item.name}
+                      className="flex items-center justify-between gap-4 py-2.5 border-b border-white/5">
+                      <span className="text-sm text-zinc-200">{item.name}</span>
+                      <span className="flex items-center gap-3">
+                        <span className="font-mono text-xs text-zinc-400">{item.status}</span>
+                        <span aria-hidden="true" className="flex gap-0.5">
+                          {[1, 2, 3].map((n) => (
+                            <span
+                              key={n}
+                              className={cn("w-3 h-1 rounded-[1px]", n <= phaseLevel[item.status] ? "bg-primary" : "bg-white/10")}
+                            />
+                          ))}
+                        </span>
                       </span>
-                    </div>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
             ))}
           </div>

@@ -30,6 +30,15 @@
   text-wrap: balance;
 }
 
+.fb-cta {
+  margin-top: 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  font-family: var(--font-sans);
+}
+
 .fb-role {
   font-family: var(--font-sans);
   margin-top: 0.75rem;

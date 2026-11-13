@@ -253,18 +253,28 @@ export function HeroStars() {
         context.restore();
       }
 
-      frameId = window.requestAnimationFrame(draw);
+      // Reduced motion: a still sky, redrawn only when the layout changes.
+      if (!prefersReducedMotion) frameId = window.requestAnimationFrame(draw);
+    };
+
+    const onResize = () => {
+      setCanvasSize();
+      if (prefersReducedMotion) frameId = window.requestAnimationFrame(draw);
+    };
+    const onScroll = () => {
+      updateMaskRect();
+      if (prefersReducedMotion) frameId = window.requestAnimationFrame(draw);
     };
 
     setCanvasSize();
     frameId = window.requestAnimationFrame(draw);
-    window.addEventListener("resize", setCanvasSize);
-    window.addEventListener("scroll", updateMaskRect, { passive: true });
+    window.addEventListener("resize", onResize);
+    window.addEventListener("scroll", onScroll, { passive: true });
 
     return () => {
       window.cancelAnimationFrame(frameId);
-      window.removeEventListener("resize", setCanvasSize);
-      window.removeEventListener("scroll", updateMaskRect);
+      window.removeEventListener("resize", onResize);
+      window.removeEventListener("scroll", onScroll);
     };
   }, []);
 

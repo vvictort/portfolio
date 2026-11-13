@@ -20,7 +20,7 @@ const projects = [...projectsData].sort((a, b) => new Date(b.date).getTime() - n
 		<BackgroundCosmetics client:load />
 		<Navigation client:load />
 
-		<main class="w-full bg-airport-grid relative z-10">
+		<main id="main" class="w-full bg-airport-grid relative z-10">
 			{/* Departures Section */}
 			<section id="departures" class="min-h-screen w-full relative flex text-white flex-col items-center justify-center overflow-hidden">
 			<HeroStars client:load />

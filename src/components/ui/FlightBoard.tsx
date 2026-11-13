@@ -141,17 +141,18 @@ export const FlightBoard: React.FC = () => {
 
   const welcomeRows = isMobile ? WELCOME_MOBILE : WELCOME;
 
-  // Alternate between the departures and the welcome message. With reduced motion the
-  // text still swaps, but without the letter-scramble.
+  // Alternate between the departures and the welcome message. Reduced motion: hold on the welcome.
   useEffect(() => {
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setData(welcomeRows);
+      return;
+    }
     let showingWelcome = false;
     let resetTimeout: ReturnType<typeof setTimeout>;
 
     const swap = () => {
       showingWelcome = !showingWelcome;
       setData(showingWelcome ? welcomeRows : INITIAL_FLIGHTS);
-      if (reduceMotion) return;
       setFlip(true);
       resetTimeout = setTimeout(() => setFlip(false), FLIP_RESET_DELAY_MS);
     };
@@ -185,6 +186,24 @@ export const FlightBoard: React.FC = () => {
           transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}>
           Full-stack developer · Computer Science at UBC · Vancouver
         </motion.p>
+        <motion.div
+          className="fb-cta"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.5, ease: "easeOut" }}>
+          <a
+            href="/#destinations"
+            className="px-4 py-2.5 rounded-sm text-sm font-medium text-black bg-primary hover:bg-primary/90 transition-colors">
+            View projects
+          </a>
+          <a
+            href="/resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-4 py-2.5 rounded-sm text-sm font-medium text-zinc-200 border border-white/15 hover:border-white/40 hover:text-white transition-colors">
+            Resume
+          </a>
+        </motion.div>
       </div>
 
       {/* Scrollable container for mobile */}

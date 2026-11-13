@@ -6,11 +6,11 @@ import { motion, AnimatePresence } from "framer-motion";
 const MOBILE_MENU_TOGGLE_EVENT = "portfolio:mobile-menu-toggle";
 
 const navLinks = [
-  { href: "/#about", label: "ABOUT", gate: "A1" },
-  { href: "/#journey", label: "JOURNEY", gate: "B2" },
-  { href: "/#destinations", label: "PROJECTS", gate: "C3" },
-  { href: "/#beyond-code", label: "BEYOND CODE", gate: "D4" },
-  { href: "/#contact", label: "CONTACT", gate: "E5" },
+  { href: "/#about", label: "About", gate: "A1" },
+  { href: "/#journey", label: "Journey", gate: "B2" },
+  { href: "/#destinations", label: "Projects", gate: "C3" },
+  { href: "/#beyond-code", label: "Beyond Code", gate: "D4" },
+  { href: "/#contact", label: "Contact", gate: "E5" },
 ];
 
 export function Navigation() {
@@ -19,6 +19,7 @@ export function Navigation() {
   const [hoveredPath, setHoveredPath] = useState<string | null>(null);
   const lockedScrollYRef = useRef(0);
   const pendingSectionIdRef = useRef<string | null>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -65,7 +66,22 @@ export function Navigation() {
 
   useEffect(() => {
     if (!isMobileMenuOpen) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setIsMobileMenuOpen(false);
+    menuRef.current?.querySelector<HTMLElement>("a, button")?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") return setIsMobileMenuOpen(false);
+      if (e.key !== "Tab" || !menuRef.current) return;
+      // Keep Tab focus inside the open menu.
+      const items = menuRef.current.querySelectorAll<HTMLElement>("a, button");
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [isMobileMenuOpen]);
@@ -145,7 +161,7 @@ export function Navigation() {
     <>
       <nav
         data-site-nav
-        className="fixed top-0 left-0 right-0 z-50 flex justify-center w-full bg-black/85 border-b border-white/5">
+        className="fixed top-0 left-0 right-0 z-50 flex justify-center w-full bg-black border-b border-white/5">
         <div className="w-full max-w-6xl mx-auto px-6 md:px-8 py-4 flex flex-row items-center justify-between">
           {/* Logo */}
           <motion.a
@@ -164,7 +180,7 @@ export function Navigation() {
               <div className="absolute inset-0 rounded-full border border-primary/30 group-hover:border-primary/60 transition-colors duration-300" />
               <Plane className="w-5 h-5 rotate-45 relative z-10 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform duration-300" />
             </div>
-            <div className="hidden sm:flex flex-col">
+            <div className="flex flex-col">
               <span className="font-mono font-medium text-lg tracking-wide text-white group-hover:text-primary transition-colors duration-300">
                 VT
               </span>
@@ -176,24 +192,23 @@ export function Navigation() {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-            className="hidden md:flex items-center gap-1 p-1.5 rounded-sm bg-white/5 border border-white/10 backdrop-blur-md">
+            className="hidden md:flex items-center gap-1 p-1 rounded-sm border border-white/10">
             {navLinks.map((link) => {
               const isActive = activeSection === link.href.split("#")[1];
               const isHovered = hoveredPath === link.href;
 
               return (
-                <motion.a
-                  layout
+                <a
                   key={link.href}
                   href={link.href}
+                  aria-current={isActive ? "location" : undefined}
                   onMouseEnter={() => setHoveredPath(link.href)}
                   onMouseLeave={() => setHoveredPath(null)}
                   onClick={(e) => handleNavClick(e, link.href)}
                   className={cn(
                     "relative flex items-center justify-center px-4 py-2 rounded-sm overflow-hidden group",
                     isActive ? "text-primary" : "text-zinc-400 hover:text-white",
-                  )}
-                  transition={{ type: "spring", stiffness: 400, damping: 30 }}>
+                  )}>
                   {/* Hover Bubble */}
                   {isHovered && !isActive && (
                     <motion.div
@@ -211,23 +226,8 @@ export function Navigation() {
                       transition={{ type: "spring", stiffness: 500, damping: 35 }}
                     />
                   )}
-                  <div className="relative z-10 flex items-center gap-2 font-mono text-xs tracking-widest">
-                    <span>{link.label}</span>
-                    <AnimatePresence mode="popLayout">
-                      {isActive && (
-                        <motion.span
-                          layout
-                          initial={{ opacity: 0, scale: 0.9 }}
-                          animate={{ opacity: 1, scale: 1 }}
-                          exit={{ opacity: 0, scale: 0.9 }}
-                          className="flex items-center text-xs bg-primary/20 text-primary px-1.5 py-0.5 rounded-sm whitespace-nowrap overflow-hidden"
-                          transition={{ type: "spring", stiffness: 500, damping: 30 }}>
-                          G-{link.gate}
-                        </motion.span>
-                      )}
-                    </AnimatePresence>
-                  </div>
-                </motion.a>
+                  <span className="relative z-10 text-sm font-medium">{link.label}</span>
+                </a>
               );
             })}
           </motion.div>
@@ -254,7 +254,11 @@ export function Navigation() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.4 }}
-            className="fixed inset-0 z-100 bg-black/60 backdrop-blur-2xl md:hidden overflow-hidden flex flex-col pt-24">
+            ref={menuRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site menu"
+            className="fixed inset-0 z-100 bg-black md:hidden overflow-hidden flex flex-col pt-24">
 
             <div className="flex flex-col px-8 relative z-10 overflow-y-auto scrollbar-hide pb-12">
               <motion.div
@@ -266,7 +270,7 @@ export function Navigation() {
                   <span className="text-xs font-mono text-zinc-400 tracking-widest uppercase mb-1">
                     TERMINAL 1
                   </span>
-                  <span className="text-2xl font-mono font-medium text-white tracking-wide">DEPARTURES</span>
+                  <span className="text-2xl font-medium tracking-tight text-white">Departures</span>
                 </div>
                 <div className="hidden sm:block w-12 h-px bg-primary/30" />
               </motion.div>
@@ -283,6 +287,7 @@ export function Navigation() {
                       transition={{ delay: 0.1 + i * 0.05, duration: 0.5, ease: "easeOut" }}
                       key={link.href}
                       href={link.href}
+                      aria-current={isActive ? "location" : undefined}
                       onClick={(e) => handleNavClick(e, link.href)}
                       className={cn(
                         "group relative flex items-center justify-between p-5 rounded-sm transition-all duration-300 transform-gpu backface-hidden",
@@ -298,7 +303,7 @@ export function Navigation() {
                           )}>
                           GATE {link.gate}
                         </span>
-                        <span className="text-xl font-mono font-medium tracking-wide uppercase">{link.label}</span>
+                        <span className="text-xl font-medium tracking-tight">{link.label}</span>
                       </div>
                       <ChevronRight className={cn("w-4 h-4", isActive ? "text-primary" : "text-zinc-500")} />
                     </motion.a>

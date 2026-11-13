@@ -66,7 +66,6 @@ function PhotoCard({ photo, type, itemVars }: PhotoCardProps) {
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                   loading="lazy"
                   decoding="async"
-                  fetchPriority={index === activeIndex ? "high" : "low"}
                 />
               </div>
             ))}
@@ -120,7 +119,7 @@ function PhotoCard({ photo, type, itemVars }: PhotoCardProps) {
       </div>
 
       <div className="p-5 flex flex-col gap-4 border-t border-white/10">
-        <h4 className="text-white text-lg font-medium tracking-tight text-balance">{photo.title}</h4>
+        <h2 className="text-white text-lg font-medium tracking-tight text-balance">{photo.title}</h2>
         <dl className="grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
           <div className="min-w-0">
             <dt className="font-mono text-xs uppercase tracking-widest text-zinc-400">Location</dt>

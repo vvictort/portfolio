@@ -31,7 +31,7 @@
   --font-weight-medium: 500;
   --font-weight-normal: 400;
   --ring: oklch(0.708 0 0);
-  --radius: 0.625rem;
+  --radius: 0.25rem;
 }
 
 /* ── Tailwind theme mapping ──────────────────────── */
@@ -78,6 +78,17 @@
     color: var(--foreground);
     scrollbar-width: thin;
     scrollbar-color: #3f3f46 transparent;
+  }
+
+  /* scrollbar-width doesn't inherit; dialogs scroll on their own */
+  dialog {
+    scrollbar-width: thin;
+  }
+
+  /* Tailwind v4 dropped the pointer cursor on buttons */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
   }
 
   :focus-visible {

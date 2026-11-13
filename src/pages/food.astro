@@ -12,7 +12,7 @@ const totalCaptures = photos.reduce((total, photo) => total + photo.images.lengt
 <MainLayout title="Flight Log: Food | Victor Thai">
     <Navigation client:load />
     
-    <main class="w-full bg-airport-grid min-h-screen pt-32 pb-20 px-5 sm:px-8 relative overflow-hidden">
+    <main id="main" class="w-full bg-airport-grid min-h-screen pt-32 pb-20 px-5 sm:px-8 relative overflow-hidden">
                 <div class="fixed inset-0 bg-[#050505] -z-10" />
         
         <div class="max-w-6xl mx-auto flex flex-col gap-12 relative z-10">
@@ -20,7 +20,7 @@ const totalCaptures = photos.reduce((total, photo) => total + photo.images.lengt
             <div class="flex flex-col gap-8">
                 <a href="/" class="flex items-center gap-2 text-zinc-400 hover:text-primary transition-colors group w-fit">
                     <ChevronLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
-                    <span class="font-mono text-xs tracking-widest uppercase">Return to Main Dash</span>
+                    <span class="text-sm font-medium">Back to home</span>
                 </a>
 
                 <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-white/10">
@@ -28,7 +28,7 @@ const totalCaptures = photos.reduce((total, photo) => total + photo.images.lengt
                         <div class="flex items-center gap-3 pr-1 sm:pr-0">
                             <span class="text-primary font-mono text-xs sm:text-sm tracking-widest uppercase">In-Flight Service: 04-B</span>
                         </div>
-                        <h1 class="max-w-[12ch] md:max-w-none text-[clamp(3.15rem,14vw,4.5rem)] md:text-6xl leading-[0.88] font-semibold tracking-tight text-white uppercase italic">
+                        <h1 class="max-w-[12ch] md:max-w-none text-[clamp(3.15rem,14vw,4.5rem)] md:text-6xl leading-[0.95] font-semibold tracking-tight text-white">
                             Local <span class="text-zinc-400">Flavors</span>
                         </h1>
                         <p class="text-zinc-300 text-base max-w-[65ch] mt-4 leading-relaxed text-pretty">
@@ -53,7 +53,7 @@ const totalCaptures = photos.reduce((total, photo) => total + photo.images.lengt
                             </div>
                             <div class="min-w-0 rounded-sm border border-white/5 bg-white/[0.02] px-3 py-2 flex flex-col text-left">
                                 <span class="text-xs font-mono text-zinc-400 uppercase">Entries</span>
-                                <span class="text-xs leading-tight font-mono text-white uppercase">{totalCaptures} Units</span>
+                                <span class="text-xs leading-tight font-mono text-white uppercase">{totalCaptures} photos</span>
                             </div>
                         </div>
                     </div>
