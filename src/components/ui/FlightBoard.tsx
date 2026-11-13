@@ -60,6 +60,7 @@ const WELCOME_MOBILE: Flight[] = [
 const FLIP = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
 const rand = () => FLIP[Math.floor(Math.random() * FLIP.length)];
 const INITIAL_SWITCH_DELAY_MS = 2500;
+const LOOP_INTERVAL_MS = 6000;
 const FLIP_RESET_DELAY_MS = 1200;
 const ROW_STAGGER_DELAY_MS = 60;
 
@@ -140,22 +141,31 @@ export const FlightBoard: React.FC = () => {
 
   const welcomeRows = isMobile ? WELCOME_MOBILE : WELCOME;
 
-  // Flip once from the departures to the welcome message, then hold (WCAG 2.2.2: no endless auto-update).
+  // Alternate between the departures and the welcome message. With reduced motion the
+  // text still swaps, but without the letter-scramble.
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setData(welcomeRows);
-      return;
-    }
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let showingWelcome = false;
     let resetTimeout: ReturnType<typeof setTimeout>;
-    const flipTimeout = setTimeout(() => {
+
+    const swap = () => {
+      showingWelcome = !showingWelcome;
+      setData(showingWelcome ? welcomeRows : INITIAL_FLIGHTS);
+      if (reduceMotion) return;
       setFlip(true);
-      setData(welcomeRows);
       resetTimeout = setTimeout(() => setFlip(false), FLIP_RESET_DELAY_MS);
+    };
+
+    let interval: ReturnType<typeof setInterval>;
+    const firstSwap = setTimeout(() => {
+      swap();
+      interval = setInterval(swap, LOOP_INTERVAL_MS);
     }, INITIAL_SWITCH_DELAY_MS);
 
     return () => {
-      clearTimeout(flipTimeout);
+      clearTimeout(firstSwap);
       clearTimeout(resetTimeout);
+      clearInterval(interval);
     };
   }, [welcomeRows]);
 
