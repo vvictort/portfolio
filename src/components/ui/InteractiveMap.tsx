@@ -1,6 +1,14 @@
-import React, { useState } from "react";
-import { Plane, MapPin, Zap } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import React, { useEffect, useRef, useState } from "react";
+import { Plane, Zap } from "lucide-react";
+import {
+  motion,
+  AnimatePresence,
+  animate,
+  useMotionValue,
+  useMotionValueEvent,
+  useReducedMotion,
+  useTransform,
+} from "framer-motion";
 import { cn } from "../../utils";
 
 interface Node {
@@ -48,142 +56,169 @@ const nodes: Node[] = [
     desc: "Diving into Machine Learning and advanced systems. Cruising altitude achieved.",
     gate: "D3",
     origin: "DEV",
-    dest: "PRO",
+    dest: "AI",
     cx: 850,
     cy: 220,
     status: "ACTIVE",
   },
 ];
 
-// SVG path connecting the nodes with curves.
-const flightPath = `M ${nodes[0].cx} ${nodes[0].cy} Q 325 50 ${nodes[1].cx} ${nodes[1].cy} Q 675 150 ${nodes[2].cx} ${nodes[2].cy}`;
+// Airports: the origin plus each leg's destination. Climbs left→right like a career.
+const stops = [
+  { code: nodes[0].origin, x: 120, y: 390 },
+  { code: nodes[0].dest, x: 380, y: 320 },
+  { code: nodes[1].dest, x: 640, y: 230 },
+  { code: nodes[2].dest, x: 880, y: 130 },
+];
+
+// Great-circle style arc: quadratic curve bowed "north" of the straight line.
+function arc(a: { x: number; y: number }, b: { x: number; y: number }) {
+  const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy), bow = len * 0.22;
+  const cx = (a.x + b.x) / 2 + (dy / len) * bow;
+  const cy = (a.y + b.y) / 2 - (dx / len) * bow;
+  return `M ${a.x} ${a.y} Q ${cx} ${cy} ${b.x} ${b.y}`;
+}
+const legPaths = nodes.map((_, i) => arc(stops[i], stops[i + 1]));
 
 export function InteractiveMap() {
   const [activeNodeIndex, setActiveNodeIndex] = useState(0);
   const activeNode = nodes[activeNodeIndex];
+  const reduceMotion = useReducedMotion();
+  const progress = useMotionValue(0);
+  const legRefs = useRef<(SVGPathElement | null)[]>([]);
+  const planeRef = useRef<SVGGElement>(null);
+  const routeLeft = useTransform(progress, (p) => `${p * 100}%`);
+
+  // Place the plane on the active leg at progress p, nose along the tangent.
+  const place = (p: number) => {
+    const path = legRefs.current[activeNodeIndex];
+    if (!path || !planeRef.current) return;
+    const len = path.getTotalLength();
+    const a = path.getPointAtLength(Math.max(0, p * len - 1));
+    const b = path.getPointAtLength(Math.min(len, p * len + 1));
+    const pt = path.getPointAtLength(p * len);
+    const angle = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
+    planeRef.current.setAttribute("transform", `translate(${pt.x} ${pt.y}) rotate(${angle})`);
+  };
+  useMotionValueEvent(progress, "change", place);
+
+  // Every leg change = a fresh takeoff from that leg's origin.
+  useEffect(() => {
+    progress.set(0);
+    place(0);
+    const controls = animate(progress, 1, { duration: reduceMotion ? 0 : 1.8, ease: [0.45, 0, 0.25, 1] });
+    return () => controls.stop();
+  }, [activeNodeIndex]);
+
+  const select = (i: number) => setActiveNodeIndex(Math.max(0, Math.min(nodes.length - 1, i)));
 
   return (
     <div className="w-full flex flex-col md:flex-row gap-8 bg-[#050505] border border-white/10 rounded-3xl p-6 relative overflow-hidden shadow-xl group transform-gpu backface-hidden">
-      {/* Background Decor */}
-      <div
-        className="absolute inset-0 opacity-20 pointer-events-none"
-        style={{
-          backgroundImage: "radial-gradient(circle at 2px 2px, rgba(255,255,255,0.15) 1px, transparent 0)",
-          backgroundSize: "32px 32px",
-        }}
-      />
-
-      {/* Ambient Glows */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none translate-x-1/2 -translate-y-1/2" />
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl pointer-events-none -translate-x-1/2 translate-y-1/2" />
-
       {/* Map Area */}
-      <div className="flex-1 relative aspect-4/3 md:aspect-2/1 min-h-[400px] border border-white/5 bg-black/40 rounded-2xl overflow-hidden shadow-inner flex items-center justify-center">
-        {/* Navigation Grid Overlays */}
-        <div className="absolute inset-0 opacity-10 pointer-events-none">
-          <div className="absolute top-4 left-4 font-mono text-[8px] text-zinc-500 uppercase tracking-widest">
-            NAV POS: 49.1967° N, 123.1815° W
-          </div>
-          <div className="absolute bottom-4 right-4 font-mono text-[8px] text-zinc-500 uppercase tracking-widest">
-            HDG: 284° // ALT: 35000ft
-          </div>
-          <div className="absolute top-1/2 left-0 w-full h-px bg-white/5" />
-          <div className="absolute left-1/2 top-0 h-full w-px bg-white/5" />
-        </div>
-        <svg viewBox="0 0 1000 400" className="w-full h-full absolute inset-0 z-10">
-          <defs>
-            <linearGradient id="pathGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#facc15" stopOpacity="0.1" />
-              <stop offset="50%" stopColor="#facc15" stopOpacity="0.4" />
-              <stop offset="100%" stopColor="#facc15" stopOpacity="1" />
-            </linearGradient>
-            <filter id="nodeGlow">
-              <feGaussianBlur stdDeviation="3" result="glow" />
-              <feColorMatrix type="matrix" values="0 0 0 0 0.98  0 0 0 0 0.8  0 0 0 0 0.08  0 0 0 0.6 0" />
-              <feComposite in="SourceGraphic" in2="glow" operator="over" />
-            </filter>
-          </defs>
+      <div className="flex-1 relative aspect-4/3 md:aspect-2/1 border border-white/5 bg-black/40 rounded-2xl overflow-hidden">
+        <svg viewBox="0 0 1000 500" className="w-full h-full absolute inset-0" role="group" aria-label="Flight path">
+          {/* Graticule */}
+          <g stroke="rgba(255,255,255,0.04)" strokeWidth="1">
+            {[100, 200, 300, 400].map((y) => <line key={`h${y}`} x1="0" x2="1000" y1={y} y2={y} />)}
+            {[200, 400, 600, 800].map((x) => <line key={`v${x}`} y1="0" y2="500" x1={x} x2={x} />)}
+          </g>
 
-          {/* Dotted path background */}
-          <path d={flightPath} fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="2" strokeDasharray="6 10" />
-
-          {/* Active Path with Glow */}
-          <motion.path
-            d={flightPath}
-            fill="none"
-            stroke="url(#pathGradient)"
-            strokeWidth="3.5"
-            className="drop-shadow-[0_0_12px_rgba(250,204,21,0.5)]"
-            initial={{ pathLength: 0 }}
-            animate={{ pathLength: 1 }}
-            transition={{ duration: 2, ease: "easeInOut" }}
-          />
-
-          {/* Render Nodes */}
-          {nodes.map((node, i) => {
-            const isActive = activeNodeIndex === i;
+          {/* Legs */}
+          {legPaths.map((d, i) => {
+            const done = i < activeNodeIndex;
+            const current = i === activeNodeIndex;
             return (
-              <g key={node.id} className="cursor-pointer group/node" onClick={() => setActiveNodeIndex(i)}>
-                {/* Hit area */}
-                <circle cx={node.cx} cy={node.cy} r={40} fill="transparent" />
+              <g key={d} className="cursor-pointer" onClick={() => select(i)}>
+                <path d={d} fill="none" stroke="transparent" strokeWidth="24" />
+                <path
+                  ref={(el) => (legRefs.current[i] = el)}
+                  d={d}
+                  fill="none"
+                  strokeLinecap="round"
+                  className="transition-all duration-500"
+                  stroke={done ? "rgba(250,204,21,0.45)" : "rgba(255,255,255,0.14)"}
+                  strokeWidth={done ? 2 : 1.5}
+                  strokeDasharray={done ? undefined : "4 8"}
+                />
+                {current && (
+                  <motion.path
+                    d={d}
+                    fill="none"
+                    stroke="#facc15"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    style={{ pathLength: progress }}
+                  />
+                )}
+              </g>
+            );
+          })}
 
-                {/* Ring Outer */}
-                <motion.circle
-                  cx={node.cx}
-                  cy={node.cy}
-                  animate={{
-                    r: isActive ? 12 : 10,
-                    fill: isActive ? "rgba(250, 204, 21, 1)" : "rgba(0,0,0,1)",
-                  }}
+          {/* Airports */}
+          {stops.map((stop, i) => {
+            const leg = Math.max(0, i - 1); // clicking an airport flies the leg that lands there
+            const isDest = i === activeNodeIndex + 1;
+            const visited = i <= activeNodeIndex;
+            return (
+              <g
+                key={stop.code}
+                role="button"
+                tabIndex={0}
+                aria-label={`${stop.code}${i > 0 ? `, ${nodes[i - 1].year}` : ""}`}
+                aria-pressed={isDest}
+                className="cursor-pointer outline-none group/node"
+                onClick={() => select(leg)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(leg); }
+                  if (e.key === "ArrowRight") select(activeNodeIndex + 1);
+                  if (e.key === "ArrowLeft") select(activeNodeIndex - 1);
+                }}>
+                <circle cx={stop.x} cy={stop.y} r={28} fill="transparent" />
+                {isDest && (
+                  <circle cx={stop.x} cy={stop.y} r={9} fill="none" stroke="#facc15" strokeWidth="1.5" className="animate-ping origin-center [transform-box:fill-box]" />
+                )}
+                <circle
+                  cx={stop.x}
+                  cy={stop.y}
+                  r={isDest ? 8 : 6}
+                  fill={isDest ? "#facc15" : "#0a0a0a"}
+                  strokeWidth="2"
                   className={cn(
-                    "stroke-[2px] transition-colors duration-500",
-                    isActive ? "stroke-primary" : "stroke-zinc-600 group-hover/node:stroke-zinc-400",
+                    "transition-all duration-500 group-focus-visible/node:stroke-white",
+                    isDest || visited ? "stroke-primary" : "stroke-zinc-600 group-hover/node:stroke-zinc-400",
                   )}
                 />
-
-                {/* Center dot (only visible when not active or as a subtle core) */}
-                <circle
-                  cx={node.cx}
-                  cy={node.cy}
-                  r={2.5}
-                  className={cn("transition-all duration-500", isActive ? "fill-black" : "fill-zinc-700")}
-                />
-
-                {/* Label */}
+                <circle cx={stop.x} cy={stop.y} r={2} className={isDest ? "fill-black" : visited ? "fill-primary" : "fill-zinc-600"} />
                 <text
-                  x={node.cx}
-                  y={node.cy + 30}
+                  x={stop.x}
+                  y={stop.y + 30}
                   textAnchor="middle"
                   className={cn(
-                    "font-mono text-[10px] uppercase font-bold tracking-[0.2em] transition-all duration-500",
-                    isActive ? "fill-primary" : "fill-zinc-600 group-hover/node:fill-zinc-400",
+                    "font-mono text-[13px] font-bold tracking-[0.15em] uppercase transition-colors duration-500",
+                    isDest ? "fill-primary" : visited ? "fill-zinc-300" : "fill-zinc-600 group-hover/node:fill-zinc-400",
                   )}>
-                  {node.dest}
+                  {stop.code}
+                </text>
+                <text x={stop.x} y={stop.y + 46} textAnchor="middle" className="font-mono text-[10px] tracking-widest fill-zinc-600">
+                  {i === 0 ? "ORIGIN" : nodes[i - 1].year}
                 </text>
               </g>
             );
           })}
-        </svg>
 
-        {/* Airplane Layer */}
-        <div className="absolute inset-0 pointer-events-none z-20">
-          <svg viewBox="0 0 1000 400" className="w-full h-full overflow-visible">
-            <motion.g
-              initial={false}
-              animate={{
-                offsetDistance: activeNodeIndex === 0 ? "0%" : activeNodeIndex === 1 ? "51.5%" : "100%",
-              }}
-              transition={{ type: "spring", stiffness: 45, damping: 15 }}
-              style={{
-                offsetPath: `path("${flightPath}")`,
-                offsetRotate: "auto 90deg",
-              }}>
-              <g transform="translate(-12, -12) rotate(-45)">
-                <Plane className="w-6 h-6 text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.5)] fill-white" />
-              </g>
-            </motion.g>
-          </svg>
-        </div>
+          {/* Aircraft */}
+          <g ref={planeRef} className="pointer-events-none">
+            {/* Airliner silhouette, nose on +x so rotate() = heading */}
+            <path
+              transform="scale(1.1)"
+              d="M18 0C18-1.6 16.5-2.6 14-2.6H4L-5-17H-9L-4-2.6H-12L-16.5-8H-19L-16.5-1.2Q-17.5 0-16.5 1.2L-19 8H-16.5L-12 2.6H-4L-9 17H-5L4 2.6H14C16.5 2.6 18 1.6 18 0Z"
+              fill="#fff"
+              stroke="#050505"
+              strokeWidth="1.2"
+              strokeLinejoin="round"
+            />
+          </g>
+        </svg>
       </div>
 
       {/* Details Panel (Avionics style) */}
@@ -199,7 +234,7 @@ export function InteractiveMap() {
             <div className="flex justify-between items-center mb-6">
               <div className="flex flex-col">
                 <span className="text-[9px] font-mono text-zinc-500 tracking-[0.3em] uppercase mb-1">NAV LOG</span>
-                <span className="text-3xl font-mono font-bold text-primary [text-shadow:0_0_15px_rgba(250,204,21,0.3)]">
+                <span className="text-3xl font-mono font-bold text-primary">
                   {activeNode.year}
                 </span>
               </div>
@@ -217,15 +252,12 @@ export function InteractiveMap() {
                 <span className="text-[8px] font-mono text-zinc-600">FROM</span>
                 <span className="text-xs font-mono font-bold text-zinc-400">{activeNode.origin}</span>
               </div>
-              <div className="flex-1 flex flex-col items-center">
-                <div className="w-full h-px bg-zinc-800 relative">
-                  <motion.div
-                    className="absolute inset-y-0 left-0 bg-primary/40 w-1/4"
-                    animate={{ x: ["0%", "400%"] }}
-                    transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
-                  />
-                </div>
-                <Plane className="w-3 h-3 text-zinc-700 mt-1 rotate-45" />
+              <div className="flex-1 relative h-4 flex items-center">
+                <div className="w-full h-px bg-zinc-800" />
+                <motion.div className="absolute left-0 h-px w-full bg-primary/60 origin-left" style={{ scaleX: progress }} />
+                <motion.div className="absolute -translate-x-1/2" style={{ left: routeLeft }}>
+                  <Plane className="w-3 h-3 text-primary rotate-45" />
+                </motion.div>
               </div>
               <div className="flex flex-col items-end">
                 <span className="text-[8px] font-mono text-zinc-600">TO</span>
@@ -251,15 +283,16 @@ export function InteractiveMap() {
                   {activeNode.status}
                 </span>
               </div>
-              <div className="flex gap-1">
-                {[1, 2, 3].map((bit) => (
-                  <div
-                    key={bit}
+              <div className="flex gap-1.5">
+                {nodes.map((n, i) => (
+                  <button
+                    key={n.id}
+                    onClick={() => select(i)}
+                    aria-label={`Leg ${i + 1}: ${n.title}`}
                     className={cn(
-                      "w-1.5 h-1.5 rounded-full",
-                      activeNode.status === "ACTIVE" ? "bg-primary/40 animate-pulse" : "bg-white/5",
+                      "h-1.5 rounded-full transition-all duration-300",
+                      i === activeNodeIndex ? "w-5 bg-primary" : "w-1.5 bg-white/15 hover:bg-white/30",
                     )}
-                    style={{ animationDelay: `${bit * 0.2}s` }}
                   />
                 ))}
               </div>

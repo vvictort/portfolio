@@ -1,5 +1,5 @@
-import React from "react";
-import { FolderGit2, ExternalLink } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import { FolderGit2, ExternalLink, Trophy, X } from "lucide-react";
 import { motion } from "framer-motion";
 import { cn } from "../../utils";
 
@@ -11,17 +11,84 @@ export interface Project {
   title: string;
   date: string;
   category: string;
-  description: string;
-  tags: string[];
+  summary: string;
+  stack: Record<string, string[]>;
+  contributions: string[];
   github?: string;
   live?: string;
+  devpost?: string;
+  award?: string;
 }
 
 interface Props {
   projects: Project[];
 }
 
+function ProjectLinks({ proj }: { proj: Project }) {
+  return (
+    <div className="relative z-20 flex items-center gap-4">
+      {proj.github && (
+        <a
+          href={proj.github}
+          target="_blank"
+          rel="noreferrer"
+          className="flex-1 flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-sm py-3 text-sm font-mono tracking-wide transition-colors duration-300">
+          <FolderGit2 className="w-4 h-4" />
+          <span>REPO</span>
+        </a>
+      )}
+      {proj.live && (
+        <a
+          href={proj.live}
+          target="_blank"
+          rel="noreferrer"
+          className="flex-1 flex items-center justify-center gap-2 bg-primary/10 hover:bg-primary/20 border border-primary/30 text-primary rounded-sm py-3 text-sm font-mono tracking-wide font-medium transition-colors duration-300">
+          <ExternalLink className="w-4 h-4" />
+          <span>LIVE</span>
+        </a>
+      )}
+      {proj.devpost && (
+        <a
+          href={proj.devpost}
+          target="_blank"
+          rel="noreferrer"
+          className="flex-1 flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-sm py-3 text-sm font-mono tracking-wide transition-colors duration-300">
+          <ExternalLink className="w-4 h-4" />
+          <span>DEVPOST</span>
+        </a>
+      )}
+    </div>
+  );
+}
+
+function StatusBadge({ status }: { status: string }) {
+  const landed = status === "LANDED";
+  return (
+    <div className="inline-flex self-start items-center gap-2 px-3 py-1.5 rounded-sm border border-white/10">
+      <span className={cn("w-1.5 h-1.5 rounded-full", landed ? "bg-green-500" : "bg-cyan-500")} />
+      <span className={cn("font-mono text-xs uppercase tracking-widest", landed ? "text-green-500" : "text-cyan-500")}>
+        {status}
+      </span>
+    </div>
+  );
+}
+
+function AwardBadge({ award }: { award: string }) {
+  return (
+    <div className="inline-flex self-start items-center gap-2 px-3 py-1.5 rounded-sm border border-primary/40 bg-primary/10 text-primary">
+      <Trophy className="w-3.5 h-3.5 shrink-0" />
+      <span className="font-mono text-xs uppercase tracking-widest">{award}</span>
+    </div>
+  );
+}
+
 export function DestinationsSection({ projects }: Props) {
+  const [selected, setSelected] = useState<Project | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    if (selected) dialogRef.current?.showModal();
+  }, [selected]);
   const containerVars = {
     hidden: { opacity: 0 },
     show: { opacity: 1, transition: { staggerChildren: 0.08 } },
@@ -61,7 +128,7 @@ export function DestinationsSection({ projects }: Props) {
           <motion.div
             variants={itemVars}
             key={i}
-            className="group relative bg-[#050505] border border-white/10 rounded-sm hover:border-primary/30 transition-colors duration-300 flex flex-col overflow-hidden h-full transform-gpu backface-hidden">
+            className="group relative cursor-pointer bg-[#050505] border border-white/10 rounded-sm hover:border-primary/30 transition-colors duration-300 flex flex-col overflow-hidden h-full transform-gpu backface-hidden">
             <div className="p-8 relative z-10 flex flex-col flex-1">
               <div className="flex items-center justify-between mb-8">
                 <span className="text-primary font-mono text-xs tracking-widest uppercase bg-primary/10 px-3 py-1 rounded-sm border border-primary/20">
@@ -75,60 +142,117 @@ export function DestinationsSection({ projects }: Props) {
               </div>
 
               <h3 className="text-2xl font-medium tracking-tight text-white mb-4 text-balance group-hover:text-primary transition-colors duration-300">
-                {proj.title}
+                {/* Stretched button: the whole card opens the details, links sit above it */}
+                <button
+                  type="button"
+                  onClick={() => setSelected(proj)}
+                  className="text-left after:absolute after:inset-0 after:z-10 focus-visible:outline-none after:rounded-sm focus-visible:after:ring-2 focus-visible:after:ring-primary/60">
+                  {proj.title}
+                </button>
               </h3>
-              <p className="text-zinc-300 text-base leading-relaxed mb-8 flex-1 max-w-[65ch] text-pretty">{proj.description}</p>
+              <p className="text-zinc-300 text-base leading-relaxed mb-8 flex-1 max-w-[65ch] text-pretty">{proj.summary}</p>
 
-              <div className="flex items-center justify-between mb-8">
-                <div className="flex items-center gap-2 bg-black/40 px-3 py-1.5 rounded-sm border border-white/5">
-                  <span
-                    className={cn(
-                      "w-1.5 h-1.5 rounded-full",
-                      proj.status === "LANDED" ? "bg-green-500" : "bg-cyan-500",
+              <div className="mb-6 flex flex-wrap gap-2">
+                <StatusBadge status={proj.status} />
+                {proj.award && <AwardBadge award={proj.award} />}
+              </div>
+
+              {(() => {
+                const all = Object.values(proj.stack).flat();
+                return (
+                  <div className="flex flex-wrap gap-2 mb-8">
+                    {all.slice(0, 5).map((tag) => (
+                      <span key={tag} className="px-2.5 py-1 rounded-sm font-mono text-xs tracking-wide text-zinc-300 border border-white/10">
+                        {tag}
+                      </span>
+                    ))}
+                    {all.length > 5 && (
+                      <span className="px-2.5 py-1 font-mono text-xs tracking-wide text-zinc-500">+{all.length - 5}</span>
                     )}
-                  />
-                  <span
-                    className={cn(
-                      "font-mono text-xs uppercase tracking-widest",
-                      proj.status === "LANDED" ? "text-green-500" : "text-cyan-500",
-                    )}>
-                    {proj.status}
-                  </span>
-                </div>
-              </div>
+                  </div>
+                );
+              })()}
 
-              <div className="flex flex-wrap gap-2 mb-8">
-                {proj.tags.map((tag, j) => (
-                  <span
-                    key={j}
-                    className="px-2.5 py-1 rounded-sm font-mono text-xs tracking-wide text-zinc-300 border border-white/10">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-
-              <div className="flex items-center gap-4 pt-6 border-t border-white/10 mt-auto">
-                {proj.github && (
-                <a
-                  href={proj.github}
-                  className="flex-1 flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-sm py-3 text-sm font-mono tracking-wide transition-colors duration-300">
-                  <FolderGit2 className="w-4 h-4" />
-                  <span>REPO</span>
-                </a>
-                )}
-                {proj.live && (
-                  <a
-                    href={proj.live}
-                    className="flex-1 flex items-center justify-center gap-2 bg-primary/10 hover:bg-primary/20 border border-primary/30 text-primary rounded-sm py-3 text-sm font-mono tracking-wide font-medium transition-colors duration-300">
-                    <ExternalLink className="w-4 h-4" />
-                    <span>LIVE</span>
-                  </a>
-                )}
+              <div className="pt-6 border-t border-white/10 mt-auto flex flex-col gap-3">
+                <span className="font-mono text-[10px] uppercase tracking-widest text-zinc-500">
+                  Click card for flight details
+                </span>
+                <ProjectLinks proj={proj} />
               </div>
             </div>
           </motion.div>
         ))}
       </motion.div>
+
+      <dialog
+        ref={dialogRef}
+        onClose={() => setSelected(null)}
+        onClick={(e) => e.target === dialogRef.current && dialogRef.current.close()}
+        aria-labelledby="project-dialog-title"
+        className="m-auto w-[calc(100%-2rem)] max-w-2xl max-h-[85vh] bg-[#0a0a0a] text-white border border-white/10 rounded-sm p-0 backdrop:bg-black/75"
+        data-lenis-prevent>
+        {selected && (
+          <div className="p-6 md:p-8 flex flex-col gap-8">
+            <div className="flex items-start justify-between gap-4">
+              <div className="flex flex-col gap-3">
+                <span className="text-primary font-mono text-xs tracking-widest uppercase">
+                  GATE {selected.gate} · {selected.code} · {selected.context}
+                </span>
+                <h3 id="project-dialog-title" className="text-3xl font-medium tracking-tight text-balance">
+                  {selected.title}
+                </h3>
+                <div className="flex flex-wrap gap-2">
+                  <StatusBadge status={selected.status} />
+                  {selected.award && <AwardBadge award={selected.award} />}
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => dialogRef.current?.close()}
+                aria-label="Close"
+                className="shrink-0 p-2 -m-2 rounded-sm text-zinc-400 hover:text-white hover:bg-white/5 transition-colors">
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <p className="text-zinc-300 leading-relaxed text-pretty">{selected.summary}</p>
+
+            <section className="flex flex-col gap-4">
+              <h4 className="font-mono text-xs uppercase tracking-widest text-zinc-500">What I did</h4>
+              <ul className="flex flex-col gap-3">
+                {selected.contributions.map((c) => (
+                  <li key={c} className="flex gap-3 text-zinc-300 text-sm leading-relaxed">
+                    <span className="mt-2 w-1 h-1 shrink-0 rounded-full bg-primary" />
+                    {c}
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            <section className="flex flex-col gap-4">
+              <h4 className="font-mono text-xs uppercase tracking-widest text-zinc-500">Tech stack</h4>
+              <dl className="flex flex-col gap-3">
+                {Object.entries(selected.stack).map(([group, items]) => (
+                  <div key={group} className="grid grid-cols-1 sm:grid-cols-[8rem_1fr] gap-2 sm:gap-4">
+                    <dt className="font-mono text-xs uppercase tracking-widest text-zinc-400 sm:pt-1.5">{group}</dt>
+                    <dd className="flex flex-wrap gap-2">
+                      {items.map((t) => (
+                        <span key={t} className="px-2.5 py-1 rounded-sm font-mono text-xs tracking-wide text-zinc-300 border border-white/10">
+                          {t}
+                        </span>
+                      ))}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+
+            <div className="pt-6 border-t border-white/10">
+              <ProjectLinks proj={selected} />
+            </div>
+          </div>
+        )}
+      </dialog>
     </div>
   );
 }

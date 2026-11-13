@@ -7,16 +7,34 @@
     "title": "Lullalink",
     "date": "2026-02-07",
     "category": "Web App",
-    "description": "Lullalink is a web-based baby monitoring app that lets parents use two devices as a live monitor, one acting as the baby-side camera and the other as the parent-side viewer, even when they are on different networks. Its goal is to reduce the burden and stress of constantly checking in by using AI to flag meaningful movement patterns and send real-time alerts, so parents can feel more at ease. It is also designed to be cost-effective by turning devices families already have into a monitoring setup, while still offering calming tools like text-to-speech and lullaby features to help soothe a baby remotely.",
-    "tags": [
-      "Vite",
-      "React/TS",
-      "Node/Express",
-      "Tailwind CSS",
-      "MongoDB Atlas",
-      "Gemini API",
-      "ElevenLabs",
-      "Firebase Auth"
+    "summary": "Turns two devices a family already owns into a baby monitor: one streams, the other watches, on any network. AI flags risky movement and sends alerts, so parents don't have to keep checking the feed.",
+    "stack": {
+      "Frontend": [
+        "React 19",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS",
+        "WebRTC",
+        "TensorFlow.js"
+      ],
+      "Backend": [
+        "Node/Express",
+        "Socket.IO",
+        "MongoDB Atlas",
+        "Firebase Auth"
+      ],
+      "AI & Services": [
+        "Gemini API",
+        "ElevenLabs",
+        "SendGrid"
+      ]
+    },
+    "contributions": [
+      "Built auto-pairing baby and parent device modes over WebRTC, with a STUN/TURN endpoint so streams work across different networks.",
+      "Built the Gemini motion-threat classifier with rate limiting, truncated-JSON recovery and a rule-based fallback, so alerts keep working when the API fails.",
+      "Shipped real-time Socket.IO alerts and SendGrid emails with an inline camera snapshot, routed to each user's own notification room.",
+      "Integrated ElevenLabs text-to-speech, voice cloning and AI lullabies, streamed to the baby device with live playback progress for the parent.",
+      "Built the Firebase and MongoDB auth backend, with password strength rules enforced on both client and server."
     ],
     "github": "https://github.com/vvictort/htc-2026"
   },
@@ -28,13 +46,33 @@
     "title": "MediCare+",
     "date": "2026-01-25",
     "category": "Web App",
-    "description": "MediCare+ is a health navigation platform built for the TELUS + TECHNATION hackathon that helps Canadian patients understand their own medical records. Users upload prescriptions or medical PDFs, which get digitized via OCR and processed by an AI that translates clinical jargon into plain-language summaries — along with a personalized list of questions to bring to their next appointment. Built with Next.js, Node/Express, MongoDB, and a separate Python service for document parsing, with Firebase ensuring each patient's data stays strictly private and isolated.",
-    "tags": [
-      "Vite",
-      "React/TS",
-      "Tailwind CSS",
-      "Firebase Auth",
-      "Gemini API"
+    "summary": "Helps patients understand their own medical records. Upload a prescription or PDF and get a plain-language summary, plus questions to ask at the next appointment. Each record is visible only to its owner.",
+    "stack": {
+      "Frontend": [
+        "Next.js",
+        "React 19",
+        "TypeScript",
+        "Tailwind CSS",
+        "Framer Motion"
+      ],
+      "Backend": [
+        "Node/Express",
+        "MongoDB",
+        "Firebase Auth",
+        "Multer"
+      ],
+      "AI & Data": [
+        "Gemma 3 27B",
+        "Python",
+        "Tesseract OCR"
+      ]
+    },
+    "contributions": [
+      "Built the entire Next.js frontend solo, including a reusable claymorphism component library and Framer Motion navigation.",
+      "Built a medical-records dashboard with authenticated uploads, cached in-app PDF and image previews, and file type and size checks.",
+      "Wired AI explanations end to end: extracted PDF text in the browser with pdf.js and sent it to the LLM for plain-language summaries.",
+      "Implemented Firebase email and Google sign-in with protected routes, live password criteria and readable error messages.",
+      "Added transactional email via Resend for analysis-ready and security alerts, with per-user preferences stored in Firestore."
     ],
     "github": "https://github.com/vvictort/telustech-2026"
   },
@@ -46,37 +84,72 @@
     "title": "PlayItForward",
     "date": "2026-01-18",
     "category": "Web App",
-    "description": "PlayItForward is a community platform built at nwHacks 2026 that lets families donate, browse, and request pre-loved toys — reducing toy waste while connecting those who have with those who need. The core feature is an AI-powered donation flow where a user simply uploads a photo of a toy and Google Gemini automatically classifies it, making listings effortless. The app is built with React and Vite on the frontend, an Express/TypeScript backend, Snowflake as the database, and Firebase for authentication — all tied together with a clean neumorphic UI and smooth animations.",
-    "tags": [
-      "Vite",
-      "React/TS",
-      "Node/Express",
-      "Tailwind CSS",
-      "Snowflake",
-      "Firebase Auth",
-      "Gemini API"
+    "summary": "A toy-donation marketplace: donors list pre-loved toys by snapping a photo, and families in need browse and claim them. It keeps toys out of landfills and makes donating take seconds.",
+    "stack": {
+      "Frontend": [
+        "React 19",
+        "Vite",
+        "Tailwind CSS",
+        "Framer Motion",
+        "React Router"
+      ],
+      "Backend": [
+        "Express 5",
+        "TypeScript",
+        "Snowflake",
+        "Firebase Admin"
+      ],
+      "AI": [
+        "Gemini API"
+      ]
+    },
+    "contributions": [
+      "Built the claim-a-toy flow end to end, including an Express and Snowflake endpoint that checks availability and blocks self-claims.",
+      "Built the Browse page on the toys REST API with category, age and condition filters and per-toy image galleries.",
+      "Built in-browser camera capture with WebRTC and canvas JPEG compression, falling back to the native camera on mobile.",
+      "Integrated Firebase Google sign-in with an auth context, protected routes and an API client that attaches ID tokens to requests.",
+      "Hardened forms with sanitization, phone formatting and consistent validation, and added a demo account for judges."
     ],
-    "github": "https://github.com/vvictort/htc-2026",
-    "live": "http://playitfwd.tech:5173/"
+    "github": "https://github.com/vvictort/nwhacks-2026",
+    "live": "http://playitfwd.tech:5173/",
+    "award": "Winner · MLH Best .Tech Domain",
+    "devpost": "https://devpost.com/software/toyshare"
   },
   {
     "code": "CCO",
-    "context": "StormHacks 2026",
+    "context": "StormHacks 2025",
     "gate": "C2",
     "status": "LANDED",
     "title": "Carbon Compass",
     "date": "2025-10-04",
     "category": "Web App",
-    "description": "Carbon Compass is an interactive web application that empowers users to reduce their environmental impact through informed transportation choices. Simply enter your origin and destination, and our app will show you multiple route options with their respective carbon footprints, helping you choose the most sustainable way to travel.",
-    "tags": [
-      "Vite",
-      "React/JS",
-      "Tailwind CSS",
-      "JavaScript",
-      "Google Cloud APIs"
+    "summary": "A route planner that shows the carbon cost of each way to get somewhere (walking, cycling, transit or driving) so people can choose the greener trip before they leave.",
+    "stack": {
+      "Frontend": [
+        "React",
+        "Vite",
+        "Tailwind CSS",
+        "Google Maps JS API"
+      ],
+      "Backend": [
+        "Node/Express",
+        "Google Maps APIs",
+        "Open-Meteo"
+      ],
+      "Deploy": [
+        "Vercel"
+      ]
+    },
+    "contributions": [
+      "Built live GPS trip tracking with watchPosition, Haversine distance and polyline decoding for route progress and a dynamic ETA.",
+      "Built an Express directions API over Google Maps with request validation, centralized error handling and a client-side fallback.",
+      "Added Google Places autocomplete, saved recent searches and fresh current-location lookup to the route search.",
+      "Designed the landing page and the collapsible carbon, weather and trip panels, including a custom dark-mode map theme.",
+      "Refactored the panels into modular components and hooks, and deployed the client and API to Vercel."
     ],
     "github": "https://github.com/ExxML/CarbonCompass",
-    "live": "https://carboncompass.vercel.app/"
+    "live": "https://carboncompass.vercel.app/",
+    "devpost": "https://devpost.com/software/carbon-compass-g8djwa"
   },
   {
     "code": "HSA",
@@ -86,14 +159,31 @@
     "title": "Peak Mountain Resort Case Study",
     "date": "2025-02-27",
     "category": "Data Analytics",
-    "description": "Peak Mountain Resort is a data science project built for the Bolt Bootcamp 2026 case competition that analyzes guest review data to surface actionable insights for a fictional mountain resort. It applies sentiment scoring and topic modelling using Google Cloud's Natural Language API and Vertex AI, combining TF-IDF and LDA to classify reviews into meaningful themes. The pipeline pulls raw data from Google Cloud Storage and outputs structured results, helping identify what guests love, what they complain about, and where operational improvements should be focused.",
-    "tags": [
-      "Python",
-      "scikit-learn",
-      "NLP",
-      "LDA",
-      "Sentiment Analysis",
-      "Topic Modelling"
+    "summary": "Case-competition analysis of a resort's guest reviews. It scores sentiment and sorts feedback into themes, so management knows what guests love and what to fix first.",
+    "stack": {
+      "Language": [
+        "Python",
+        "pandas",
+        "scikit-learn",
+        "seaborn"
+      ],
+      "Google Cloud": [
+        "Natural Language API",
+        "Vertex AI",
+        "Cloud Storage"
+      ],
+      "Methods": [
+        "Sentiment Analysis",
+        "Text Embeddings",
+        "TF-IDF",
+        "LDA"
+      ]
+    },
+    "contributions": [
+      "Scored sentiment on 525 guest reviews with the Cloud Natural Language API, weighting score by magnitude to rank satisfaction.",
+      "Classified reviews into 6 themes and 21 sub-themes using Vertex AI text embeddings and cosine similarity.",
+      "Pulled complaint drivers with TF-IDF and LDA, finding Emergency Response was the only net-negative core theme.",
+      "Ported the notebook from a GCP VM to run locally with service-account auth and pinned dependencies."
     ],
     "github": "https://github.com/vvictort/ubc-bolt-2025"
   },
@@ -105,13 +195,27 @@
     "title": "PLAICraft: Age Groups Likely To Contribute More to Data",
     "date": "2024-10-04",
     "category": "Data Analytics",
-    "description": "This project investigates how player age relates to gaming engagement using real-world data from the PLAI Lab at UBC. The goal is to identify which age groups contribute the most playtime, helping the PLAICraft Research Team prioritize data collection for AI research. The analysis uses R with a KNN regression model, evaluated via 10-fold cross-validation and RMSPE.",
-    "tags": [
-      "R",
-      "Statistics",
-      "KNN",
-      "RMSPE",
-      "ggplot2"
+    "summary": "Which players should a research lab recruit to collect the most gameplay data? Modelled playtime by age and found university-age players (17–20) contribute the most.",
+    "stack": {
+      "Language": [
+        "R",
+        "Jupyter"
+      ],
+      "Libraries": [
+        "tidymodels",
+        "tidyverse",
+        "ggplot2"
+      ],
+      "Methods": [
+        "KNN Regression",
+        "10-fold CV",
+        "RMSPE"
+      ]
+    },
+    "contributions": [
+      "Framed the research question (which age group contributes the most gameplay data) and wrote the introduction, backed by peer-reviewed sources.",
+      "Wrangled the 196-player PLAI dataset in R and the tidyverse, and wrote the data-loading, wrangling and EDA methods.",
+      "Coordinated the 4-person team as top committer: set up the repo, split the tasks and merged work into the final report."
     ],
     "github": "https://github.com/vvictort/plaicraft_knn_prediction"
   }
