@@ -42,7 +42,7 @@ export function DestinationsSection({ projects }: Props) {
         className="flex flex-col gap-2 relative">
         <span className="text-zinc-400 font-mono text-xs tracking-widest uppercase">GATE C3 · PROJECTS</span>
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 md:gap-0 mb-4 md:mb-0">
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-white text-balance">Destinations</h2>
+          <h2 className="text-4xl md:text-5xl font-semibold tracking-tight text-white text-balance">Destinations</h2>
           <a
             href="https://github.com/vvictort"
             className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors font-mono text-xs uppercase tracking-widest mt-2 md:mt-0">
@@ -64,7 +64,7 @@ export function DestinationsSection({ projects }: Props) {
             className="group relative bg-[#050505] border border-white/10 rounded-sm hover:border-primary/30 transition-colors duration-300 flex flex-col overflow-hidden h-full transform-gpu backface-hidden">
             <div className="p-8 relative z-10 flex flex-col flex-1">
               <div className="flex items-center justify-between mb-8">
-                <span className="text-primary font-mono text-xs font-medium tracking-widest uppercase bg-primary/10 px-3 py-1 rounded-sm border border-primary/20">
+                <span className="text-primary font-mono text-xs tracking-widest uppercase bg-primary/10 px-3 py-1 rounded-sm border border-primary/20">
                   GATE {proj.gate} · {proj.code}
                 </span>
                 <div className="flex items-center gap-2">
@@ -74,7 +74,7 @@ export function DestinationsSection({ projects }: Props) {
                 </div>
               </div>
 
-              <h3 className="text-2xl font-semibold tracking-tight text-white mb-4 text-balance group-hover:text-primary transition-colors duration-300">
+              <h3 className="text-2xl font-medium tracking-tight text-white mb-4 text-balance group-hover:text-primary transition-colors duration-300">
                 {proj.title}
               </h3>
               <p className="text-zinc-300 text-base leading-relaxed mb-8 flex-1 max-w-[65ch] text-pretty">{proj.description}</p>
@@ -89,7 +89,7 @@ export function DestinationsSection({ projects }: Props) {
                   />
                   <span
                     className={cn(
-                      "font-mono text-xs uppercase tracking-widest font-medium",
+                      "font-mono text-xs uppercase tracking-widest",
                       proj.status === "LANDED" ? "text-green-500" : "text-cyan-500",
                     )}>
                     {proj.status}

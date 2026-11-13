@@ -52,7 +52,7 @@ export function ArrivalsSection() {
 
             <div className="flex flex-col gap-1 z-10">
               <span className="text-primary font-mono text-xs tracking-widest uppercase mb-2">{contact.id}</span>
-              <h3 className="text-2xl font-semibold tracking-tight text-white mb-1 group-hover:text-primary transition-colors duration-300">
+              <h3 className="text-2xl font-medium tracking-tight text-white mb-1 group-hover:text-primary transition-colors duration-300">
                 {contact.name}
               </h3>
               <span className="text-zinc-400 font-mono text-sm">{contact.handle}</span>

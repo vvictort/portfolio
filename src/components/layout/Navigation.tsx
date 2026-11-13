@@ -211,7 +211,7 @@ export function Navigation() {
                       transition={{ type: "spring", stiffness: 500, damping: 35 }}
                     />
                   )}
-                  <div className="relative z-10 flex items-center gap-2 font-mono text-xs font-medium tracking-widest">
+                  <div className="relative z-10 flex items-center gap-2 font-mono text-xs tracking-widest">
                     <span>{link.label}</span>
                     <AnimatePresence mode="popLayout">
                       {isActive && (
@@ -293,7 +293,7 @@ export function Navigation() {
                       <div className="flex flex-col gap-1">
                         <span
                           className={cn(
-                            "font-mono text-xs tracking-widest mb-1 font-medium",
+                            "font-mono text-xs tracking-widest mb-1",
                             isActive ? "text-primary" : "text-zinc-400",
                           )}>
                           GATE {link.gate}

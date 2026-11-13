@@ -240,7 +240,7 @@ export function ContactSection() {
         className="flex flex-col gap-2 relative"
       >
         <span className="text-zinc-400 font-mono text-xs tracking-widest uppercase">GATE E5 · CONTACT</span>
-        <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-white text-balance mb-4">
+        <h2 className="text-4xl md:text-5xl font-semibold tracking-tight text-white text-balance mb-4">
           Get in touch
         </h2>
         <p className="text-zinc-300 text-lg max-w-[65ch] leading-relaxed text-pretty">
@@ -262,7 +262,7 @@ export function ContactSection() {
         >
 
           <div className="flex items-center justify-between pb-6 border-b border-white/5 mb-6">
-            <div className="flex items-center gap-2 text-primary font-mono text-xs font-medium tracking-widest uppercase">
+            <div className="flex items-center gap-2 text-primary font-mono text-xs tracking-widest uppercase">
               <Send className="w-4 h-4" />
               <span>SEND TRANSMISSION</span>
             </div>
@@ -366,7 +366,7 @@ export function ContactSection() {
             <button
               type="submit"
               disabled={submitStatus === "submitting"}
-              className="w-full flex items-center justify-center gap-2 cursor-pointer bg-primary/90 hover:bg-primary text-black font-bold uppercase tracking-widest px-6 py-4 rounded-sm transition-all  disabled:cursor-not-allowed disabled:opacity-70"
+              className="w-full flex items-center justify-center gap-2 cursor-pointer bg-primary/90 hover:bg-primary text-black font-semibold uppercase tracking-widest px-6 py-4 rounded-sm transition-all  disabled:cursor-not-allowed disabled:opacity-70"
             >
               <Send className="w-4 h-4" />
               <span>
@@ -391,7 +391,7 @@ export function ContactSection() {
             {submitStatus === "error" && fallbackEmail && (
               <a
                 href={fallbackMailtoHref}
-                className="self-start font-mono text-xs font-medium tracking-widest uppercase text-primary hover:text-primary/80 transition-colors"
+                className="self-start font-mono text-xs tracking-widest uppercase text-primary hover:text-primary/80 transition-colors"
               >
                 Open email draft
               </a>
@@ -405,12 +405,12 @@ export function ContactSection() {
             className="bg-[#0a0a0a] border border-white/5 rounded-sm p-6 md:p-8 flex flex-col relative overflow-hidden group shrink-0"
           >
 
-            <div className="flex items-center gap-2 text-primary font-mono text-xs font-medium tracking-widest uppercase mb-6">
+            <div className="flex items-center gap-2 text-primary font-mono text-xs tracking-widest uppercase mb-6">
               <FileText className="w-4 h-4" />
               <span>FLIGHT MANIFEST</span>
             </div>
 
-            <h3 className="text-2xl font-bold text-white mb-3">Resume / CV</h3>
+            <h3 className="text-2xl font-semibold text-white mb-3">Resume / CV</h3>
             <p className="text-zinc-300 text-base leading-relaxed mb-6">
               View or download my complete resume with experience, education,
               and skills.
@@ -420,7 +420,7 @@ export function ContactSection() {
               href="/resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex mt-auto self-start items-center gap-2 border border-primary/30 text-primary hover:bg-primary/10 transition-colors font-mono text-xs font-medium uppercase tracking-widest px-4 py-2.5 rounded-sm z-10"
+              className="inline-flex mt-auto self-start items-center gap-2 border border-primary/30 text-primary hover:bg-primary/10 transition-colors font-mono text-xs uppercase tracking-widest px-4 py-2.5 rounded-sm z-10"
             >
               <FileText className="w-4 h-4" />
               <span>OPEN RESUME</span>
@@ -433,7 +433,7 @@ export function ContactSection() {
             className="bg-[#0a0a0a] border border-white/5 rounded-sm p-6 md:p-8 flex flex-col relative overflow-hidden group lg:flex-1"
           >
 
-            <div className="flex items-center gap-2 text-primary font-mono text-xs font-medium tracking-widest uppercase mb-8">
+            <div className="flex items-center gap-2 text-primary font-mono text-xs tracking-widest uppercase mb-8">
               <PlaneTakeoff className="w-4 h-4" />
               <span>FLIGHT INFO</span>
             </div>

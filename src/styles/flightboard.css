@@ -23,7 +23,7 @@
 .fb-header h1 {
   font-family: var(--font-sans);
   font-size: clamp(2.75rem, 8vw, 4.5rem);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.05;
   color: white;
   letter-spacing: -0.03em;

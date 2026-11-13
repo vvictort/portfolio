@@ -60,7 +60,7 @@ export function AboutSection() {
         data-scroll-anchor
         className="flex flex-col gap-2">
         <span className="text-zinc-400 font-mono text-xs tracking-widest uppercase">GATE A1 · ABOUT</span>
-        <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-white text-balance mb-4">Flight Profile</h2>
+        <h2 className="text-4xl md:text-5xl font-semibold tracking-tight text-white text-balance mb-4">Flight Profile</h2>
       </motion.div>
 
       <motion.div
@@ -104,7 +104,7 @@ export function AboutSection() {
               </div>
               <div className="flex items-center gap-2 mt-3">
                 <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
-                <span className="text-green-500 font-mono text-xs uppercase tracking-widest font-medium">
+                <span className="text-green-500 font-mono text-xs uppercase tracking-widest">
                   Boarding
                 </span>
               </div>
@@ -171,7 +171,7 @@ export function AboutSection() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
             {Object.entries(skills).map(([category, items]) => (
               <div key={category} className="flex flex-col gap-4">
-                <span className="text-primary font-mono text-xs font-medium tracking-widest">{category}</span>
+                <span className="text-primary font-mono text-xs tracking-widest">{category}</span>
                 <div className="flex flex-col gap-2">
                   {items.map((item, i) => (
                     <div

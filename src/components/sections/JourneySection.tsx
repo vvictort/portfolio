@@ -22,7 +22,7 @@ export function JourneySection() {
         className="flex flex-col relative">
         <div data-scroll-anchor className="flex flex-col gap-2">
           <span className="text-zinc-400 font-mono text-xs tracking-widest uppercase">GATE B2 · JOURNEY</span>
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-white text-balance mb-12">Flight Path</h2>
+          <h2 className="text-4xl md:text-5xl font-semibold tracking-tight text-white text-balance mb-12">Flight Path</h2>
         </div>
 
         <div className="mt-8">
