@@ -239,9 +239,10 @@ export function ContactSection() {
         data-scroll-anchor
         className="flex flex-col gap-2 relative"
       >
-        <span className="text-zinc-400 font-mono text-xs tracking-widest uppercase">GATE E5 · CONTACT</span>
-        <h2 className="text-4xl md:text-5xl font-semibold tracking-tight text-white text-balance mb-4">
+        <span className="text-zinc-400 font-mono text-xs tracking-[0.14em] uppercase">GATE E5 / CONTACT</span>
+        <h2 className="text-4xl md:text-6xl font-medium tracking-[-0.04em] leading-[1.05] text-white text-balance mb-4">
           Get in touch
+          <span className="block text-white/40">The inbox is open.</span>
         </h2>
         <p className="text-zinc-300 text-lg max-w-[65ch] leading-relaxed text-pretty">
           Have a project in mind, want to collaborate, or just say hello? Send a

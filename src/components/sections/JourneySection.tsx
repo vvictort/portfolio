@@ -21,8 +21,11 @@ export function JourneySection() {
         viewport={{ once: true, margin: "-100px" }}
         className="flex flex-col relative">
         <div data-scroll-anchor className="flex flex-col gap-2">
-          <span className="text-zinc-400 font-mono text-xs tracking-widest uppercase">GATE B2 · JOURNEY</span>
-          <h2 className="text-4xl md:text-5xl font-semibold tracking-tight text-white text-balance mb-12">Flight Path</h2>
+          <span className="text-zinc-400 font-mono text-xs tracking-[0.14em] uppercase">GATE B2 / JOURNEY</span>
+          <h2 className="text-4xl md:text-6xl font-medium tracking-[-0.04em] leading-[1.05] text-white text-balance mb-12">
+            Flight Path
+            <span className="block text-white/40">How I got here.</span>
+          </h2>
         </div>
 
         <div className="mt-8">

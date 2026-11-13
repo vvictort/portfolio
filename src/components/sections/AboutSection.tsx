@@ -56,8 +56,11 @@ export function AboutSection() {
         transition={{ duration: 0.6 }}
         data-scroll-anchor
         className="flex flex-col gap-2">
-        <span className="text-zinc-400 font-mono text-xs tracking-widest uppercase">GATE A1 · ABOUT</span>
-        <h2 className="text-4xl md:text-5xl font-semibold tracking-tight text-white text-balance mb-4">Flight Profile</h2>
+        <span className="text-zinc-400 font-mono text-xs tracking-[0.14em] uppercase">GATE A1 / ABOUT</span>
+        <h2 className="text-4xl md:text-6xl font-medium tracking-[-0.04em] leading-[1.05] text-white text-balance mb-4">
+            Flight Profile
+            <span className="block text-white/40">Who's on board.</span>
+          </h2>
       </motion.div>
 
       <motion.div
@@ -71,7 +74,7 @@ export function AboutSection() {
           className="w-full bg-[#0a0a0a] border border-white/10 rounded-sm flex flex-col p-5 md:p-8 relative overflow-hidden">
           <div className="flex flex-col md:flex-row items-center justify-between mb-8 relative z-10 gap-8 md:gap-0">
             <div className="flex flex-col text-center md:text-left">
-              <span className="text-5xl md:text-6xl font-mono font-medium tracking-wider text-white">
+              <span className="text-5xl md:text-7xl font-display tracking-wider text-white">
                 YVR
               </span>
               <span className="text-zinc-400 font-mono text-xs mt-2 uppercase tracking-widest">Origin</span>
@@ -86,7 +89,7 @@ export function AboutSection() {
             </div>
 
             <div className="flex flex-col text-center md:text-right md:pr-8 md:border-r border-white/10">
-              <span className="text-5xl md:text-6xl font-mono font-medium tracking-wider text-white">
+              <span className="text-5xl md:text-7xl font-display tracking-wider text-white">
                 DEV
               </span>
               <span className="text-zinc-400 font-mono text-xs mt-2 uppercase tracking-widest">Destination</span>
@@ -95,7 +98,7 @@ export function AboutSection() {
             <div className="flex flex-col items-center justify-center md:pl-8 relative">
               <span className="text-zinc-400 font-mono text-xs uppercase mb-2 tracking-widest">Gate</span>
               <div className="px-4 py-2 bg-primary/10 border border-primary/20 rounded-sm">
-                <span className="text-primary text-3xl md:text-4xl font-mono font-medium">
+                <span className="text-primary text-3xl md:text-4xl font-display">
                   A1
                 </span>
               </div>
