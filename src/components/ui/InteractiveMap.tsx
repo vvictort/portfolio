@@ -33,7 +33,7 @@ const nodes: Node[] = [
     dest: "CPSC 110",
     cx: 150,
     cy: 280,
-    status: "ARCHIVED",
+    status: "LANDED",
   },
   {
     id: "leg-2",
@@ -45,7 +45,7 @@ const nodes: Node[] = [
     dest: "DEV",
     cx: 500,
     cy: 120,
-    status: "ARCHIVED",
+    status: "LANDED",
   },
   {
     id: "leg-3",
@@ -57,7 +57,7 @@ const nodes: Node[] = [
     dest: "AI",
     cx: 850,
     cy: 220,
-    status: "ACTIVE",
+    status: "IN-FLIGHT",
   },
   {
     id: "leg-4",
@@ -69,7 +69,7 @@ const nodes: Node[] = [
     dest: "RBC",
     cx: 0,
     cy: 0,
-    status: "ACTIVE",
+    status: "IN-FLIGHT",
   },
 ];
 
@@ -164,7 +164,7 @@ export function InteractiveMap() {
                   y2={b.y}
                   strokeLinecap="round"
                   className="transition-all duration-500"
-                  stroke={flown ? "rgba(250,204,21,0.6)" : "rgba(255,255,255,0.25)"}
+                  stroke={flown ? "rgba(255,255,255,0.55)" : "rgba(255,255,255,0.25)"}
                   strokeWidth={flown ? 1.5 : 1.5}
                   strokeDasharray={flown ? undefined : "2 7"}
                 />
@@ -202,7 +202,7 @@ export function InteractiveMap() {
                   r={11}
                   fill="none"
                   strokeWidth="1"
-                  className={cn("transition-colors duration-500", isDest || visited ? "stroke-primary/60" : "stroke-white/25")}
+                  className={cn("transition-colors duration-500", isDest ? "stroke-primary/60" : visited ? "stroke-white/40" : "stroke-white/25")}
                 />
                 <circle
                   cx={stop.x}
@@ -210,7 +210,7 @@ export function InteractiveMap() {
                   r={5}
                   className={cn(
                     "transition-colors duration-500 group-focus-visible/node:fill-white",
-                    isDest || visited ? "fill-primary" : "fill-zinc-500 group-hover/node:fill-zinc-300",
+                    isDest ? "fill-primary" : visited ? "fill-zinc-200" : "fill-zinc-500 group-hover/node:fill-zinc-300",
                   )}
                 />
                 {/* Track tag */}
@@ -236,6 +236,24 @@ export function InteractiveMap() {
                     {label}
                   </text>
                 </g>
+                {isDest && (
+                  <g
+                    className="md:hidden pointer-events-none"
+                    transform={`translate(${stop.x} ${stop.y}) scale(2.4)`}>
+                    {(() => {
+                      const mw = stop.code.length * MONO_CHAR + 24;
+                      const mx = stop.x + (16 + mw) * 2.4 > 980 ? -16 - mw : 16;
+                      return (
+                        <>
+                          <rect x={mx} y={-15} width={mw} height={30} rx={4} className="fill-primary" />
+                          <text x={mx + 12} y={5} className="fill-black font-mono text-[16px] tracking-[0.14em] uppercase">
+                            {stop.code}
+                          </text>
+                        </>
+                      );
+                    })()}
+                  </g>
+                )}
               </g>
             );
           })}
@@ -276,7 +294,7 @@ export function InteractiveMap() {
             <div className="flex justify-between items-center mb-6">
               <div className="flex flex-col">
                 <span className="text-xs font-mono text-zinc-400 tracking-[0.14em] uppercase mb-1">Nav log</span>
-                <span className="text-4xl font-display text-primary">
+                <span className="text-4xl font-display text-white">
                   {activeNode.year}
                 </span>
               </div>
@@ -295,9 +313,9 @@ export function InteractiveMap() {
               </div>
               <div className="flex-1 relative h-4 flex items-center">
                 <div className="w-full h-px bg-zinc-700" />
-                <motion.div className="absolute left-0 h-px w-full bg-primary/60 origin-left" style={{ scaleX: progress }} />
+                <motion.div className="absolute left-0 h-px w-full bg-white/60 origin-left" style={{ scaleX: progress }} />
                 <motion.div className="absolute -translate-x-1/2" style={{ left: routeLeft }}>
-                  <Plane className="w-3 h-3 text-primary rotate-45" />
+                  <Plane className="w-3 h-3 text-white rotate-45" />
                 </motion.div>
               </div>
               <div className="flex flex-col items-end">
@@ -317,7 +335,7 @@ export function InteractiveMap() {
                 <span
                   className={cn(
                     "font-mono text-xs tracking-[0.14em]",
-                    activeNode.status === "ACTIVE" ? "text-green-400" : "text-zinc-300",
+                    activeNode.status === "LANDED" ? "text-green-400" : "text-sky-400",
                   )}>
                   {activeNode.status}
                 </span>
@@ -334,7 +352,7 @@ export function InteractiveMap() {
                     <span
                       className={cn(
                         "h-1.5 rounded-full transition-all duration-300",
-                        i === activeNodeIndex ? "w-5 bg-primary" : "w-1.5 bg-white/20 group-hover/leg:bg-white/40",
+                        i === activeNodeIndex ? "w-5 bg-white" : "w-1.5 bg-white/20 group-hover/leg:bg-white/40",
                       )}
                     />
                   </button>

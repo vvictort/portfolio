@@ -112,7 +112,7 @@ export function JourneySection() {
                                 key={n}
                                 className={cn(
                                   "w-3 h-1 rounded-[1px]",
-                                  n <= phaseLevel[item.status] ? "bg-primary" : "bg-white/10",
+                                  n <= phaseLevel[item.status] ? "bg-zinc-200" : "bg-white/10",
                                 )}
                               />
                             ))}
