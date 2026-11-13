@@ -45,13 +45,13 @@ function PhotoCard({ photo, type, itemVars }: PhotoCardProps) {
   return (
     <motion.div
       variants={itemVars}
-      className="group relative bg-[#0a0a0a] border border-white/5 rounded-sm overflow-hidden hover:border-primary/30 transition-all duration-500 flex flex-col transform-gpu backface-hidden">
+      className="group relative bg-[#050505] border border-white/10 rounded-sm overflow-hidden hover:border-primary/30 transition-all duration-500 flex flex-col transform-gpu backface-hidden">
 
       <div className="relative aspect-4/5 overflow-hidden">
         {hasPlaceholder ? (
           <div className="w-full h-full bg-zinc-900 flex flex-col items-center justify-center gap-4 group-hover:bg-zinc-800 transition-colors duration-500">
             <Camera className="w-12 h-12 text-zinc-700" />
-            <span className="font-mono text-xs text-zinc-400 tracking-widest">NO SIGNAL</span>
+            <span className="font-mono text-xs text-zinc-400 tracking-[0.14em]">NO SIGNAL</span>
           </div>
         ) : (
           <motion.div
@@ -122,19 +122,19 @@ function PhotoCard({ photo, type, itemVars }: PhotoCardProps) {
         <h2 className="text-white text-lg font-medium tracking-tight text-balance">{photo.title}</h2>
         <dl className="grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
           <div className="min-w-0">
-            <dt className="font-mono text-xs uppercase tracking-widest text-zinc-400">Location</dt>
+            <dt className="font-mono text-xs uppercase tracking-[0.14em] text-zinc-400">Location</dt>
             <dd className="text-zinc-200 mt-0.5">{photo.location}</dd>
           </div>
           <div>
-            <dt className="font-mono text-xs uppercase tracking-widest text-zinc-400">Date</dt>
+            <dt className="font-mono text-xs uppercase tracking-[0.14em] text-zinc-400">Date</dt>
             <dd className="text-zinc-200 mt-0.5 font-mono tabular-nums">{photo.date}</dd>
           </div>
           <div className="min-w-0">
-            <dt className="font-mono text-xs uppercase tracking-widest text-zinc-400">{type === "outdoor" ? "Altitude" : "Dish"}</dt>
+            <dt className="font-mono text-xs uppercase tracking-[0.14em] text-zinc-400">{type === "outdoor" ? "Altitude" : "Dish"}</dt>
             <dd className="text-zinc-200 mt-0.5">{type === "outdoor" ? photo.altitude : photo.dish}</dd>
           </div>
           <div>
-            <dt className="font-mono text-xs uppercase tracking-widest text-zinc-400">Coordinates</dt>
+            <dt className="font-mono text-xs uppercase tracking-[0.14em] text-zinc-400">Coordinates</dt>
             <dd className="text-zinc-200 mt-0.5 font-mono tabular-nums">{photo.coordinates}</dd>
           </div>
         </dl>

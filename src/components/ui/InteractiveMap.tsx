@@ -275,13 +275,13 @@ export function InteractiveMap() {
             className="flex flex-col h-full p-6">
             <div className="flex justify-between items-center mb-6">
               <div className="flex flex-col">
-                <span className="text-xs font-mono text-zinc-400 tracking-widest uppercase mb-1">Nav log</span>
+                <span className="text-xs font-mono text-zinc-400 tracking-[0.14em] uppercase mb-1">Nav log</span>
                 <span className="text-4xl font-display text-primary">
                   {activeNode.year}
                 </span>
               </div>
               <div className="flex flex-col items-end">
-                <span className="text-xs font-mono text-zinc-400 tracking-widest uppercase mb-1">En route</span>
+                <span className="text-xs font-mono text-zinc-400 tracking-[0.14em] uppercase mb-1">En route</span>
                 <span className="bg-primary/10 border border-primary/20 px-2.5 py-1 rounded-sm text-primary font-mono text-xs">
                   GATE {activeNode.gate}
                 </span>
@@ -313,10 +313,10 @@ export function InteractiveMap() {
 
             <div className="mt-8 pt-6 border-t border-white/5 flex items-center justify-between">
               <div className="flex flex-col">
-                <span className="text-xs font-mono text-zinc-400 tracking-widest mb-1">STATUS</span>
+                <span className="text-xs font-mono text-zinc-400 tracking-[0.14em] mb-1">STATUS</span>
                 <span
                   className={cn(
-                    "font-mono text-xs tracking-widest",
+                    "font-mono text-xs tracking-[0.14em]",
                     activeNode.status === "ACTIVE" ? "text-green-400" : "text-zinc-300",
                   )}>
                   {activeNode.status}

@@ -66,7 +66,7 @@ function StatusBadge({ status }: { status: string }) {
   return (
     <div className="inline-flex self-start items-center gap-2 px-3 py-1.5 rounded-sm border border-white/10">
       <span className={cn("w-1.5 h-1.5 rounded-full", landed ? "bg-green-400" : "bg-sky-400")} />
-      <span className={cn("font-mono text-xs uppercase tracking-widest", landed ? "text-green-400" : "text-sky-400")}>
+      <span className={cn("font-mono text-xs uppercase tracking-[0.14em]", landed ? "text-green-400" : "text-sky-400")}>
         {status}
       </span>
     </div>
@@ -77,7 +77,7 @@ function AwardBadge({ award }: { award: string }) {
   return (
     <div className="inline-flex self-start items-center gap-2 px-3 py-1.5 rounded-sm border border-primary/40 bg-primary/10 text-primary">
       <Trophy className="w-3.5 h-3.5 shrink-0" />
-      <span className="font-mono text-xs uppercase tracking-widest">Winner · {award}</span>
+      <span className="font-mono text-xs uppercase tracking-[0.14em]">Winner · {award}</span>
     </div>
   );
 }
@@ -134,11 +134,11 @@ export function DestinationsSection({ projects }: Props) {
             className="group relative cursor-pointer bg-[#050505] border border-white/10 rounded-sm hover:border-primary/30 transition-colors duration-300 flex flex-col overflow-hidden h-full transform-gpu backface-hidden">
             <div className="p-8 relative z-10 flex flex-col flex-1">
               <div className="flex items-center justify-between mb-8">
-                <span className="text-primary font-mono text-xs tracking-widest uppercase bg-primary/10 px-3 py-1 rounded-sm border border-primary/20">
+                <span className="text-primary font-mono text-xs tracking-[0.14em] uppercase bg-primary/10 px-3 py-1 rounded-sm border border-primary/20">
                   GATE {proj.gate} · {proj.code}
                 </span>
                 <div className="flex items-center gap-2">
-                  <span className="text-zinc-400 font-mono text-xs uppercase tracking-widest">
+                  <span className="text-zinc-400 font-mono text-xs uppercase tracking-[0.14em]">
                     {proj.context}
                   </span>
                 </div>
@@ -177,7 +177,7 @@ export function DestinationsSection({ projects }: Props) {
               })()}
 
               <div className="pt-6 border-t border-white/10 mt-auto flex flex-col gap-3">
-                <span className="font-mono text-xs uppercase tracking-widest text-zinc-400">
+                <span className="font-mono text-xs uppercase tracking-[0.14em] text-zinc-400">
                   Click card for flight details
                 </span>
                 <ProjectLinks proj={proj} />
@@ -198,7 +198,7 @@ export function DestinationsSection({ projects }: Props) {
           <div className="p-6 md:p-8 flex flex-col gap-8">
             <div className="flex items-start justify-between gap-4">
               <div className="flex flex-col gap-3">
-                <span className="text-primary font-mono text-xs tracking-widest uppercase">
+                <span className="text-primary font-mono text-xs tracking-[0.14em] uppercase">
                   GATE {selected.gate} · {selected.code} · {selected.context}
                 </span>
                 <h3 id="project-dialog-title" className="text-3xl font-medium tracking-tight text-balance">
@@ -221,7 +221,7 @@ export function DestinationsSection({ projects }: Props) {
             <p className="text-zinc-300 leading-relaxed text-pretty">{selected.summary}</p>
 
             <section className="flex flex-col gap-4">
-              <h4 className="font-mono text-xs uppercase tracking-widest text-zinc-400">What I did</h4>
+              <h4 className="font-mono text-xs uppercase tracking-[0.14em] text-zinc-400">What I did</h4>
               <ul className="flex flex-col gap-3">
                 {selected.contributions.map((c) => (
                   <li key={c} className="flex gap-3 text-zinc-300 text-sm leading-relaxed">
@@ -233,11 +233,11 @@ export function DestinationsSection({ projects }: Props) {
             </section>
 
             <section className="flex flex-col gap-4">
-              <h4 className="font-mono text-xs uppercase tracking-widest text-zinc-400">Tech stack</h4>
+              <h4 className="font-mono text-xs uppercase tracking-[0.14em] text-zinc-400">Tech stack</h4>
               <dl className="flex flex-col gap-3">
                 {Object.entries(selected.stack).map(([group, items]) => (
                   <div key={group} className="grid grid-cols-1 sm:grid-cols-[8rem_1fr] gap-2 sm:gap-4">
-                    <dt className="font-mono text-xs uppercase tracking-widest text-zinc-400 sm:pt-1.5">{group}</dt>
+                    <dt className="font-mono text-xs uppercase tracking-[0.14em] text-zinc-400 sm:pt-1.5">{group}</dt>
                     <dd className="flex flex-wrap gap-2">
                       {items.map((t) => (
                         <span key={t} className="px-2.5 py-1 rounded-sm font-mono text-xs tracking-wide text-zinc-300 border border-white/10">

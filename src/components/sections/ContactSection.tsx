@@ -259,11 +259,11 @@ export function ContactSection() {
       >
         <motion.div
           variants={itemVars}
-          className="lg:col-span-3 bg-[#0a0a0a] border border-white/5 rounded-sm p-6 md:p-8 flex flex-col relative overflow-hidden group h-full"
+          className="lg:col-span-3 bg-[#050505] border border-white/10 rounded-sm p-6 md:p-8 flex flex-col relative overflow-hidden group h-full"
         >
 
-          <div className="flex items-center justify-between pb-6 border-b border-white/5 mb-6">
-            <div className="flex items-center gap-2 text-primary font-mono text-xs tracking-widest uppercase">
+          <div className="flex items-center justify-between pb-6 border-b border-white/10 mb-6">
+            <div className="flex items-center gap-2 text-primary font-mono text-xs tracking-[0.14em] uppercase">
               <Send className="w-4 h-4" />
               <span>SEND TRANSMISSION</span>
             </div>
@@ -413,10 +413,10 @@ export function ContactSection() {
         <div className="lg:col-span-2 flex flex-col gap-6 h-full">
           <motion.div
             variants={itemVars}
-            className="bg-[#0a0a0a] border border-white/5 rounded-sm p-6 md:p-8 flex flex-col relative overflow-hidden group shrink-0"
+            className="bg-[#050505] border border-white/10 rounded-sm p-6 md:p-8 flex flex-col relative overflow-hidden group shrink-0"
           >
 
-            <div className="flex items-center gap-2 text-primary font-mono text-xs tracking-widest uppercase mb-6">
+            <div className="flex items-center gap-2 text-primary font-mono text-xs tracking-[0.14em] uppercase mb-6">
               <FileText className="w-4 h-4" />
               <span>FLIGHT MANIFEST</span>
             </div>
@@ -441,33 +441,33 @@ export function ContactSection() {
 
           <motion.div
             variants={itemVars}
-            className="bg-[#0a0a0a] border border-white/5 rounded-sm p-6 md:p-8 flex flex-col relative overflow-hidden group lg:flex-1"
+            className="bg-[#050505] border border-white/10 rounded-sm p-6 md:p-8 flex flex-col relative overflow-hidden group lg:flex-1"
           >
 
-            <div className="flex items-center gap-2 text-primary font-mono text-xs tracking-widest uppercase mb-8">
+            <div className="flex items-center gap-2 text-primary font-mono text-xs tracking-[0.14em] uppercase mb-8">
               <PlaneTakeoff className="w-4 h-4" />
               <span>FLIGHT INFO</span>
             </div>
 
             <div className="flex flex-col gap-6">
               <div className="flex flex-col gap-1.5">
-                <span className="text-zinc-400 font-mono text-xs tracking-widest uppercase">
+                <span className="text-zinc-400 font-mono text-xs tracking-[0.14em] uppercase">
                   LOCATION
                 </span>
                 <span className="text-base text-white font-medium">
                   Vancouver, BC
                 </span>
               </div>
-              <div className="flex flex-col gap-1.5 border-t border-white/5 pt-4">
-                <span className="text-zinc-400 font-mono text-xs tracking-widest uppercase">
+              <div className="flex flex-col gap-1.5 border-t border-white/10 pt-4">
+                <span className="text-zinc-400 font-mono text-xs tracking-[0.14em] uppercase">
                   STATUS
                 </span>
                 <span className="text-base text-white font-medium">
                   Open to Opportunities
                 </span>
               </div>
-              <div className="flex flex-col gap-1.5 border-t border-white/5 pt-4">
-                <span className="text-zinc-400 font-mono text-xs tracking-widest uppercase">
+              <div className="flex flex-col gap-1.5 border-t border-white/10 pt-4">
+                <span className="text-zinc-400 font-mono text-xs tracking-[0.14em] uppercase">
                   RESPONSE TIME
                 </span>
                 <span className="text-base text-white font-medium">

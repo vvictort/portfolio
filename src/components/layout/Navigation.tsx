@@ -258,7 +258,7 @@ export function Navigation() {
                 transition={{ delay: 0.1 }}
                 className="flex items-center justify-between mb-12 pr-20">
                 <div className="flex flex-col">
-                  <span className="text-xs font-mono text-zinc-400 tracking-widest uppercase mb-1">
+                  <span className="text-xs font-mono text-zinc-400 tracking-[0.14em] uppercase mb-1">
                     TERMINAL 1
                   </span>
                   <span className="text-2xl font-medium tracking-tight text-white">Departures</span>
@@ -289,7 +289,7 @@ export function Navigation() {
                       <div className="flex flex-col gap-1">
                         <span
                           className={cn(
-                            "font-mono text-xs tracking-widest mb-1",
+                            "font-mono text-xs tracking-[0.14em] mb-1",
                             isActive ? "text-primary" : "text-zinc-400",
                           )}>
                           GATE {link.gate}
