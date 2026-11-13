@@ -1,7 +1,8 @@
 import React from "react";
-import { ArrowUpRight } from "lucide-react";
-import photos from "../../data/photography.json";
+import { UtensilsCrossed, Mountain, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
+import { DeckBar, DeckLabel, deckCell, deckPanel } from "../ui/Deck";
+import photos from "../../data/photography.json";
 
 export function BeyondCodeSection() {
   const containerVars = {
@@ -9,8 +10,8 @@ export function BeyondCodeSection() {
     show: { opacity: 1, transition: { staggerChildren: 0.15 } },
   };
   const itemVars = {
-    hidden: { opacity: 0, scale: 0.95, y: 20 },
-    show: { opacity: 1, scale: 1, y: 0, transition: { duration: 0.5 } },
+    hidden: { opacity: 0, y: 20 },
+    show: { opacity: 1, y: 0, transition: { duration: 0.5 } },
   };
 
   return (
@@ -37,42 +38,35 @@ export function BeyondCodeSection() {
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, margin: "-100px" }}
-        className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
-        {[
-          { key: "outdoor", label: "Outdoors", desc: "Touching grass activities", href: "/outdoor" },
-          { key: "food", label: "Food", desc: "Trying new spots and dishes", href: "/food" },
-        ].map((item) => {
-          const logs = [...photos[item.key as keyof typeof photos]].sort((a, b) => b.date.localeCompare(a.date));
-          const cover = logs[0]?.images[0];
-          return (
+        className={deckPanel}>
+        <DeckBar title="Layover · Off the clock · Gate D4" />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-px">
+          {[
+            { icon: Mountain, label: "Outdoors", desc: "Touching grass activities", href: "/outdoor", logs: photos.outdoor },
+            { icon: UtensilsCrossed, label: "Food", desc: "Trying new spots and dishes", href: "/food", logs: photos.food },
+          ].map((item) => (
             <motion.a
               href={item.href}
               variants={itemVars}
-              key={item.key}
-              className="bg-[#050505] border border-white/10 rounded-sm overflow-hidden flex flex-col group hover:border-white/25 transition-colors">
-              <div className="relative aspect-[16/9] overflow-hidden bg-zinc-900 border-b border-white/10">
-                {cover && (
-                  <img
-                    src={cover}
-                    alt=""
-                    loading="lazy"
-                    className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-[1.02] transition-all duration-700"
-                  />
-                )}
+              key={item.label}
+              className={`${deckCell} p-6 md:p-8 flex flex-col gap-6 group hover:bg-[#0a0a0a] transition-colors`}>
+              <div className="flex items-center justify-between">
+                <DeckLabel className="text-primary">{item.label}</DeckLabel>
+                <item.icon className="w-5 h-5 text-zinc-500 group-hover:text-primary transition-colors" />
               </div>
-              <div className="p-6 md:p-8 flex flex-col gap-3">
-                <div className="flex items-center justify-between font-mono text-xs uppercase tracking-[0.14em]">
-                  <span className="text-primary">{item.label}</span>
-                  <span className="text-zinc-400">{String(logs.length).padStart(2, "0")} entries</span>
+              <div className="flex items-end justify-between gap-4">
+                <div className="flex flex-col gap-1">
+                  <span className="font-display text-5xl text-white">{String(item.logs.length).padStart(2, "0")}</span>
+                  <DeckLabel>Logs filed</DeckLabel>
                 </div>
-                <div className="flex items-center justify-between gap-4">
-                  <p className="text-zinc-300 text-base leading-relaxed">{item.desc}</p>
-                  <ArrowUpRight className="w-5 h-5 shrink-0 text-zinc-500 group-hover:text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300" />
-                </div>
+                <span className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-zinc-400 group-hover:text-white transition-colors">
+                  Open log <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                </span>
               </div>
+              <p className="text-zinc-400 text-base leading-relaxed">{item.desc}</p>
             </motion.a>
-          );
-        })}
+          ))}
+        </div>
       </motion.div>
     </div>
   );
