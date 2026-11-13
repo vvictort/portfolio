@@ -114,7 +114,7 @@ export function AboutSection() {
             </div>
 
             <div className="flex flex-col text-center md:text-right md:pr-8 md:border-r border-white/10">
-              <span className="text-5xl md:text-6xl font-mono font-bold tracking-wider text-white drop-shadow-[0_0_12px_rgba(255,255,255,0.2)]">
+              <span className="text-5xl md:text-6xl font-mono font-bold tracking-wider text-white">
                 DEV
               </span>
               <span className="text-zinc-500 font-mono text-xs mt-2 uppercase tracking-widest">Destination</span>
@@ -123,12 +123,12 @@ export function AboutSection() {
             <div className="flex flex-col items-center justify-center md:pl-8 relative">
               <span className="text-zinc-500 font-mono text-xs uppercase mb-2 tracking-widest">Gate</span>
               <div className="px-4 py-2 bg-primary/10 border border-primary/20 rounded-lg">
-                <span className="text-primary text-3xl md:text-4xl font-mono font-bold [text-shadow:0_0_12px_rgba(250,204,21,0.4)]">
+                <span className="text-primary text-3xl md:text-4xl font-mono font-bold">
                   A1
                 </span>
               </div>
               <div className="flex items-center gap-2 mt-3">
-                <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
+                <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
                 <span className="text-green-500 font-mono text-[10px] uppercase tracking-widest font-bold">
                   Boarding
                 </span>
