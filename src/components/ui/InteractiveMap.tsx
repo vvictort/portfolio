@@ -1,11 +1,10 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Plane } from "lucide-react";
 import {
   motion,
   AnimatePresence,
   animate,
   useMotionValue,
-  useMotionValueEvent,
   useTransform,
 } from "framer-motion";
 import { cn } from "../../utils";
@@ -62,51 +61,34 @@ const nodes: Node[] = [
   },
 ];
 
-// Airports: the origin plus each leg's destination. Climbs left→right like a career.
+// Waypoints: the origin plus each leg's destination, placed on the terrain.
 const stops = [
-  { code: nodes[0].origin, x: 120, y: 390 },
-  { code: nodes[0].dest, x: 380, y: 320 },
-  { code: nodes[1].dest, x: 640, y: 230 },
-  { code: nodes[2].dest, x: 880, y: 130 },
+  { code: nodes[0].origin, x: 140, y: 400 },
+  { code: nodes[0].dest, x: 360, y: 250 },
+  { code: nodes[1].dest, x: 600, y: 340 },
+  { code: nodes[2].dest, x: 800, y: 150 },
 ];
 
-// Great-circle style arc: quadratic curve bowed "north" of the straight line.
-function arc(a: { x: number; y: number }, b: { x: number; y: number }) {
-  const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy), bow = len * 0.22;
-  const cx = (a.x + b.x) / 2 + (dy / len) * bow;
-  const cy = (a.y + b.y) / 2 - (dx / len) * bow;
-  return `M ${a.x} ${a.y} Q ${cx} ${cy} ${b.x} ${b.y}`;
-}
-const legPaths = nodes.map((_, i) => arc(stops[i], stops[i + 1]));
+// Topographic contours: [cx, cy, rx, ry, rotation, rings]
+const terrain: [number, number, number, number, number, number][] = [
+  [300, 190, 210, 130, -12, 5],
+  [760, 120, 150, 95, 18, 4],
+  [700, 400, 190, 110, -20, 4],
+  [90, 470, 140, 90, 10, 3],
+];
+
+const MONO_CHAR = 11.6; // advance of 16px JetBrains Mono at 0.12em tracking, in viewBox units
 
 export function InteractiveMap() {
   const [activeNodeIndex, setActiveNodeIndex] = useState(0);
   const activeNode = nodes[activeNodeIndex];
   const progress = useMotionValue(0);
-  const legRefs = useRef<(SVGPathElement | null)[]>([]);
-  const planeRef = useRef<SVGGElement>(null);
-  const lockRef = useRef<SVGGElement>(null);
   const routeLeft = useTransform(progress, (p) => `${p * 100}%`);
+  const lockAt = stops[activeNodeIndex + 1];
 
-  // Place the plane on the active leg at progress p, nose along the tangent.
-  const place = (p: number) => {
-    const path = legRefs.current[activeNodeIndex];
-    if (!path || !planeRef.current) return;
-    const len = path.getTotalLength();
-    const a = path.getPointAtLength(Math.max(0, p * len - 1));
-    const b = path.getPointAtLength(Math.min(len, p * len + 1));
-    const pt = path.getPointAtLength(p * len);
-    const angle = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
-    planeRef.current.setAttribute("transform", `translate(${pt.x} ${pt.y}) rotate(${angle})`);
-    lockRef.current?.setAttribute("transform", `translate(${pt.x} ${pt.y})`); // reticle stays upright
-  };
-  useMotionValueEvent(progress, "change", place);
-
-  // Every leg change = a fresh takeoff from that leg's origin.
   useEffect(() => {
     progress.set(0);
-    place(0);
-    const controls = animate(progress, 1, { duration: 1.8, ease: [0.45, 0, 0.25, 1] });
+    const controls = animate(progress, 1, { duration: 0.8, ease: "easeOut" });
     return () => controls.stop();
   }, [activeNodeIndex]);
 
@@ -116,49 +98,61 @@ export function InteractiveMap() {
     <div className="w-full flex flex-col md:flex-row relative overflow-hidden">
       {/* Map Area */}
       <div className="flex-1 relative aspect-4/3 md:aspect-2/1 overflow-hidden">
-        <svg viewBox="0 0 1000 500" className="w-full h-full absolute inset-0" role="group" aria-label="Flight path">
-          {/* Graticule */}
-          <g stroke="rgba(255,255,255,0.04)" strokeWidth="1">
+        <svg viewBox="0 0 1000 500" className="w-full h-full absolute inset-0" role="group" aria-label="Journey map">
+          {/* Grid */}
+          <g stroke="rgba(255,255,255,0.035)" strokeWidth="1">
             {[100, 200, 300, 400].map((y) => <line key={`h${y}`} x1="0" x2="1000" y1={y} y2={y} />)}
             {[200, 400, 600, 800].map((x) => <line key={`v${x}`} y1="0" y2="500" x1={x} x2={x} />)}
           </g>
 
-          {/* Legs */}
-          {legPaths.map((d, i) => {
-            const done = i < activeNodeIndex;
-            const current = i === activeNodeIndex;
+          {/* Terrain contours */}
+          <g fill="none" stroke="rgba(255,255,255,0.07)" strokeWidth="1">
+            {terrain.map(([cx, cy, rx, ry, rot, rings]) =>
+              Array.from({ length: rings }, (_, k) => {
+                const f = 1 - k / rings;
+                return (
+                  <ellipse
+                    key={`${cx}-${k}`}
+                    cx={cx + k * 6}
+                    cy={cy + k * 4}
+                    rx={rx * f}
+                    ry={ry * f}
+                    transform={`rotate(${rot} ${cx} ${cy})`}
+                  />
+                );
+              }),
+            )}
+          </g>
+
+          {/* Route: flown legs solid, the rest dotted */}
+          {nodes.map((n, i) => {
+            const a = stops[i], b = stops[i + 1];
+            const flown = i <= activeNodeIndex;
             return (
-              <g key={d} className="cursor-pointer" onClick={() => select(i)}>
-                <path d={d} fill="none" stroke="transparent" strokeWidth="24" />
-                <path
-                  ref={(el) => (legRefs.current[i] = el)}
-                  d={d}
-                  fill="none"
+              <g key={n.id} className="cursor-pointer" onClick={() => select(i)}>
+                <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="transparent" strokeWidth="24" />
+                <line
+                  x1={a.x}
+                  y1={a.y}
+                  x2={b.x}
+                  y2={b.y}
                   strokeLinecap="round"
                   className="transition-all duration-500"
-                  stroke={done ? "rgba(250,204,21,0.45)" : "rgba(255,255,255,0.14)"}
-                  strokeWidth={done ? 2 : 1.5}
-                  strokeDasharray={done ? undefined : "4 8"}
+                  stroke={flown ? "rgba(250,204,21,0.6)" : "rgba(255,255,255,0.25)"}
+                  strokeWidth={flown ? 1.5 : 1.5}
+                  strokeDasharray={flown ? undefined : "2 7"}
                 />
-                {current && (
-                  <motion.path
-                    d={d}
-                    fill="none"
-                    stroke="#facc15"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    style={{ pathLength: progress }}
-                  />
-                )}
               </g>
             );
           })}
 
-          {/* Airports */}
+          {/* Waypoints */}
           {stops.map((stop, i) => {
-            const leg = Math.max(0, i - 1); // clicking an airport flies the leg that lands there
+            const leg = Math.max(0, i - 1); // a waypoint selects the leg that ends there
             const isDest = i === activeNodeIndex + 1;
             const visited = i <= activeNodeIndex;
+            const label = `${stop.code} · ${i === 0 ? "ORIGIN" : nodes[i - 1].year}`;
+            const w = label.length * MONO_CHAR + 24;
             return (
               <g
                 key={stop.code}
@@ -175,68 +169,70 @@ export function InteractiveMap() {
                 }}>
                 {/* Large hit area: the SVG scales down to ~1/3 on phones. */}
                 <circle cx={stop.x} cy={stop.y} r={48} fill="transparent" />
-                {isDest && <circle cx={stop.x} cy={stop.y} r={14} fill="none" stroke="rgba(250,204,21,0.4)" strokeWidth="1" />}
                 <circle
                   cx={stop.x}
                   cy={stop.y}
-                  r={isDest ? 8 : 6}
-                  fill={isDest ? "#facc15" : "#0a0a0a"}
-                  strokeWidth="2"
+                  r={11}
+                  fill="none"
+                  strokeWidth="1"
+                  className={cn("transition-colors duration-500", isDest || visited ? "stroke-primary/60" : "stroke-white/25")}
+                />
+                <circle
+                  cx={stop.x}
+                  cy={stop.y}
+                  r={5}
                   className={cn(
-                    "transition-all duration-500 group-focus-visible/node:stroke-white",
-                    isDest || visited ? "stroke-primary" : "stroke-zinc-500 group-hover/node:stroke-zinc-300",
+                    "transition-colors duration-500 group-focus-visible/node:fill-white",
+                    isDest || visited ? "fill-primary" : "fill-zinc-500 group-hover/node:fill-zinc-300",
                   )}
                 />
-                <circle cx={stop.x} cy={stop.y} r={2} className={isDest ? "fill-black" : visited ? "fill-primary" : "fill-zinc-500"} />
-                {!isDest && (<>
-                <text
-                  x={stop.x}
-                  y={stop.y + 44}
-                  textAnchor="middle"
-                  className={cn(
-                    "hidden md:block font-mono text-[18px] font-medium tracking-wider uppercase transition-colors duration-500",
-                    isDest ? "fill-primary" : visited ? "fill-zinc-200" : "fill-zinc-400 group-hover/node:fill-zinc-200",
-                  )}>
-                  {stop.code}
-                </text>
-                <text x={stop.x} y={stop.y + 66} textAnchor="middle" className="hidden md:block font-mono text-[18px] fill-zinc-400">
-                  {i === 0 ? "ORIGIN" : nodes[i - 1].year}
-                </text>
-                </>)}
+                {/* Track tag */}
+                <g className="hidden md:block">
+                  <rect
+                    x={stop.x + 38}
+                    y={stop.y - 15}
+                    width={w}
+                    height={30}
+                    rx={4}
+                    className={cn(
+                      "transition-colors duration-500",
+                      isDest ? "fill-primary" : "fill-[#0a0a0a] stroke-white/15 group-hover/node:stroke-white/30",
+                    )}
+                  />
+                  <text
+                    x={stop.x + 38 + 12}
+                    y={stop.y + 5}
+                    className={cn(
+                      "font-mono text-[16px] tracking-[0.12em] uppercase transition-colors duration-500",
+                      isDest ? "fill-black" : visited ? "fill-zinc-200" : "fill-zinc-400",
+                    )}>
+                    {label}
+                  </text>
+                </g>
               </g>
             );
           })}
 
-          {/* Radar lock: corner brackets + target label + readout, tracking the plane */}
-          <g ref={lockRef} className="pointer-events-none" aria-hidden="true">
+          {/* Radar lock: brackets glide to the selected waypoint */}
+          <motion.g
+            className="pointer-events-none"
+            aria-hidden="true"
+            initial={false}
+            animate={{ x: lockAt.x, y: lockAt.y }}
+            transition={{ duration: 0.6, ease: [0.4, 0, 0.2, 1] }}>
             <path
-              d="M-38 -26V-38H-26M26 -38H38V-26M38 26V38H26M-26 38H-38V26"
+              d="M-28 -18V-28H-18M18 -28H28V-18M28 18V28H18M-18 28H-28V18"
               fill="none"
               stroke="#facc15"
               strokeWidth="2"
             />
-            <g className="hidden md:block font-mono text-[16px] tracking-[0.12em] uppercase">
-              <text x={-38} y={-52} className="fill-zinc-200">{activeNode.dest}</text>
-              <rect x={-38 + activeNode.dest.length * 11.6 + 10} y={-68} width={56} height={22} fill="#facc15" />
-              <text x={-38 + activeNode.dest.length * 11.6 + 38} y={-52} textAnchor="middle" className="fill-black">LOCK</text>
-              <text x={0} y={62} textAnchor="middle" className="fill-zinc-400">
-                LEG {activeNodeIndex + 1}/{nodes.length} · {activeNode.year}
+            <g className="hidden md:block">
+              <rect x={-28} y={-58} width={56} height={22} fill="#facc15" />
+              <text x={0} y={-42} textAnchor="middle" className="fill-black font-mono text-[16px] tracking-[0.12em]">
+                LOCK
               </text>
             </g>
-          </g>
-
-          {/* Aircraft */}
-          <g ref={planeRef} className="pointer-events-none">
-            {/* Airliner silhouette, nose on +x so rotate() = heading */}
-            <path
-              transform="scale(1.1)"
-              d="M18 0C18-1.6 16.5-2.6 14-2.6H4L-5-17H-9L-4-2.6H-12L-16.5-8H-19L-16.5-1.2Q-17.5 0-16.5 1.2L-19 8H-16.5L-12 2.6H-4L-9 17H-5L4 2.6H14C16.5 2.6 18 1.6 18 0Z"
-              fill="#fff"
-              stroke="#050505"
-              strokeWidth="1.2"
-              strokeLinejoin="round"
-            />
-          </g>
+          </motion.g>
         </svg>
       </div>
 
