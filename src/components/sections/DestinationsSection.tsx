@@ -61,26 +61,14 @@ export function DestinationsSection({ projects }: Props) {
           <motion.div
             variants={itemVars}
             key={i}
-            className="group relative bg-[#050505] border border-white/10 rounded-3xl hover:border-primary/30 transition-[border-color,box-shadow] duration-500 hover:shadow-[0_0_24px_rgba(250,204,21,0.08)] flex flex-col overflow-hidden h-full transform-gpu backface-hidden">
-            <div
-              className="absolute inset-0 opacity-10 pointer-events-none"
-              style={{
-                backgroundImage: "radial-gradient(circle at 2px 2px, rgba(255,255,255,0.15) 1px, transparent 0)",
-                backgroundSize: "32px 32px",
-              }}
-            />
-            <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none translate-x-1/3 -translate-y-1/3" />
-            <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+            className="group relative bg-[#050505] border border-white/10 rounded-3xl hover:border-primary/30 transition-colors duration-300 flex flex-col overflow-hidden h-full transform-gpu backface-hidden">
 
             <div className="w-full px-8 py-4 border-b border-white/10 bg-white/5 flex items-center justify-between relative overflow-hidden z-10">
               <div className="flex items-center gap-3">
-                <span className="font-mono text-xs tracking-widest text-white font-bold uppercase drop-shadow-[0_0_8px_rgba(255,255,255,0.3)]">
+                <span className="font-mono text-xs tracking-widest text-white font-bold uppercase">
                   SEC: {proj.code}
                 </span>
               </div>
-              <span className="font-mono text-xs tracking-widest text-zinc-500 uppercase border border-white/10 px-2 py-0.5 rounded-sm bg-black/40">
-                SYS.DEF
-              </span>
             </div>
 
             <div className="p-8 relative z-10 flex flex-col flex-1">

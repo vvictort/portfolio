@@ -2,7 +2,7 @@
 import MainLayout from '../layouts/MainLayout.astro';
 import { Navigation } from '../components/layout/Navigation';
 import { PhotoGallery } from '../components/ui/PhotoGallery';
-import { Plane, ChevronLeft, Utensils } from 'lucide-react';
+import { ChevronLeft } from 'lucide-react';
 import photographyData from '../data/photography.json';
 
 const photos = photographyData.food;
@@ -13,9 +13,7 @@ const totalCaptures = photos.reduce((total, photo) => total + photo.images.lengt
     <Navigation client:load />
     
     <main class="w-full bg-airport-grid min-h-screen pt-32 pb-20 px-5 sm:px-8 relative overflow-hidden">
-        {/* Background Atmosphere */}
-        <div class="fixed inset-0 bg-[#050505] -z-10" />
-        <div class="fixed top-0 left-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[120px] -z-10 -translate-x-1/2 -translate-y-1/2" />
+                <div class="fixed inset-0 bg-[#050505] -z-10" />
         
         <div class="max-w-6xl mx-auto flex flex-col gap-12 relative z-10">
             {/* Header / Nav Header */}
@@ -28,7 +26,6 @@ const totalCaptures = photos.reduce((total, photo) => total + photo.images.lengt
                 <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-white/10">
                     <div class="flex flex-col gap-2 max-w-[34rem] pr-2 sm:pr-4 md:pr-0">
                         <div class="flex items-center gap-3 pr-1 sm:pr-0">
-                            <div class="w-2 h-2 rounded-full bg-primary animate-pulse" />
                             <span class="text-primary font-mono text-xs sm:text-sm font-bold tracking-widest uppercase">In-Flight Service: 04-B</span>
                         </div>
                         <h1 class="max-w-[12ch] md:max-w-none text-[clamp(3.15rem,14vw,4.5rem)] md:text-6xl leading-[0.88] font-bold tracking-tight text-white uppercase italic">
@@ -65,24 +62,6 @@ const totalCaptures = photos.reduce((total, photo) => total + photo.images.lengt
 
             {/* Gallery Grid */}
             <PhotoGallery client:load photos={photos} type="food" />
-
-            {/* Bottom Technical Overlay */}
-            <div class="mt-20 pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6 md:gap-8 text-center md:text-left opacity-40 grayscale group hover:grayscale-0 hover:opacity-100 transition-all duration-700">
-                <div class="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 max-w-full">
-                    <Utensils className="w-8 h-8 text-zinc-600" />
-                    <div class="flex flex-col items-center md:items-start min-w-0">
-                        <span class="font-mono text-xs text-white font-bold tracking-widest">MENU LOG GENERATED</span>
-                        <span class="font-mono text-xs text-zinc-500 break-all">SYSTEM TIMESTAMP: {new Date().toISOString()}</span>
-                    </div>
-                </div>
-                <div class="flex flex-wrap justify-center md:justify-end gap-x-4 gap-y-2 max-w-full font-mono text-xs text-zinc-500 tracking-widest">
-                    <span>QUALITY_CERTIFIED</span>
-                    <span class="hidden md:inline">//</span>
-                    <span>FLAVOR_VERIFIED</span>
-                    <span class="hidden md:inline">//</span>
-                    <span>AUTH_VT</span>
-                </div>
-            </div>
         </div>
     </main>
 </MainLayout>

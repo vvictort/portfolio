@@ -4,10 +4,9 @@ import { motion } from "framer-motion";
 import { cn } from "../../utils";
 
 const phaseToneClasses: Record<string, string> = {
-  TAXIING: "text-amber-300 [text-shadow:0_0_8px_rgba(252,211,77,0.55)]",
-  TAKE_OFF: "text-orange-400 [text-shadow:0_0_8px_rgba(251,146,60,0.55)]",
-  CLIMBING: "text-sky-400 [text-shadow:0_0_8px_rgba(56,189,248,0.55)]",
-  CRUISING: "text-green-500 [text-shadow:0_0_8px_rgba(34,197,94,0.6)]",
+  TAXIING: "text-amber-300",
+  CLIMBING: "text-sky-400",
+  CRUISING: "text-green-400",
 };
 
 export function AboutSection() {
@@ -72,45 +71,21 @@ export function AboutSection() {
         className="flex flex-col gap-8">
         <motion.div
           variants={itemVars}
-          className="w-full bg-[#050505]/80 backdrop-blur-xl border border-white/10 rounded-3xl flex flex-col p-8 relative overflow-hidden shadow-2xl group transform-gpu backface-hidden will-change-[transform,opacity]">
-          <div
-            className="absolute inset-0 opacity-20 pointer-events-none"
-            style={{
-              backgroundImage: "radial-gradient(circle at 2px 2px, rgba(255,255,255,0.15) 1px, transparent 0)",
-              backgroundSize: "32px 32px",
-            }}
-          />
-          <div className="absolute right-0 top-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none" />
-
+          className="w-full bg-[#0a0a0a] border border-white/10 rounded-3xl flex flex-col p-8 relative overflow-hidden">
           <div className="flex flex-col md:flex-row items-center justify-between mb-8 relative z-10 gap-8 md:gap-0">
             <div className="flex flex-col text-center md:text-left">
-              <span className="text-5xl md:text-6xl font-mono font-bold tracking-wider text-white drop-shadow-[0_0_12px_rgba(255,255,255,0.2)]">
+              <span className="text-5xl md:text-6xl font-mono font-bold tracking-wider text-white">
                 YVR
               </span>
               <span className="text-zinc-500 font-mono text-xs mt-2 uppercase tracking-widest">Origin</span>
             </div>
 
             <div className="flex-1 w-full md:w-auto md:mx-12 flex items-center relative gap-4">
-              <div className="flex-1 h-px bg-zinc-700/50 relative overflow-hidden">
-                <motion.div
-                  className="absolute inset-y-0 left-0 bg-primary/50 w-1/2 blur-[1px]"
-                  initial={{ x: "-100%" }}
-                  animate={{ x: "200%" }}
-                  transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
-                />
-              </div>
-              <div className="bg-primary/10 p-3 rounded-full border border-primary/20 relative">
-                <div className="absolute inset-0 rounded-full border border-primary/40 animate-ping opacity-20" />
+              <div className="flex-1 border-t border-dashed border-zinc-700" />
+              <div className="bg-primary/10 p-3 rounded-full border border-primary/20">
                 <Plane className="w-6 h-6 text-primary" />
               </div>
-              <div className="flex-1 h-px bg-zinc-700/50 relative overflow-hidden">
-                <motion.div
-                  className="absolute inset-y-0 left-0 bg-primary/50 w-1/2 blur-[1px]"
-                  initial={{ x: "-100%" }}
-                  animate={{ x: "200%" }}
-                  transition={{ duration: 2, delay: 1, repeat: Infinity, ease: "linear" }}
-                />
-              </div>
+              <div className="flex-1 border-t border-dashed border-zinc-700" />
             </div>
 
             <div className="flex flex-col text-center md:text-right md:pr-8 md:border-r border-white/10">
@@ -207,7 +182,7 @@ export function AboutSection() {
                         className={cn(
                           "font-mono text-xs tracking-widest",
                           phaseToneClasses[item.status] ??
-                          "text-zinc-500 [text-shadow:0_0_8px_rgba(113,113,122,0.5)]",
+                          "text-zinc-400",
                         )}>
                         {item.status}
                       </span>

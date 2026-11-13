@@ -263,7 +263,6 @@ export function ContactSection() {
           variants={itemVars}
           className="lg:col-span-3 bg-[#0a0a0a] border border-white/5 rounded-2xl p-6 md:p-8 flex flex-col relative overflow-hidden group h-full"
         >
-          <div className="absolute inset-0 bg-linear-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
 
           <div className="flex items-center justify-between pb-6 border-b border-white/5 mb-6">
             <div className="flex items-center gap-2 text-primary font-mono text-xs font-bold tracking-widest uppercase">
@@ -363,7 +362,7 @@ export function ContactSection() {
             <button
               type="submit"
               disabled={submitStatus === "submitting"}
-              className="w-full flex items-center justify-center gap-2 cursor-pointer bg-primary/90 hover:bg-primary text-black font-bold uppercase tracking-widest px-6 py-4 rounded-lg transition-all shadow-[0_0_15px_rgba(250,204,21,0.2)] hover:shadow-[0_0_20px_rgba(250,204,21,0.4)] hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0"
+              className="w-full flex items-center justify-center gap-2 cursor-pointer bg-primary/90 hover:bg-primary text-black font-bold uppercase tracking-widest px-6 py-4 rounded-lg transition-all  disabled:cursor-not-allowed disabled:opacity-70"
             >
               <Send className="w-4 h-4" />
               <span>
@@ -401,7 +400,6 @@ export function ContactSection() {
             variants={itemVars}
             className="bg-[#0a0a0a] border border-white/5 rounded-2xl p-6 md:p-8 flex flex-col relative overflow-hidden group shrink-0"
           >
-            <div className="absolute inset-0 bg-linear-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
 
             <div className="flex items-center gap-2 text-primary font-mono text-xs font-bold tracking-widest uppercase mb-6">
               <FileText className="w-4 h-4" />
@@ -430,7 +428,6 @@ export function ContactSection() {
             variants={itemVars}
             className="bg-[#0a0a0a] border border-white/5 rounded-2xl p-6 md:p-8 flex flex-col relative overflow-hidden group lg:flex-1"
           >
-            <div className="absolute inset-0 bg-linear-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
 
             <div className="flex items-center gap-2 text-primary font-mono text-xs font-bold tracking-widest uppercase mb-8">
               <PlaneTakeoff className="w-4 h-4" />

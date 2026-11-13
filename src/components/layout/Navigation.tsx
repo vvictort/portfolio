@@ -151,11 +151,7 @@ export function Navigation() {
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}>
             <div className="relative flex items-center justify-center w-10 h-10">
-              <motion.div
-                className="absolute inset-0 rounded-full border border-primary/20 border-t-primary shadow-[0_0_10px_rgba(250,204,21,0.1)] group-hover:shadow-[0_0_15px_rgba(250,204,21,0.3)] transition-shadow duration-300"
-                animate={{ rotate: 360 }}
-                transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
-              />
+              <div className="absolute inset-0 rounded-full border border-primary/30 group-hover:border-primary/60 transition-colors duration-300" />
               <Plane className="w-5 h-5 rotate-45 relative z-10 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform duration-300" />
             </div>
             <div className="hidden sm:flex flex-col">
@@ -246,8 +242,6 @@ export function Navigation() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.4 }}
             className="fixed inset-0 z-100 bg-black/60 backdrop-blur-2xl md:hidden overflow-hidden flex flex-col pt-24">
-            {/* Background Texture/Grid */}
-            <div className="absolute inset-0 bg-airport-grid opacity-20 pointer-events-none" />
 
             <div className="flex flex-col px-8 relative z-10 overflow-y-auto scrollbar-hide pb-12">
               <motion.div
@@ -270,9 +264,9 @@ export function Navigation() {
                   const isActive = activeSection === link.href.split("#")[1];
                   return (
                     <motion.a
-                      initial={{ opacity: 0, x: -30, filter: "blur(8px)" }}
-                      animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
-                      exit={{ opacity: 0, x: -20, filter: "blur(4px)" }}
+                      initial={{ opacity: 0, x: -16 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0 }}
                       transition={{ delay: 0.1 + i * 0.05, duration: 0.5, ease: "easeOut" }}
                       key={link.href}
                       href={link.href}
@@ -280,7 +274,7 @@ export function Navigation() {
                       className={cn(
                         "group relative flex items-center justify-between p-5 rounded-2xl transition-all duration-300 transform-gpu backface-hidden",
                         isActive
-                          ? "bg-primary/10 text-primary border border-primary/30 shadow-[0_0_20px_rgba(250,204,21,0.05)]"
+                          ? "bg-primary/10 text-primary border border-primary/30"
                           : "bg-white/3 text-zinc-400 border border-white/5 hover:bg-white/5 hover:text-white",
                       )}>
                       <div className="flex flex-col gap-1">
@@ -298,16 +292,6 @@ export function Navigation() {
                   );
                 })}
               </div>
-
-              {/* Bottom Decoration */}
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.8 }}
-                className="mt-12 pt-8 border-t border-white/5 flex flex-col items-center gap-4 opacity-40">
-                <Plane className="w-6 h-6 rotate-45 text-zinc-600" />
-                <span className="font-mono text-xs tracking-widest text-zinc-500">READY FOR DEPARTURE</span>
-              </motion.div>
             </div>
 
             {/* Close Button UI Redesign (Pill) */}

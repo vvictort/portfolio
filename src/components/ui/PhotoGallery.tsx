@@ -23,8 +23,8 @@ interface PhotoCardProps {
   photo: PhotoGroup;
   type: "outdoor" | "food";
   itemVars: {
-    hidden: { opacity: number; y: number; filter: string };
-    show: { opacity: number; y: number; filter: string; transition: { duration: number } };
+    hidden: { opacity: number; y: number };
+    show: { opacity: number; y: number; transition: { duration: number } };
   };
 }
 
@@ -45,16 +45,12 @@ function PhotoCard({ photo, type, itemVars }: PhotoCardProps) {
   return (
     <motion.div
       variants={itemVars}
-      className="group relative bg-[#0a0a0a] border border-white/5 rounded-2xl overflow-hidden hover:border-primary/30 transition-all duration-500 shadow-2xl flex flex-col transform-gpu backface-hidden">
-      <div className="absolute top-4 left-4 w-4 h-4 border-t border-l border-white/20 z-10" />
-      <div className="absolute top-4 right-4 w-4 h-4 border-t border-r border-white/20 z-10" />
-      <div className="absolute bottom-4 left-4 w-4 h-4 border-b border-l border-white/20 z-10" />
-      <div className="absolute bottom-4 right-4 w-4 h-4 border-b border-r border-white/20 z-10" />
+      className="group relative bg-[#0a0a0a] border border-white/5 rounded-2xl overflow-hidden hover:border-primary/30 transition-all duration-500 flex flex-col transform-gpu backface-hidden">
 
       <div className="relative aspect-4/5 overflow-hidden">
         {hasPlaceholder ? (
           <div className="w-full h-full bg-zinc-900 flex flex-col items-center justify-center gap-4 group-hover:bg-zinc-800 transition-colors duration-500">
-            <Camera className="w-12 h-12 text-zinc-700 animate-pulse" />
+            <Camera className="w-12 h-12 text-zinc-700" />
             <span className="font-mono text-xs text-zinc-600 tracking-widest">NO SIGNAL</span>
           </div>
         ) : (
@@ -119,7 +115,7 @@ function PhotoCard({ photo, type, itemVars }: PhotoCardProps) {
                   onClick={() => setActiveIndex(index)}
                   className={cn(
                     "w-1.5 h-1.5 rounded-full transition-all",
-                    index === activeIndex ? "bg-primary shadow-[0_0_10px_rgba(250,204,21,0.6)]" : "bg-white/25 hover:bg-white/50",
+                    index === activeIndex ? "bg-primary" : "bg-white/25 hover:bg-white/50",
                   )}
                 />
               ))}
@@ -184,8 +180,8 @@ export function PhotoGallery({ photos, type }: PhotoGalleryProps) {
   };
 
   const itemVars = {
-    hidden: { opacity: 0, y: 20, filter: "blur(10px)" },
-    show: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.5 } },
+    hidden: { opacity: 0, y: 20 },
+    show: { opacity: 1, y: 0, transition: { duration: 0.5 } },
   };
 
   return (
