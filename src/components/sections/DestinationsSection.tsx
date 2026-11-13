@@ -17,7 +17,7 @@ export interface Project {
   github?: string;
   live?: string;
   devpost?: string;
-  award?: string;
+  awards?: string[];
 }
 
 interface Props {
@@ -77,7 +77,7 @@ function AwardBadge({ award }: { award: string }) {
   return (
     <div className="inline-flex self-start items-center gap-2 px-3 py-1.5 rounded-sm border border-primary/40 bg-primary/10 text-primary">
       <Trophy className="w-3.5 h-3.5 shrink-0" />
-      <span className="font-mono text-xs uppercase tracking-widest">{award}</span>
+      <span className="font-mono text-xs uppercase tracking-widest">Winner · {award}</span>
     </div>
   );
 }
@@ -154,7 +154,7 @@ export function DestinationsSection({ projects }: Props) {
 
               <div className="mb-6 flex flex-wrap gap-2">
                 <StatusBadge status={proj.status} />
-                {proj.award && <AwardBadge award={proj.award} />}
+                {proj.awards?.map((a) => <AwardBadge key={a} award={a} />)}
               </div>
 
               {(() => {
@@ -203,7 +203,7 @@ export function DestinationsSection({ projects }: Props) {
                 </h3>
                 <div className="flex flex-wrap gap-2">
                   <StatusBadge status={selected.status} />
-                  {selected.award && <AwardBadge award={selected.award} />}
+                  {selected.awards?.map((a) => <AwardBadge key={a} award={a} />)}
                 </div>
               </div>
               <button
