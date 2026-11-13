@@ -1,7 +1,6 @@
 import React from "react";
 import { Plane } from "lucide-react";
 import { motion } from "framer-motion";
-import { DeckBar, DeckLabel, deckCell, deckPanel } from "../ui/Deck";
 
 export function AboutSection() {
   const containerVars = {
@@ -41,44 +40,66 @@ export function AboutSection() {
         whileInView="show"
         viewport={{ once: true, margin: "-100px" }}
         className="flex flex-col gap-8">
-        <motion.div variants={itemVars} className={deckPanel}>
-          <DeckBar title="Boarding pass · UBC Computer Science" status="Boarding" tone="green" />
-
-          <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-px">
-            <div className={`${deckCell} px-5 py-8 md:px-8 flex items-center gap-6 md:gap-10`}>
-              <div className="flex flex-col gap-2">
-                <span className="text-5xl md:text-7xl font-display tracking-wider text-white">YVR</span>
-                <DeckLabel>Origin</DeckLabel>
-              </div>
-              <div className="flex-1 flex items-center gap-3" aria-hidden="true">
-                <span className="flex-1 border-t border-dashed border-white/20" />
-                <Plane className="w-5 h-5 text-primary rotate-45" />
-                <span className="flex-1 border-t border-dashed border-white/20" />
-              </div>
-              <div className="flex flex-col items-end gap-2">
-                <span className="text-5xl md:text-7xl font-display tracking-wider text-white">DEV</span>
-                <DeckLabel>Destination</DeckLabel>
-              </div>
+        <motion.div
+          variants={itemVars}
+          className="w-full bg-[#0a0a0a] border border-white/10 rounded-sm flex flex-col p-5 md:p-8 relative overflow-hidden">
+          <div className="flex flex-col md:flex-row items-center justify-between mb-8 relative z-10 gap-8 md:gap-0">
+            <div className="flex flex-col text-center md:text-left">
+              <span className="text-5xl md:text-7xl font-display tracking-wider text-white">
+                YVR
+              </span>
+              <span className="text-zinc-400 font-mono text-xs mt-2 uppercase tracking-widest">Origin</span>
             </div>
-            <div className={`${deckCell} px-5 py-6 md:px-8 flex md:flex-col items-center md:items-start justify-between md:justify-center gap-2`}>
-              <DeckLabel>Gate</DeckLabel>
-              <span className="text-5xl md:text-7xl font-display text-primary">A1</span>
+
+            <div className="flex-1 w-full md:w-auto md:mx-12 flex items-center relative gap-4">
+              <div className="flex-1 border-t border-dashed border-zinc-700" />
+              <div className="bg-primary/10 p-3 rounded-full border border-primary/20">
+                <Plane className="w-6 h-6 text-primary" />
+              </div>
+              <div className="flex-1 border-t border-dashed border-zinc-700" />
+            </div>
+
+            <div className="flex flex-col text-center md:text-right md:pr-8 md:border-r border-white/10">
+              <span className="text-5xl md:text-7xl font-display tracking-wider text-white">
+                DEV
+              </span>
+              <span className="text-zinc-400 font-mono text-xs mt-2 uppercase tracking-widest">Destination</span>
+            </div>
+
+            <div className="flex flex-col items-center justify-center md:pl-8 relative">
+              <span className="text-zinc-400 font-mono text-xs uppercase mb-2 tracking-widest">Gate</span>
+              <div className="px-4 py-2 bg-primary/10 border border-primary/20 rounded-sm">
+                <span className="text-primary text-3xl md:text-4xl font-display">
+                  A1
+                </span>
+              </div>
+              <div className="flex items-center gap-2 mt-3">
+                <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
+                <span className="text-green-500 font-mono text-xs uppercase tracking-widest">
+                  Boarding
+                </span>
+              </div>
             </div>
           </div>
 
-          <dl className="grid grid-cols-2 md:grid-cols-4 gap-px">
-            {[
-              ["Passenger", "THAI, VICTOR"],
-              ["Date", "2024-PRESENT"],
-              ["Flight", "VT2026"],
-              ["Seat", "3A"],
-            ].map(([k, v]) => (
-              <div key={k} className={`${deckCell} px-5 py-4 md:px-8 flex flex-col gap-1.5`}>
-                <dt><DeckLabel>{k}</DeckLabel></dt>
-                <dd className="font-mono text-sm text-white">{v}</dd>
-              </div>
-            ))}
-          </dl>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 relative z-10 bg-black/40 p-4 md:p-6 rounded-sm border border-white/5">
+            <div className="flex flex-col gap-1.5">
+              <span className="text-zinc-400 font-mono text-xs tracking-widest uppercase">Passenger</span>
+              <span className="font-mono text-sm text-white">THAI, VICTOR</span>
+            </div>
+            <div className="flex flex-col gap-1.5 border-none md:border-solid md:border-l border-white/5 md:pl-8">
+              <span className="text-zinc-400 font-mono text-xs tracking-widest uppercase">Date</span>
+              <span className="font-mono text-sm text-white">2024-PRESENT</span>
+            </div>
+            <div className="flex flex-col gap-1.5 border-none md:border-solid md:border-l border-white/5 md:pl-8 mt-4 md:mt-0">
+              <span className="text-zinc-400 font-mono text-xs tracking-widest uppercase">Flight</span>
+              <span className="font-mono text-sm text-white">VT2026</span>
+            </div>
+            <div className="flex flex-col gap-1.5 border-none md:border-solid md:border-l border-white/5 md:pl-8 mt-4 md:mt-0">
+              <span className="text-zinc-400 font-mono text-xs tracking-widest uppercase">Seat</span>
+              <span className="font-mono text-sm text-white">3A</span>
+            </div>
+          </div>
         </motion.div>
 
         <motion.div
