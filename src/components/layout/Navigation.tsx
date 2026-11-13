@@ -165,7 +165,7 @@ export function Navigation() {
               <Plane className="w-5 h-5 rotate-45 relative z-10 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform duration-300" />
             </div>
             <div className="hidden sm:flex flex-col">
-              <span className="font-mono font-bold text-lg tracking-wide text-white group-hover:text-primary transition-colors duration-300">
+              <span className="font-mono font-medium text-lg tracking-wide text-white group-hover:text-primary transition-colors duration-300">
                 VT
               </span>
             </div>
@@ -211,7 +211,7 @@ export function Navigation() {
                       transition={{ type: "spring", stiffness: 500, damping: 35 }}
                     />
                   )}
-                  <div className="relative z-10 flex items-center gap-2 font-mono text-xs font-semibold tracking-widest">
+                  <div className="relative z-10 flex items-center gap-2 font-mono text-xs font-medium tracking-widest">
                     <span>{link.label}</span>
                     <AnimatePresence mode="popLayout">
                       {isActive && (
@@ -266,7 +266,7 @@ export function Navigation() {
                   <span className="text-xs font-mono text-zinc-400 tracking-widest uppercase mb-1">
                     TERMINAL 1
                   </span>
-                  <span className="text-2xl font-mono font-bold text-white tracking-wide">DEPARTURES</span>
+                  <span className="text-2xl font-mono font-medium text-white tracking-wide">DEPARTURES</span>
                 </div>
                 <div className="hidden sm:block w-12 h-px bg-primary/30" />
               </motion.div>
@@ -293,12 +293,12 @@ export function Navigation() {
                       <div className="flex flex-col gap-1">
                         <span
                           className={cn(
-                            "font-mono text-xs tracking-widest mb-1 font-bold",
+                            "font-mono text-xs tracking-widest mb-1 font-medium",
                             isActive ? "text-primary" : "text-zinc-400",
                           )}>
                           GATE {link.gate}
                         </span>
-                        <span className="text-xl font-mono font-bold tracking-wide uppercase">{link.label}</span>
+                        <span className="text-xl font-mono font-medium tracking-wide uppercase">{link.label}</span>
                       </div>
                       <ChevronRight className={cn("w-4 h-4", isActive ? "text-primary" : "text-zinc-500")} />
                     </motion.a>

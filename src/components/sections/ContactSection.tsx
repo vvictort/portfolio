@@ -262,7 +262,7 @@ export function ContactSection() {
         >
 
           <div className="flex items-center justify-between pb-6 border-b border-white/5 mb-6">
-            <div className="flex items-center gap-2 text-primary font-mono text-xs font-bold tracking-widest uppercase">
+            <div className="flex items-center gap-2 text-primary font-mono text-xs font-medium tracking-widest uppercase">
               <Send className="w-4 h-4" />
               <span>SEND TRANSMISSION</span>
             </div>
@@ -391,7 +391,7 @@ export function ContactSection() {
             {submitStatus === "error" && fallbackEmail && (
               <a
                 href={fallbackMailtoHref}
-                className="self-start font-mono text-xs font-bold tracking-widest uppercase text-primary hover:text-primary/80 transition-colors"
+                className="self-start font-mono text-xs font-medium tracking-widest uppercase text-primary hover:text-primary/80 transition-colors"
               >
                 Open email draft
               </a>
@@ -405,7 +405,7 @@ export function ContactSection() {
             className="bg-[#0a0a0a] border border-white/5 rounded-sm p-6 md:p-8 flex flex-col relative overflow-hidden group shrink-0"
           >
 
-            <div className="flex items-center gap-2 text-primary font-mono text-xs font-bold tracking-widest uppercase mb-6">
+            <div className="flex items-center gap-2 text-primary font-mono text-xs font-medium tracking-widest uppercase mb-6">
               <FileText className="w-4 h-4" />
               <span>FLIGHT MANIFEST</span>
             </div>
@@ -420,7 +420,7 @@ export function ContactSection() {
               href="/resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex mt-auto self-start items-center gap-2 border border-primary/30 text-primary hover:bg-primary/10 transition-colors font-mono text-xs font-bold uppercase tracking-widest px-4 py-2.5 rounded-sm z-10"
+              className="inline-flex mt-auto self-start items-center gap-2 border border-primary/30 text-primary hover:bg-primary/10 transition-colors font-mono text-xs font-medium uppercase tracking-widest px-4 py-2.5 rounded-sm z-10"
             >
               <FileText className="w-4 h-4" />
               <span>OPEN RESUME</span>
@@ -433,7 +433,7 @@ export function ContactSection() {
             className="bg-[#0a0a0a] border border-white/5 rounded-sm p-6 md:p-8 flex flex-col relative overflow-hidden group lg:flex-1"
           >
 
-            <div className="flex items-center gap-2 text-primary font-mono text-xs font-bold tracking-widest uppercase mb-8">
+            <div className="flex items-center gap-2 text-primary font-mono text-xs font-medium tracking-widest uppercase mb-8">
               <PlaneTakeoff className="w-4 h-4" />
               <span>FLIGHT INFO</span>
             </div>

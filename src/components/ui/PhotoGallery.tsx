@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { Camera, MapPin, Wind, Utensils, Calendar, Maximize2, ChevronLeft, ChevronRight } from "lucide-react";
+import { Camera, ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "../../utils";
 
 interface PhotoGroup {
@@ -63,7 +63,7 @@ function PhotoCard({ photo, type, itemVars }: PhotoCardProps) {
                 <img
                   src={image}
                   alt={`${photo.title} ${index + 1}`}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                   loading="lazy"
                   decoding="async"
                   fetchPriority={index === activeIndex ? "high" : "low"}
@@ -73,15 +73,6 @@ function PhotoCard({ photo, type, itemVars }: PhotoCardProps) {
           </motion.div>
         )}
 
-        <div className="absolute inset-0 bg-linear-to-t from-black/80 via-transparent to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-500 p-6 pb-14 flex flex-col justify-end">
-          <div className="flex items-center justify-between gap-4">
-            <div className="flex flex-col gap-1">
-              <span className="text-xs font-mono text-primary tracking-widest uppercase">Visual Record</span>
-              <h4 className="text-white text-lg font-semibold tracking-tight">{photo.title}</h4>
-            </div>
-            <Maximize2 className="w-4 h-4 text-white/40 shrink-0" />
-          </div>
-        </div>
 
         {totalImages > 1 && (
           <>
@@ -128,45 +119,26 @@ function PhotoCard({ photo, type, itemVars }: PhotoCardProps) {
         )}
       </div>
 
-      <div className="p-5 flex flex-col gap-4 border-t border-white/5 bg-black/20">
-        <div className="grid grid-cols-2 gap-4">
-          <div className="flex flex-col gap-1">
-            <div className="flex items-center gap-1.5">
-              <MapPin className="w-3 h-3 text-primary" />
-              <span className="text-xs font-mono tracking-widest uppercase">LOC</span>
-            </div>
-            <span className="font-mono text-xs text-white overflow-hidden text-ellipsis whitespace-nowrap">
-              {photo.location}
-            </span>
+      <div className="p-5 flex flex-col gap-4 border-t border-white/10">
+        <h4 className="text-white text-lg font-semibold tracking-tight text-balance">{photo.title}</h4>
+        <dl className="grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
+          <div className="min-w-0">
+            <dt className="font-mono text-xs uppercase tracking-widest text-zinc-400">Location</dt>
+            <dd className="text-zinc-200 mt-0.5">{photo.location}</dd>
           </div>
-          <div className="flex flex-col gap-1 items-end">
-            <div className="flex items-center gap-1.5">
-              <Calendar className="w-3 h-3 text-primary" />
-              <span className="text-xs font-mono tracking-widest uppercase">DATE</span>
-            </div>
-            <span className="font-mono text-xs text-white">{photo.date}</span>
+          <div>
+            <dt className="font-mono text-xs uppercase tracking-widest text-zinc-400">Date</dt>
+            <dd className="text-zinc-200 mt-0.5 font-mono tabular-nums">{photo.date}</dd>
           </div>
-        </div>
-
-        <div className="pt-4 border-t border-white/5 flex flex-col gap-1.5">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-1.5">
-              {type === "outdoor" ? <Wind className="w-3 h-3 text-primary" /> : <Utensils className="w-3 h-3 text-primary" />}
-              <span className="text-xs font-mono tracking-widest uppercase">
-                {type === "outdoor" ? "ENVIRONMENT" : "CALIBRATION"}
-              </span>
-            </div>
-            <span className="text-xs font-mono">{photo.coordinates}</span>
+          <div className="min-w-0">
+            <dt className="font-mono text-xs uppercase tracking-widest text-zinc-400">{type === "outdoor" ? "Altitude" : "Dish"}</dt>
+            <dd className="text-zinc-200 mt-0.5">{type === "outdoor" ? photo.altitude : photo.dish}</dd>
           </div>
-          <div className="flex items-center justify-between gap-4">
-            <span className="font-mono text-xs text-zinc-400 capitalize whitespace-nowrap overflow-hidden text-ellipsis">
-              {type === "outdoor" ? `Altitude: ${photo.altitude}` : `Item: ${photo.dish}`}
-            </span>
-            <span className="font-mono text-xs text-zinc-400 uppercase tracking-widest whitespace-nowrap">
-              {totalImages} {totalImages === 1 ? "Frame" : "Frames"}
-            </span>
+          <div>
+            <dt className="font-mono text-xs uppercase tracking-widest text-zinc-400">Coordinates</dt>
+            <dd className="text-zinc-200 mt-0.5 font-mono tabular-nums">{photo.coordinates}</dd>
           </div>
-        </div>
+        </dl>
       </div>
     </motion.div>
   );

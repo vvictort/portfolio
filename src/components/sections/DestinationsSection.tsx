@@ -62,19 +62,10 @@ export function DestinationsSection({ projects }: Props) {
             variants={itemVars}
             key={i}
             className="group relative bg-[#050505] border border-white/10 rounded-sm hover:border-primary/30 transition-colors duration-300 flex flex-col overflow-hidden h-full transform-gpu backface-hidden">
-
-            <div className="w-full px-8 py-4 border-b border-white/10 bg-white/5 flex items-center justify-between relative overflow-hidden z-10">
-              <div className="flex items-center gap-3">
-                <span className="font-mono text-xs tracking-widest text-white font-bold uppercase">
-                  SEC: {proj.code}
-                </span>
-              </div>
-            </div>
-
             <div className="p-8 relative z-10 flex flex-col flex-1">
               <div className="flex items-center justify-between mb-8">
-                <span className="text-primary font-mono text-xs font-bold tracking-widest uppercase bg-primary/10 px-3 py-1 rounded-sm border border-primary/20">
-                  GATE {proj.gate}
+                <span className="text-primary font-mono text-xs font-medium tracking-widest uppercase bg-primary/10 px-3 py-1 rounded-sm border border-primary/20">
+                  GATE {proj.gate} · {proj.code}
                 </span>
                 <div className="flex items-center gap-2">
                   <span className="text-zinc-400 font-mono text-xs uppercase tracking-widest border-b border-zinc-500/30 pb-0.5">
@@ -98,7 +89,7 @@ export function DestinationsSection({ projects }: Props) {
                   />
                   <span
                     className={cn(
-                      "font-mono text-xs uppercase tracking-widest font-bold",
+                      "font-mono text-xs uppercase tracking-widest font-medium",
                       proj.status === "LANDED" ? "text-green-500" : "text-cyan-500",
                     )}>
                     {proj.status}
@@ -110,7 +101,7 @@ export function DestinationsSection({ projects }: Props) {
                 {proj.tags.map((tag, j) => (
                   <span
                     key={j}
-                    className="px-3 py-1 rounded font-mono text-xs font-bold tracking-widest text-primary bg-primary/10 border border-primary/30">
+                    className="px-2.5 py-1 rounded-sm font-mono text-xs tracking-wide text-zinc-300 border border-white/10">
                     {tag}
                   </span>
                 ))}
@@ -128,7 +119,7 @@ export function DestinationsSection({ projects }: Props) {
                 {proj.live && (
                   <a
                     href={proj.live}
-                    className="flex-1 flex items-center justify-center gap-2 bg-primary/10 hover:bg-primary/20 border border-primary/30 text-primary rounded-sm py-3 text-sm font-mono tracking-wide font-bold transition-colors duration-300">
+                    className="flex-1 flex items-center justify-center gap-2 bg-primary/10 hover:bg-primary/20 border border-primary/30 text-primary rounded-sm py-3 text-sm font-mono tracking-wide font-medium transition-colors duration-300">
                     <ExternalLink className="w-4 h-4" />
                     <span>LIVE</span>
                   </a>
