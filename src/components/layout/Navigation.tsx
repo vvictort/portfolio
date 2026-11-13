@@ -16,7 +16,6 @@ const navLinks = [
 export function Navigation() {
   const [activeSection, setActiveSection] = useState("departures");
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [hoveredPath, setHoveredPath] = useState<string | null>(null);
   const lockedScrollYRef = useRef(0);
   const pendingSectionIdRef = useRef<string | null>(null);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -162,9 +161,8 @@ export function Navigation() {
       <nav
         data-site-nav
         className="fixed top-0 left-0 right-0 z-50 pt-3 md:pt-4 pointer-events-none">
-        {/* Floating island, aligned to the content column */}
-        <div className="pointer-events-auto max-w-6xl mx-auto px-5 md:px-8">
-        <div className="flex flex-row items-center justify-between rounded-sm border border-white/10 bg-black/55 backdrop-blur-md backdrop-saturate-150 px-3 md:px-4 py-2">
+        {/* Three floating islands (logo / tabs / CTA), aligned to the content column */}
+        <div className="max-w-6xl mx-auto px-5 md:px-8 flex items-center justify-between gap-4">
           {/* Logo */}
           <motion.a
             href="/"
@@ -172,80 +170,70 @@ export function Navigation() {
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="flex items-center gap-3 text-primary relative cursor-pointer group rounded-full"
+            className="pointer-events-auto rounded-sm border border-white/10 bg-black/55 backdrop-blur-md backdrop-saturate-150 h-12 px-4 flex items-center gap-3 group"
             onClick={(e) => {
               if (window.location.pathname !== "/") return;
               e.preventDefault();
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}>
-            <div className="relative flex items-center justify-center w-10 h-10">
-              <div className="absolute inset-0 rounded-full border border-primary/30 group-hover:border-primary/60 transition-colors duration-300" />
-              <Plane className="w-5 h-5 rotate-45 relative z-10 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform duration-300" />
-            </div>
-            <div className="flex flex-col">
-              <span className="font-mono font-medium text-lg tracking-wide text-white group-hover:text-primary transition-colors duration-300">
-                VT
-              </span>
-            </div>
+            <Plane className="w-4 h-4 rotate-45 text-primary group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform duration-300" />
+            <span className="font-mono text-sm tracking-[0.2em] text-white">VT</span>
           </motion.a>
 
-          {/* Desktop Links (Clean, animated pill-style with active gate indicator) */}
+          {/* Segmented tabs: the active section is a filled tab */}
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-            className="hidden md:flex items-center gap-1">
-            {navLinks.map((link) => {
+            className="pointer-events-auto hidden md:flex items-center gap-0.5 p-1 rounded-sm border border-white/10 bg-black/55 backdrop-blur-md backdrop-saturate-150">
+            {navLinks.filter((l) => l.label !== "Contact").map((link) => {
               const isActive = activeSection === link.href.split("#")[1];
-              const isHovered = hoveredPath === link.href;
-
               return (
                 <a
                   key={link.href}
                   href={link.href}
                   aria-current={isActive ? "location" : undefined}
-                  onMouseEnter={() => setHoveredPath(link.href)}
-                  onMouseLeave={() => setHoveredPath(null)}
                   onClick={(e) => handleNavClick(e, link.href)}
                   className={cn(
-                    "relative flex items-center justify-center px-4 py-2 rounded-sm overflow-hidden group",
-                    isActive ? "text-primary" : "text-zinc-400 hover:text-white",
+                    "relative h-9 px-4 flex items-center rounded-[3px] font-mono text-xs tracking-wide transition-colors",
+                    isActive ? "text-black" : "text-zinc-400 hover:text-white hover:bg-white/5",
                   )}>
-                  {/* Hover Bubble */}
-                  {isHovered && !isActive && (
-                    <motion.div
-                      layoutId="nav-hover"
-                      className="absolute inset-0 bg-white/5 rounded-sm"
-                      transition={{ type: "spring", stiffness: 500, damping: 35 }}
-                    />
-                  )}
-
-                  {/* Active Indicator */}
                   {isActive && (
-                    <motion.div
+                    <motion.span
                       layoutId="nav-pill"
-                      className="absolute inset-0 bg-primary/10 rounded-sm"
+                      className="absolute inset-0 bg-zinc-100 rounded-[3px]"
                       transition={{ type: "spring", stiffness: 500, damping: 35 }}
                     />
                   )}
-                  <span className="relative z-10 text-sm font-medium">{link.label}</span>
+                  <span className="relative z-10">{link.label}</span>
                 </a>
               );
             })}
           </motion.div>
 
+          {/* CTA */}
+          <motion.a
+            href="/#contact"
+            onClick={(e) => handleNavClick(e, "/#contact")}
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
+            className="pointer-events-auto hidden md:flex rounded-sm border border-white/10 bg-black/55 backdrop-blur-md backdrop-saturate-150 h-12 pl-1.5 pr-4 items-center gap-3 group">
+            <span className="w-9 h-9 rounded-[3px] bg-primary text-black flex items-center justify-center">
+              <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+            </span>
+            <span className="font-mono text-xs tracking-wide text-white">Get in touch</span>
+          </motion.a>
+
           {/* Mobile menu trigger */}
-          <div className="md:hidden flex items-center">
-            <button
-              type="button"
-              aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
-              aria-expanded={isMobileMenuOpen}
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="text-primary w-10 h-10 flex items-center justify-center rounded-sm bg-white/5 border border-white/10 hover:bg-white/10 transition-colors active:scale-95">
-              {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
-          </div>
-        </div>
+          <button
+            type="button"
+            aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMobileMenuOpen}
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            className="pointer-events-auto md:hidden text-primary w-12 h-12 flex items-center justify-center rounded-sm border border-white/10 bg-black/55 backdrop-blur-md backdrop-saturate-150 hover:bg-white/10 transition-colors active:scale-95">
+            {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </div>
       </nav>
 

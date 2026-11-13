@@ -85,6 +85,7 @@ export function InteractiveMap() {
   const progress = useMotionValue(0);
   const legRefs = useRef<(SVGPathElement | null)[]>([]);
   const planeRef = useRef<SVGGElement>(null);
+  const lockRef = useRef<SVGGElement>(null);
   const routeLeft = useTransform(progress, (p) => `${p * 100}%`);
 
   // Place the plane on the active leg at progress p, nose along the tangent.
@@ -97,6 +98,7 @@ export function InteractiveMap() {
     const pt = path.getPointAtLength(p * len);
     const angle = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
     planeRef.current.setAttribute("transform", `translate(${pt.x} ${pt.y}) rotate(${angle})`);
+    lockRef.current?.setAttribute("transform", `translate(${pt.x} ${pt.y})`); // reticle stays upright
   };
   useMotionValueEvent(progress, "change", place);
 
@@ -186,6 +188,7 @@ export function InteractiveMap() {
                   )}
                 />
                 <circle cx={stop.x} cy={stop.y} r={2} className={isDest ? "fill-black" : visited ? "fill-primary" : "fill-zinc-500"} />
+                {!isDest && (<>
                 <text
                   x={stop.x}
                   y={stop.y + 44}
@@ -199,9 +202,28 @@ export function InteractiveMap() {
                 <text x={stop.x} y={stop.y + 66} textAnchor="middle" className="hidden md:block font-mono text-[18px] fill-zinc-400">
                   {i === 0 ? "ORIGIN" : nodes[i - 1].year}
                 </text>
+                </>)}
               </g>
             );
           })}
+
+          {/* Radar lock: corner brackets + target label + readout, tracking the plane */}
+          <g ref={lockRef} className="pointer-events-none" aria-hidden="true">
+            <path
+              d="M-38 -26V-38H-26M26 -38H38V-26M38 26V38H26M-26 38H-38V26"
+              fill="none"
+              stroke="#facc15"
+              strokeWidth="2"
+            />
+            <g className="hidden md:block font-mono text-[16px] tracking-[0.12em] uppercase">
+              <text x={-38} y={-52} className="fill-zinc-200">{activeNode.dest}</text>
+              <rect x={-38 + activeNode.dest.length * 11.6 + 10} y={-68} width={56} height={22} fill="#facc15" />
+              <text x={-38 + activeNode.dest.length * 11.6 + 38} y={-52} textAnchor="middle" className="fill-black">LOCK</text>
+              <text x={0} y={62} textAnchor="middle" className="fill-zinc-400">
+                LEG {activeNodeIndex + 1}/{nodes.length} · {activeNode.year}
+              </text>
+            </g>
+          </g>
 
           {/* Aircraft */}
           <g ref={planeRef} className="pointer-events-none">
