@@ -68,8 +68,8 @@ export function AboutSection() {
               <span className="text-zinc-400 font-mono text-xs uppercase mb-2 tracking-[0.14em]">Gate</span>
               <span className="text-primary text-5xl md:text-6xl font-display">A1</span>
               <div className="flex items-center gap-2 mt-3">
-                <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
-                <span className="text-green-500 font-mono text-xs uppercase tracking-[0.14em]">
+                <span className="w-1.5 h-1.5 rounded-full bg-green-400" />
+                <span className="text-green-400 font-mono text-xs uppercase tracking-[0.14em]">
                   Boarding
                 </span>
               </div>

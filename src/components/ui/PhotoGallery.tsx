@@ -76,7 +76,7 @@ function PhotoCard({ photo, type, itemVars }: PhotoCardProps) {
         {totalImages > 1 && (
           <>
             <div className="absolute top-6 right-6 flex h-5 min-w-[2.25rem] items-center justify-center px-1.5 bg-black/40 backdrop-blur-md border border-white/10 rounded-sm">
-              <span className="font-mono text-xs leading-none text-primary tabular-nums">{`${activeIndex + 1}/${totalImages}`}</span>
+              <span className="font-mono text-xs leading-none text-zinc-200 tabular-nums">{`${activeIndex + 1}/${totalImages}`}</span>
             </div>
 
             <div className="absolute inset-y-0 left-0 right-0 flex items-center justify-between px-4 pointer-events-none">

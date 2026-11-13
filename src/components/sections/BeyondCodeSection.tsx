@@ -41,7 +41,7 @@ export function BeyondCodeSection() {
               key={item.label}
               className={`${deckCell} p-6 md:p-8 flex flex-col gap-6 group hover:bg-[#0a0a0a] transition-colors`}>
               <div className="flex items-center justify-between">
-                <DeckLabel className="text-primary">{item.label}</DeckLabel>
+                <DeckLabel className="text-zinc-200">{item.label}</DeckLabel>
                 <item.icon className="w-5 h-5 text-zinc-500 group-hover:text-primary transition-colors" />
               </div>
               <div className="flex items-end justify-between gap-4">

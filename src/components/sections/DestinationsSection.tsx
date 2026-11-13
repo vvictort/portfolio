@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, ExternalLink, Trophy, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ExternalLink, Plus, Trophy, X } from "lucide-react";
 import { motion } from "framer-motion";
 import { cn } from "../../utils";
 
@@ -117,10 +117,12 @@ export function DestinationsSection({ projects }: Props) {
             className="group relative cursor-pointer bg-[#050505] border border-white/10 rounded-sm hover:border-primary/30 transition-colors duration-300 flex flex-col overflow-hidden h-full transform-gpu backface-hidden">
             <div className="p-7 md:p-10 relative z-10 flex flex-col flex-1">
               <div className="flex items-center justify-between gap-4 mb-8 font-mono text-xs uppercase tracking-[0.14em]">
-                <span className="text-primary">
+                <span className="text-primary shrink-0 whitespace-nowrap">
                   Gate {proj.gate} · {proj.code}
                 </span>
-                <span className="text-zinc-400 truncate">{proj.context}</span>
+                <span className="text-zinc-400 truncate min-w-0" title={proj.context}>
+                  {proj.context}
+                </span>
               </div>
 
               <h3 className="flex items-start justify-between gap-6 text-2xl leading-snug font-medium tracking-[-0.02em] text-white mb-4 text-balance">
@@ -131,7 +133,7 @@ export function DestinationsSection({ projects }: Props) {
                   className="text-left group-hover:text-primary transition-colors duration-300 after:absolute after:inset-0 after:z-10 focus-visible:outline-none after:rounded-sm focus-visible:after:ring-2 focus-visible:after:ring-primary/60">
                   {proj.title}
                 </button>
-                <ArrowUpRight
+                <Plus
                   aria-hidden="true"
                   className="w-5 h-5 mt-1.5 shrink-0 text-zinc-500 group-hover:text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300"
                 />
@@ -160,7 +162,10 @@ export function DestinationsSection({ projects }: Props) {
               })()}
 
               <div className="pt-6 border-t border-white/10 mt-auto flex items-center justify-between gap-4 font-mono text-xs uppercase tracking-[0.14em]">
-                <span className="text-zinc-400 group-hover:text-white transition-colors">Flight details</span>
+                <span className="flex items-center gap-1.5 text-zinc-200 group-hover:text-primary transition-colors">
+                  Flight details
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
+                </span>
                 <ProjectLinks proj={proj} />
               </div>
             </div>

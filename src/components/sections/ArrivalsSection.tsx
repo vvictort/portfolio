@@ -45,7 +45,7 @@ export function ArrivalsSection() {
             className="bg-[#050505] hover:bg-[#0a0a0a] transition-[background-color,border-color] duration-300 border border-white/10 rounded-sm p-6 md:p-8 flex flex-col group relative overflow-hidden transform-gpu backface-hidden will-change-[transform,opacity]">
             <div className="flex items-center justify-between gap-6">
               <div className="flex items-center gap-6">
-                <span className="font-display text-4xl md:text-5xl text-primary">{contact.id}</span>
+                <span className="font-display text-4xl md:text-5xl text-white">{contact.id}</span>
                 <div className="flex flex-col gap-1">
                   <h3 className="text-xl font-medium tracking-[-0.02em] text-white group-hover:text-primary transition-colors duration-300">
                     {contact.name}
