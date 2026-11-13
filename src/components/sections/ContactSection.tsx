@@ -1,13 +1,7 @@
 import React, { useState } from "react";
-import {
-  Send,
-  FileText,
-  ExternalLink,
-  User,
-  Mail,
-  MessageSquare,
-} from "lucide-react";
+import { Send, ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
+import { DeckBar, deckPanel } from "../ui/Deck";
 
 type FormState = {
   name: string;
@@ -64,15 +58,6 @@ export function ContactSection() {
     email: "",
     subject: "",
     message: "",
-  };
-
-  const containerVars = {
-    hidden: { opacity: 0 },
-    show: { opacity: 1, transition: { staggerChildren: 0.15 } },
-  };
-  const itemVars = {
-    hidden: { opacity: 0, scale: 0.95, y: 20 },
-    show: { opacity: 1, scale: 1, y: 0, transition: { duration: 0.5 } },
   };
 
   const [formState, setFormState] = useState(initialFormState);
@@ -250,15 +235,16 @@ export function ContactSection() {
       </motion.div>
 
       <motion.div
-        variants={containerVars}
-        initial="hidden"
-        whileInView="show"
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-100px" }}
-        className="grid grid-cols-1 lg:grid-cols-5 gap-6 md:gap-8"
+        transition={{ duration: 0.5 }}
+        className={deckPanel}
       >
+        <DeckBar title="Ground control · Channel open · Gate E5" status="Open" tone="green" />
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-px">
         <motion.div
-          variants={itemVars}
-          className="lg:col-span-3 bg-[#050505] border border-white/10 rounded-sm p-6 md:p-8 flex flex-col relative overflow-hidden group h-full"
+          className="lg:col-span-3 bg-[#050505] p-6 md:p-8 flex flex-col relative overflow-hidden group h-full"
         >
 
           <div className="flex items-center justify-between pb-6 border-b border-white/10 mb-6">
@@ -272,11 +258,10 @@ export function ContactSection() {
           >
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-x-4 md:gap-y-4">
               <div className={fieldSlotClassName}>
-                <label htmlFor="contact-name" className="block text-sm text-zinc-300 mb-2">
+                <label htmlFor="contact-name" className="block font-mono text-xs uppercase tracking-[0.14em] text-zinc-400 mb-2">
                   Name <span className="text-primary" aria-hidden="true">*</span>
                 </label>
                 <div className="relative group">
-                  <User className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400 group-focus-within:text-primary transition-colors" />
                   <input
                     type="text"
                     name="name"
@@ -284,7 +269,7 @@ export function ContactSection() {
                     aria-describedby={fieldErrors.name ? "name-error" : undefined}
                     placeholder="Ada Lovelace"
                     aria-invalid={Boolean(fieldErrors.name)}
-                    className={`w-full bg-[#111] border rounded-sm py-4 pl-11 pr-4 text-white placeholder:text-zinc-400 transition-colors ${fieldErrors.name
+                    className={`w-full bg-black border rounded-sm py-3.5 px-4 text-white placeholder:text-zinc-400 transition-colors ${fieldErrors.name
                         ? "border-red-500/60 focus:border-red-500/80"
                         : "border-white/10 focus:border-primary/50"
                       }`}
@@ -298,11 +283,10 @@ export function ContactSection() {
                 )}
               </div>
               <div className={fieldSlotClassName}>
-                <label htmlFor="contact-email" className="block text-sm text-zinc-300 mb-2">
+                <label htmlFor="contact-email" className="block font-mono text-xs uppercase tracking-[0.14em] text-zinc-400 mb-2">
                   Email <span className="text-primary" aria-hidden="true">*</span>
                 </label>
                 <div className="relative group">
-                  <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400 group-focus-within:text-primary transition-colors" />
                   <input
                     type="email"
                     name="email"
@@ -310,7 +294,7 @@ export function ContactSection() {
                     aria-describedby={fieldErrors.email ? "email-error" : undefined}
                     placeholder="you@example.com"
                     aria-invalid={Boolean(fieldErrors.email)}
-                    className={`w-full bg-[#111] border rounded-sm py-4 pl-11 pr-4 text-white placeholder:text-zinc-400 transition-colors ${fieldErrors.email
+                    className={`w-full bg-black border rounded-sm py-3.5 px-4 text-white placeholder:text-zinc-400 transition-colors ${fieldErrors.email
                         ? "border-red-500/60 focus:border-red-500/80"
                         : "border-white/10 focus:border-primary/50"
                       }`}
@@ -326,17 +310,16 @@ export function ContactSection() {
             </div>
 
             <div className={fieldSlotClassName}>
-              <label htmlFor="contact-subject" className="block text-sm text-zinc-300 mb-2">
+              <label htmlFor="contact-subject" className="block font-mono text-xs uppercase tracking-[0.14em] text-zinc-400 mb-2">
                 Subject
               </label>
               <div className="relative group">
-                <MessageSquare className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400 group-focus-within:text-primary transition-colors" />
                 <input
                   type="text"
                   name="subject"
                   id="contact-subject"
                   placeholder="Optional"
-                  className="w-full bg-[#111] border border-white/10 rounded-sm py-4 pl-11 pr-4 text-white placeholder:text-zinc-400 focus:border-primary/50 transition-colors"
+                  className="w-full bg-black border border-white/10 rounded-sm py-3.5 px-4 text-white placeholder:text-zinc-400 focus:border-primary/50 transition-colors"
                   value={formState.subject}
                   onChange={(e) => updateField("subject", e.target.value)}
                 />
@@ -344,7 +327,7 @@ export function ContactSection() {
             </div>
 
             <div className={fieldSlotClassName}>
-              <label htmlFor="contact-message" className="block text-sm text-zinc-300 mb-2">
+              <label htmlFor="contact-message" className="block font-mono text-xs uppercase tracking-[0.14em] text-zinc-400 mb-2">
                 Message <span className="text-primary" aria-hidden="true">*</span>
               </label>
               <div className="relative group">
@@ -355,7 +338,7 @@ export function ContactSection() {
                   placeholder="What's on your mind?"
                   rows={5}
                   aria-invalid={Boolean(fieldErrors.message)}
-                  className={`w-full min-h-[13rem] bg-[#111] border rounded-sm py-4 px-4 text-white placeholder:text-zinc-400 transition-colors resize-none ${fieldErrors.message
+                  className={`w-full min-h-[13rem] bg-black border rounded-sm py-3.5 px-4 text-white placeholder:text-zinc-400 transition-colors resize-none ${fieldErrors.message
                       ? "border-red-500/60 focus:border-red-500/80"
                       : "border-white/10 focus:border-primary/50"
                     }`}
@@ -372,7 +355,7 @@ export function ContactSection() {
             <button
               type="submit"
               disabled={submitStatus === "submitting"}
-              className="w-full flex items-center justify-center gap-2 cursor-pointer bg-primary/90 hover:bg-primary text-black font-medium px-6 py-4 rounded-sm transition-colors disabled:cursor-not-allowed disabled:opacity-70"
+              className="self-start flex items-center gap-2 cursor-pointer bg-primary hover:bg-primary/90 text-black font-medium px-5 py-3 rounded-sm transition-colors disabled:cursor-not-allowed disabled:opacity-70"
             >
               <Send className="w-4 h-4" />
               <span>
@@ -406,15 +389,14 @@ export function ContactSection() {
           </form>
         </motion.div>
 
-        <div className="lg:col-span-2 flex flex-col gap-6 h-full">
+        <div className="lg:col-span-2 flex flex-col gap-px h-full">
           <motion.div
-            variants={itemVars}
-            className="bg-[#050505] border border-white/10 rounded-sm p-6 md:p-8 flex flex-col relative overflow-hidden group shrink-0"
+            className="bg-[#050505] p-6 md:p-8 flex flex-col relative overflow-hidden group shrink-0"
           >
 
             <div className="font-mono text-xs tracking-[0.14em] uppercase text-zinc-400 mb-6">FLIGHT MANIFEST</div>
 
-            <h3 className="text-2xl font-medium tracking-tight text-white mb-3">Resume / CV</h3>
+            <h3 className="text-2xl font-medium tracking-[-0.02em] text-white mb-3">Resume / CV</h3>
             <p className="text-zinc-300 text-base leading-relaxed mb-6">
               View or download my complete resume with experience, education,
               and skills.
@@ -424,17 +406,15 @@ export function ContactSection() {
               href="/resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex mt-auto self-start items-center gap-2 border border-primary/30 text-primary hover:bg-primary/10 transition-colors text-sm font-medium px-4 py-2.5 rounded-sm z-10"
+              className="mt-auto self-start flex items-center gap-1 py-2 font-mono text-xs uppercase tracking-[0.14em] text-zinc-200 hover:text-primary transition-colors"
             >
-              <FileText className="w-4 h-4" />
-              <span>Open resume</span>
-              <ExternalLink className="w-3 h-3 ml-1" />
+              Resume
+              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
             </a>
           </motion.div>
 
           <motion.div
-            variants={itemVars}
-            className="bg-[#050505] border border-white/10 rounded-sm p-6 md:p-8 flex flex-col relative overflow-hidden group lg:flex-1"
+            className="bg-[#050505] p-6 md:p-8 flex flex-col relative overflow-hidden group lg:flex-1"
           >
 
             <div className="font-mono text-xs tracking-[0.14em] uppercase text-zinc-400 mb-8">FLIGHT INFO</div>
@@ -444,7 +424,7 @@ export function ContactSection() {
                 <span className="text-zinc-400 font-mono text-xs tracking-[0.14em] uppercase">
                   LOCATION
                 </span>
-                <span className="text-base text-white font-medium">
+                <span className="font-mono text-sm text-white">
                   Vancouver, BC
                 </span>
               </div>
@@ -452,7 +432,7 @@ export function ContactSection() {
                 <span className="text-zinc-400 font-mono text-xs tracking-[0.14em] uppercase">
                   STATUS
                 </span>
-                <span className="text-base text-white font-medium">
+                <span className="font-mono text-sm text-white">
                   Open to Opportunities
                 </span>
               </div>
@@ -460,12 +440,13 @@ export function ContactSection() {
                 <span className="text-zinc-400 font-mono text-xs tracking-[0.14em] uppercase">
                   RESPONSE TIME
                 </span>
-                <span className="text-base text-white font-medium">
+                <span className="font-mono text-sm text-white">
                   ~24 hours
                 </span>
               </div>
             </div>
           </motion.div>
+        </div>
         </div>
       </motion.div>
     </div>
