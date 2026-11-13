@@ -115,15 +115,15 @@ export function DestinationsSection({ projects }: Props) {
             variants={itemVars}
             key={i}
             className="group relative cursor-pointer bg-[#050505] border border-white/10 rounded-sm hover:border-primary/30 transition-colors duration-300 flex flex-col overflow-hidden h-full transform-gpu backface-hidden">
-            <div className="p-6 md:p-8 relative z-10 flex flex-col flex-1">
-              <div className="flex items-center justify-between gap-4 mb-6 font-mono text-xs uppercase tracking-[0.14em]">
+            <div className="p-7 md:p-10 relative z-10 flex flex-col flex-1">
+              <div className="flex items-center justify-between gap-4 mb-8 font-mono text-xs uppercase tracking-[0.14em]">
                 <span className="text-primary">
                   Gate {proj.gate} · {proj.code}
                 </span>
                 <span className="text-zinc-400 truncate">{proj.context}</span>
               </div>
 
-              <h3 className="flex items-center justify-between gap-4 text-2xl font-medium tracking-[-0.02em] text-white mb-3 text-balance">
+              <h3 className="flex items-start justify-between gap-6 text-2xl leading-snug font-medium tracking-[-0.02em] text-white mb-4 text-balance">
                 {/* Stretched button: the whole card opens the details, links sit above it */}
                 <button
                   type="button"
@@ -133,20 +133,20 @@ export function DestinationsSection({ projects }: Props) {
                 </button>
                 <ArrowUpRight
                   aria-hidden="true"
-                  className="w-5 h-5 shrink-0 text-zinc-500 group-hover:text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300"
+                  className="w-5 h-5 mt-1.5 shrink-0 text-zinc-500 group-hover:text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300"
                 />
               </h3>
 
-              <div className="mb-5">
+              <div className="mb-8">
                 <FlightMeta proj={proj} />
               </div>
 
-              <p className="text-zinc-300 text-base leading-relaxed mb-6 flex-1 max-w-[65ch] text-pretty">{proj.summary}</p>
+              <p className="text-zinc-300 text-base leading-relaxed mb-8 flex-1 max-w-[65ch] text-pretty">{proj.summary}</p>
 
               {(() => {
                 const all = Object.values(proj.stack).flat();
                 return (
-                  <div className="flex flex-wrap gap-2 mb-6">
+                  <div className="flex flex-wrap gap-2 mb-10">
                     {all.slice(0, 5).map((tag) => (
                       <span key={tag} className="px-2.5 py-1 rounded-sm font-mono text-xs tracking-wide text-zinc-300 border border-white/10">
                         {tag}
@@ -159,7 +159,7 @@ export function DestinationsSection({ projects }: Props) {
                 );
               })()}
 
-              <div className="pt-5 border-t border-white/10 mt-auto flex items-center justify-between gap-4 font-mono text-xs uppercase tracking-[0.14em]">
+              <div className="pt-6 border-t border-white/10 mt-auto flex items-center justify-between gap-4 font-mono text-xs uppercase tracking-[0.14em]">
                 <span className="text-zinc-400 group-hover:text-white transition-colors">Flight details</span>
                 <ProjectLinks proj={proj} />
               </div>
