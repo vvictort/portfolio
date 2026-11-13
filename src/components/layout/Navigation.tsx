@@ -11,7 +11,6 @@ const navLinks = [
   { href: "/#destinations", label: "PROJECTS", gate: "C3" },
   { href: "/#beyond-code", label: "BEYOND CODE", gate: "D4" },
   { href: "/#contact", label: "CONTACT", gate: "E5" },
-  { href: "/#arrivals", label: "ARRIVALS", gate: "F6" },
 ];
 
 export function Navigation() {

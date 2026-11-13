@@ -59,8 +59,8 @@ export function AboutSection() {
         transition={{ duration: 0.6 }}
         data-scroll-anchor
         className="flex flex-col gap-2">
-        <span className="text-primary font-mono text-sm font-bold tracking-wide">GATE A1 //</span>
-        <h2 className="text-5xl font-bold tracking-tight text-white mb-4">Flight Profile</h2>
+        <span className="text-zinc-400 font-mono text-xs tracking-widest uppercase">GATE A1 · ABOUT</span>
+        <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-white text-balance mb-4">Flight Profile</h2>
       </motion.div>
 
       <motion.div

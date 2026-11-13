@@ -163,20 +163,15 @@ export const FlightBoard: React.FC = () => {
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}>
-          <motion.span
-            initial={{ opacity: 0, x: -8 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7, delay: 0.25, ease: "easeOut" }}>
-            Departures
-          </motion.span>{" "}
-          <motion.span
-            className="fb-arrow"
-            initial={{ opacity: 0, x: -6 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7, delay: 0.35, ease: "easeOut" }}>
-            ↗
-          </motion.span>
+          Victor Thai
         </motion.h1>
+        <motion.p
+          className="fb-role"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}>
+          Full-stack developer · Computer Science at UBC · Vancouver
+        </motion.p>
       </div>
 
       {/* Scrollable container for mobile */}

@@ -21,8 +21,8 @@ export function BeyondCodeSection() {
         transition={{ duration: 0.6 }}
         data-scroll-anchor
         className="flex flex-col gap-2 items-center">
-        <span className="text-primary font-mono text-sm font-bold tracking-wide">GATE D4 //</span>
-        <h2 className="text-5xl font-bold tracking-tight text-white mb-6">Beyond Code</h2>
+        <span className="text-zinc-400 font-mono text-xs tracking-widest uppercase">GATE D4 · BEYOND CODE</span>
+        <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-white text-balance mb-6">Beyond Code</h2>
         <p className="text-zinc-300 text-lg max-w-[65ch] leading-relaxed text-pretty mb-12">
           Life outside the IDE. Exploring the physical world and finding inspiration in everyday things.
         </p>

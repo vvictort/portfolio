@@ -16,30 +16,27 @@
 
 /* ── Header ──────────────────────────────────────── */
 .fb-header {
-  margin-bottom: 1.2rem;
+  margin-bottom: 2.5rem;
+  text-align: center;
 }
 
 .fb-header h1 {
   font-family: var(--font-sans);
-  font-size: 2.2rem;
+  font-size: clamp(2.75rem, 8vw, 4.5rem);
   font-weight: 700;
+  line-height: 1.05;
   color: white;
-  letter-spacing: -0.02em;
-  justify-content: center;
-  display: flex;
-  align-items: center;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
 }
 
-@media (min-width: 768px) {
-  .fb-header h1 {
-    font-size: 2.8rem;
-  }
-}
-
-.fb-arrow {
-  font-size: 0.6em;
-  color: rgba(255, 255, 255, 0.4);
-  margin-left: 0.3rem;
+.fb-role {
+  font-family: var(--font-sans);
+  margin-top: 0.75rem;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: #d4d4d8;
+  text-wrap: balance;
 }
 
 /* ── Unified grid: labels + data ─────────────────── */
@@ -140,9 +137,5 @@
     width: 1.05em;
     height: 1.5em;
     font-size: 0.7rem;
-  }
-
-  .fb-header h1 {
-    font-size: 1.6rem;
   }
 }

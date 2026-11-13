@@ -40,13 +40,13 @@ export function DestinationsSection({ projects }: Props) {
         transition={{ duration: 0.6 }}
         data-scroll-anchor
         className="flex flex-col gap-2 relative">
-        <span className="text-primary font-mono text-sm font-bold tracking-wide">GATE C3 //</span>
+        <span className="text-zinc-400 font-mono text-xs tracking-widest uppercase">GATE C3 · PROJECTS</span>
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 md:gap-0 mb-4 md:mb-0">
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-white">Destinations</h2>
+          <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-white text-balance">Destinations</h2>
           <a
             href="https://github.com/vvictort"
             className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors font-mono text-xs uppercase tracking-widest mt-2 md:mt-0">
-            ALL FLIGHTS <ExternalLink className="w-4 h-4" />
+            All flights on GitHub <ExternalLink className="w-4 h-4" />
           </a>
         </div>
       </motion.div>

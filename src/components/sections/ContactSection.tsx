@@ -239,12 +239,9 @@ export function ContactSection() {
         data-scroll-anchor
         className="flex flex-col gap-2 relative"
       >
-        <div className="flex items-center gap-2 text-primary font-mono text-sm font-bold tracking-wide uppercase mb-2">
-          <PlaneTakeoff className="w-4 h-4" />
-          <span>CONTROL TOWER //</span>
-        </div>
-        <h2 className="text-5xl md:text-6xl font-bold tracking-tight text-white mb-4">
-          Get In Touch
+        <span className="text-zinc-400 font-mono text-xs tracking-widest uppercase">GATE E5 · CONTACT</span>
+        <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-white text-balance mb-4">
+          Get in touch
         </h2>
         <p className="text-zinc-300 text-lg max-w-[65ch] leading-relaxed text-pretty">
           Have a project in mind, want to collaborate, or just say hello? Send a

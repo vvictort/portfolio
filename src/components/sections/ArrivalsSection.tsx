@@ -30,27 +30,13 @@ export function ArrivalsSection() {
   };
 
   return (
-    <div className="w-full max-w-6xl mx-auto px-8 flex flex-col py-28">
-      <motion.div
-        initial={{ opacity: 0, y: -20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.6 }}
-        data-scroll-anchor
-        className="flex flex-col gap-2 relative">
-        <span className="text-primary font-mono text-sm font-bold tracking-wide">GATE F6 //</span>
-        <h2 className="text-6xl font-bold tracking-tight text-white mb-2">Arrivals</h2>
-        <p className="text-zinc-300 text-lg max-w-[65ch] leading-relaxed text-pretty mt-4">
-          Reached the final destination. Let's connect and build something together.
-        </p>
-      </motion.div>
-
+    <div className="w-full max-w-6xl mx-auto px-8 flex flex-col pb-12">
       <motion.div
         variants={containerVars}
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, margin: "-100px" }}
-        className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12 md:mt-16">
+        className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {contacts.map((contact, i) => (
           <motion.a
             variants={itemVars}
@@ -79,7 +65,7 @@ export function ArrivalsSection() {
         <div className="flex items-center gap-2">
           <Plane className="w-4 h-4" /> VICTOR THAI
         </div>
-        <div>DESIGNED & BUILT WITH REACT + TAILWIND CSS V4</div>
+        <div>Built with Astro, React + Tailwind CSS</div>
         <div>© 2026</div>
       </div>
     </div>
