@@ -27,14 +27,11 @@ const totalCaptures = photos.reduce((total, photo) => total + photo.images.lengt
                 <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-white/10">
                     <div class="flex flex-col gap-2 max-w-[34rem] pr-2 sm:pr-4 md:pr-0">
                         <div class="flex items-center gap-3 pr-1 sm:pr-0">
-                            <span
-                                class="text-primary font-mono text-xs sm:text-sm tracking-[0.14em] uppercase"
-                                >Log Category: 04-A</span
-                            >
+                            <span class="text-zinc-400 font-mono text-xs tracking-[0.14em] uppercase">Log 04-A / Outdoor</span>
                         </div>
                         <h1
-                            class="max-w-[12ch] md:max-w-none text-[clamp(3.15rem,14vw,4.5rem)] md:text-6xl leading-[0.95] font-semibold tracking-tight text-white">
-                            Outdoor <span class="text-zinc-400">Expeditions</span>
+                            class="max-w-[12ch] md:max-w-none text-[clamp(3.15rem,14vw,4.5rem)] md:text-6xl leading-[0.95] font-medium tracking-[-0.04em] text-white">
+                            Outdoor <span class="text-white/40">Expeditions</span>
                         </h1>
                         <p
                             class="text-zinc-300 text-base max-w-[65ch] mt-4 leading-relaxed text-pretty">
@@ -43,39 +40,14 @@ const totalCaptures = photos.reduce((total, photo) => total + photo.images.lengt
                         </p>
                     </div>
 
-                    <div
-                        class="w-full md:w-auto flex flex-col gap-3 bg-white/5 border border-white/10 p-4 rounded-sm backdrop-blur-md self-stretch md:self-auto">
-                        <div class="flex items-start justify-between gap-3 sm:items-center">
-                            <span class="text-xs font-mono text-zinc-400 tracking-[0.14em] uppercase text-left"
-                                >Operational Status</span
-                            >
-                            <div
-                                class="flex h-7 shrink-0 items-center justify-center px-2.5 bg-green-500/20 border border-green-500/30 rounded-sm">
-                                <span
-                                    class="text-xs leading-none whitespace-nowrap font-mono text-green-500 uppercase"
-                                    >Ready for Boarding</span
-                                >
-                            </div>
+                    <dl class="flex flex-wrap gap-x-8 gap-y-3 font-mono text-xs uppercase tracking-[0.14em] md:pb-1">
+                        <div><dt class="text-zinc-400">Sector</dt><dd class="mt-1 text-white">NORTH // WEST</dd></div>
+                        <div><dt class="text-zinc-400">Records</dt><dd class="mt-1 text-white">{totalCaptures} photos</dd></div>
+                        <div>
+                            <dt class="text-zinc-400">Status</dt>
+                            <dd class="mt-1 flex items-center gap-2 text-green-400"><span class="w-1.5 h-1.5 rounded-full bg-green-400"></span>Ready for Boarding</dd>
                         </div>
-                        <div class="grid grid-cols-2 gap-3 w-full">
-                            <div
-                                class="min-w-0 rounded-sm border border-white/5 bg-white/[0.02] px-3 py-2 flex flex-col text-left">
-                                <span class="text-xs font-mono text-zinc-400 uppercase">Sector</span>
-                                <span
-                                    class="text-xs leading-tight font-mono text-white uppercase"
-                                    >NORTH // WEST</span
-                                >
-                            </div>
-                            <div
-                                class="min-w-0 rounded-sm border border-white/5 bg-white/[0.02] px-3 py-2 flex flex-col text-left">
-                                <span class="text-xs font-mono text-zinc-400 uppercase">Records</span>
-                                <span
-                                    class="text-xs leading-tight font-mono text-white uppercase"
-                                    >{totalCaptures} photos</span
-                                >
-                            </div>
-                        </div>
-                    </div>
+                    </dl>
                 </div>
             </div>
             <PhotoGallery client:load photos={photos} type="outdoor" />

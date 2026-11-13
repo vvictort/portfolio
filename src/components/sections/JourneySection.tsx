@@ -65,7 +65,7 @@ export function JourneySection() {
         {/* One instrument panel; gap-px over a hairline background draws the dividers. */}
         <motion.div
           variants={itemVars}
-          className="grid gap-px bg-white/10 border border-white/10 rounded-sm overflow-hidden">
+          className="grid grid-cols-[minmax(0,1fr)] gap-px bg-white/10 border border-white/10 rounded-sm overflow-hidden">
           <div className="bg-[#050505] px-5 md:px-6 h-11 flex items-center justify-between gap-4 font-mono text-xs uppercase tracking-[0.14em]">
             <div className="flex items-center gap-4 min-w-0">
               <span aria-hidden="true" className="flex gap-1.5">

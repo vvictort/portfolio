@@ -1,5 +1,5 @@
 import React from "react";
-import { FolderGit2, BriefcaseBusiness, ArrowUpRight, Plane } from "lucide-react";
+import { ArrowUpRight, Plane } from "lucide-react";
 import { motion } from "framer-motion";
 
 const contacts = [
@@ -7,14 +7,12 @@ const contacts = [
     id: "GIT",
     name: "GitHub",
     handle: "@vvictort",
-    icon: FolderGit2,
     link: "https://github.com/vvictort",
   },
   {
     id: "LIN",
     name: "LinkedIn",
     handle: "vvictort20",
-    icon: BriefcaseBusiness,
     link: "https://linkedin.com/in/vvictort20",
   },
 ];
@@ -44,18 +42,18 @@ export function ArrivalsSection() {
             href={contact.link}
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-[#050505] hover:bg-[#0a0a0a] transition-[background-color,border-color] duration-300 border border-white/10 rounded-sm p-8 flex flex-col group relative overflow-hidden transform-gpu backface-hidden will-change-[transform,opacity]">
-            <div className="flex items-center justify-between mb-8">
-              <contact.icon className="w-7 h-7 text-zinc-400 group-hover:text-primary transition-colors duration-300" />
-              <ArrowUpRight className="w-5 h-5 text-zinc-400 opacity-50 group-hover:opacity-100 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300 ease-out" />
-            </div>
-
-            <div className="flex flex-col gap-1 z-10">
-              <span className="text-primary font-mono text-xs tracking-[0.14em] uppercase mb-2">{contact.id}</span>
-              <h3 className="text-2xl font-medium tracking-tight text-white mb-1 group-hover:text-primary transition-colors duration-300">
-                {contact.name}
-              </h3>
-              <span className="text-zinc-400 font-mono text-sm">{contact.handle}</span>
+            className="bg-[#050505] hover:bg-[#0a0a0a] transition-[background-color,border-color] duration-300 border border-white/10 rounded-sm p-6 md:p-8 flex flex-col group relative overflow-hidden transform-gpu backface-hidden will-change-[transform,opacity]">
+            <div className="flex items-center justify-between gap-6">
+              <div className="flex items-center gap-6">
+                <span className="font-display text-4xl md:text-5xl text-primary">{contact.id}</span>
+                <div className="flex flex-col gap-1">
+                  <h3 className="text-xl font-medium tracking-[-0.02em] text-white group-hover:text-primary transition-colors duration-300">
+                    {contact.name}
+                  </h3>
+                  <span className="text-zinc-400 font-mono text-sm">{contact.handle}</span>
+                </div>
+              </div>
+              <ArrowUpRight className="w-5 h-5 shrink-0 text-zinc-500 group-hover:text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300" />
             </div>
           </motion.a>
         ))}
