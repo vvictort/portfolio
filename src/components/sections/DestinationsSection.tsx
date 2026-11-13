@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowRight, ArrowUpRight, ExternalLink, Plus, Trophy, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Plus, Trophy, X } from "lucide-react";
 import { motion } from "framer-motion";
 import { cn } from "../../utils";
 
@@ -98,8 +98,10 @@ export function DestinationsSection({ projects }: Props) {
           </h2>
           <a
             href="https://github.com/vvictort"
-            className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors text-sm font-medium mt-2 md:mt-0">
-            All flights on GitHub <ExternalLink className="w-4 h-4" />
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center gap-1 py-2 font-mono text-xs uppercase tracking-[0.14em] text-zinc-300 hover:text-primary transition-colors mt-2 md:mt-0">
+            All flights on GitHub <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
           </a>
         </div>
       </motion.div>
@@ -109,7 +111,7 @@ export function DestinationsSection({ projects }: Props) {
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, margin: "-100px" }}
-        className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+        className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
         {projects.map((proj, i) => (
           <motion.div
             variants={itemVars}
@@ -120,7 +122,7 @@ export function DestinationsSection({ projects }: Props) {
                 <span className="text-primary shrink-0 whitespace-nowrap">
                   Gate {proj.gate} · {proj.code}
                 </span>
-                <span className="text-zinc-400 truncate min-w-0" title={proj.context}>
+                <span className="text-zinc-400 min-w-0 text-right">
                   {proj.context}
                 </span>
               </div>

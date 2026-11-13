@@ -19,7 +19,7 @@ export function BeyondCodeSection() {
             Beyond Code
             <span className="block mt-2 text-2xl md:text-4xl tracking-[-0.03em] text-white/40">Off the clock.</span>
           </h2>
-        <p className="text-zinc-300 text-lg max-w-[65ch] leading-relaxed text-pretty mb-12">
+        <p className="text-zinc-300 text-lg max-w-[65ch] leading-relaxed text-pretty mb-4">
           Life outside the IDE. Exploring the physical world and finding inspiration in everyday things.
         </p>
       </motion.div>
@@ -30,7 +30,7 @@ export function BeyondCodeSection() {
         viewport={{ once: true, margin: "-100px" }}
         transition={{ duration: 0.5 }}
         className={deckPanel}>
-        <DeckBar title="Layover · Off the clock · Gate D4" />
+        <DeckBar shortTitle="Layover · Gate D4" title="Layover · Off the clock · Gate D4" />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-px">
           {[
             { icon: Mountain, label: "Outdoors", desc: "Touching grass activities", href: "/outdoor", logs: photos.outdoor },

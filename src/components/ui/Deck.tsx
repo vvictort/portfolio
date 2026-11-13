@@ -16,11 +16,14 @@ const tones = {
 
 export function DeckBar({
   title,
+  shortTitle,
   status,
   tone = "primary",
   className,
 }: {
   title: string;
+  /** Shown below the sm breakpoint so phones get a whole title, not an ellipsis. */
+  shortTitle?: string;
   status?: string;
   tone?: keyof typeof tones;
   className?: string;
@@ -39,7 +42,16 @@ export function DeckBar({
             <span key={d} className="w-2 h-2 rounded-full bg-white/15" />
           ))}
         </span>
-        <span className="text-zinc-300 truncate">{title}</span>
+        <span className="text-zinc-300 truncate">
+          {shortTitle ? (
+            <>
+              <span className="sm:hidden">{shortTitle}</span>
+              <span className="hidden sm:inline">{title}</span>
+            </>
+          ) : (
+            title
+          )}
+        </span>
       </div>
       {status && (
         <span className={cn("flex items-center gap-2 shrink-0", text)}>

@@ -241,7 +241,7 @@ export function ContactSection() {
         transition={{ duration: 0.5 }}
         className={deckPanel}
       >
-        <DeckBar title="Ground control · Channel open · Gate E5" status="Open" tone="green" />
+        <DeckBar shortTitle="Ground control" title="Ground control · Channel open · Gate E5" status="Open" tone="green" />
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-px">
         <motion.div
           className="lg:col-span-3 bg-[#050505] p-6 md:p-8 flex flex-col relative overflow-hidden group h-full"
