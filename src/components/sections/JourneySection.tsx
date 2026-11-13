@@ -22,7 +22,7 @@ export function JourneySection() {
         className="flex flex-col relative">
         <div className="items-center justify-center relative my-12 hidden">
           <div className="absolute left-0 right-0 top-1/2 -translate-y-1/2 border-t border-dashed border-primary/50"></div>
-          <span className="bg-background px-4 text-zinc-500 font-mono text-xs tracking-widest uppercase relative z-10">
+          <span className="bg-background px-4 text-zinc-400 font-mono text-xs tracking-widest uppercase relative z-10">
             REVIEWING FLIGHT LOG
           </span>
         </div>

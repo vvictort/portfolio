@@ -60,8 +60,8 @@ export function ArrivalsSection() {
             rel="noopener noreferrer"
             className="bg-[#0a0a0a] hover:bg-[#111] transition-[background-color,border-color] duration-300 border border-white/5 rounded-2xl p-8 flex flex-col group relative overflow-hidden transform-gpu backface-hidden will-change-[transform,opacity]">
             <div className="flex items-center justify-between mb-16">
-              <contact.icon className="w-7 h-7 text-zinc-500 group-hover:text-primary transition-colors duration-300" />
-              <ArrowUpRight className="w-5 h-5 text-zinc-500 opacity-50 group-hover:opacity-100 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300 ease-out" />
+              <contact.icon className="w-7 h-7 text-zinc-400 group-hover:text-primary transition-colors duration-300" />
+              <ArrowUpRight className="w-5 h-5 text-zinc-400 opacity-50 group-hover:opacity-100 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300 ease-out" />
             </div>
 
             <div className="flex flex-col gap-1 z-10">
@@ -69,13 +69,13 @@ export function ArrivalsSection() {
               <h3 className="text-2xl font-semibold tracking-tight text-white mb-1 group-hover:text-primary transition-colors duration-300">
                 {contact.name}
               </h3>
-              <span className="text-zinc-500 font-mono text-sm">{contact.handle}</span>
+              <span className="text-zinc-400 font-mono text-sm">{contact.handle}</span>
             </div>
           </motion.a>
         ))}
       </motion.div>
 
-      <div className="mt-24 md:mt-32 pt-8 pb-8 flex flex-col md:flex-row items-center justify-between border-t border-white/5 text-zinc-600 font-mono text-xs uppercase tracking-widest px-4 gap-4 text-center md:text-left opacity-40 grayscale group hover:grayscale-0 hover:opacity-100 transition-all duration-700">
+      <div className="mt-24 md:mt-32 pt-8 pb-8 flex flex-col md:flex-row items-center justify-between border-t border-white/5 text-zinc-400 font-mono text-xs uppercase tracking-widest px-4 gap-4 text-center md:text-left">
         <div className="flex items-center gap-2">
           <Plane className="w-4 h-4" /> VICTOR THAI
         </div>

@@ -45,7 +45,7 @@ export function DestinationsSection({ projects }: Props) {
           <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-white">Destinations</h2>
           <a
             href="https://github.com/vvictort"
-            className="flex items-center gap-2 text-zinc-500 hover:text-white transition-colors font-mono text-xs uppercase tracking-widest mt-2 md:mt-0">
+            className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors font-mono text-xs uppercase tracking-widest mt-2 md:mt-0">
             ALL FLIGHTS <ExternalLink className="w-4 h-4" />
           </a>
         </div>
@@ -77,7 +77,7 @@ export function DestinationsSection({ projects }: Props) {
                   GATE {proj.gate}
                 </span>
                 <div className="flex items-center gap-2">
-                  <span className="text-zinc-500 font-mono text-xs uppercase tracking-widest border-b border-zinc-500/30 pb-0.5">
+                  <span className="text-zinc-400 font-mono text-xs uppercase tracking-widest border-b border-zinc-500/30 pb-0.5">
                     {proj.context}
                   </span>
                 </div>

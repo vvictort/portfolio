@@ -18,7 +18,7 @@ const totalCaptures = photos.reduce((total, photo) => total + photo.images.lengt
         <div class="max-w-6xl mx-auto flex flex-col gap-12 relative z-10">
             {/* Header / Nav Header */}
             <div class="flex flex-col gap-8">
-                <a href="/" class="flex items-center gap-2 text-zinc-500 hover:text-primary transition-colors group w-fit">
+                <a href="/" class="flex items-center gap-2 text-zinc-400 hover:text-primary transition-colors group w-fit">
                     <ChevronLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
                     <span class="font-mono text-xs tracking-widest uppercase">Return to Main Dash</span>
                 </a>
@@ -29,7 +29,7 @@ const totalCaptures = photos.reduce((total, photo) => total + photo.images.lengt
                             <span class="text-primary font-mono text-xs sm:text-sm font-bold tracking-widest uppercase">In-Flight Service: 04-B</span>
                         </div>
                         <h1 class="max-w-[12ch] md:max-w-none text-[clamp(3.15rem,14vw,4.5rem)] md:text-6xl leading-[0.88] font-bold tracking-tight text-white uppercase italic">
-                            Local <span class="text-zinc-600">Flavors</span>
+                            Local <span class="text-zinc-400">Flavors</span>
                         </h1>
                         <p class="text-zinc-300 text-base max-w-[65ch] mt-4 leading-relaxed text-pretty">
                             A culinary log documenting gastronomic discoveries, local flavors, and the best "In-Flight" meals across various city sectors.
@@ -38,7 +38,7 @@ const totalCaptures = photos.reduce((total, photo) => total + photo.images.lengt
 
                     <div class="w-full md:w-auto flex flex-col gap-3 bg-white/5 border border-white/10 p-4 rounded-xl backdrop-blur-md self-stretch md:self-auto">
                         <div class="flex items-start justify-between gap-3 sm:items-center">
-                            <span class="flex flex-col text-xs leading-[1.35] font-mono text-zinc-500 tracking-widest uppercase text-left">
+                            <span class="flex flex-col text-xs leading-[1.35] font-mono text-zinc-400 tracking-widest uppercase text-left">
                                 <span>Menu</span>
                                 <span>Status</span>
                             </span>
@@ -48,11 +48,11 @@ const totalCaptures = photos.reduce((total, photo) => total + photo.images.lengt
                         </div>
                         <div class="grid grid-cols-2 gap-3 w-full">
                             <div class="min-w-0 rounded-lg border border-white/5 bg-white/[0.02] px-3 py-2 flex flex-col text-left">
-                                <span class="text-xs font-mono text-zinc-500 uppercase">Sector</span>
+                                <span class="text-xs font-mono text-zinc-400 uppercase">Sector</span>
                                 <span class="text-xs leading-tight font-mono text-white font-bold uppercase">CULINARY // HUB</span>
                             </div>
                             <div class="min-w-0 rounded-lg border border-white/5 bg-white/[0.02] px-3 py-2 flex flex-col text-left">
-                                <span class="text-xs font-mono text-zinc-500 uppercase">Entries</span>
+                                <span class="text-xs font-mono text-zinc-400 uppercase">Entries</span>
                                 <span class="text-xs leading-tight font-mono text-white font-bold uppercase">{totalCaptures} Units</span>
                             </div>
                         </div>

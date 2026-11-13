@@ -1,10 +1,18 @@
 import React, { useEffect } from "react";
 import Lenis from "lenis";
+import { MotionGlobalConfig } from "framer-motion";
 
 const MOBILE_MENU_TOGGLE_EVENT = "portfolio:mobile-menu-toggle";
 
+const prefersReducedMotion =
+  typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Every framer-motion island shares this config; skip all animations when the visitor asks for less motion.
+if (prefersReducedMotion) MotionGlobalConfig.skipAnimations = true;
+
 export function SmoothScroll() {
   useEffect(() => {
+    if (prefersReducedMotion) return;
     const lenis = new Lenis({
       duration: 0.6,
       easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),

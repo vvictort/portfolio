@@ -21,7 +21,7 @@ export function BackgroundCosmetics() {
     <div className="fixed inset-0 pointer-events-none z-[-1] overflow-hidden">
       {/* Parallax Airplane */}
       <motion.div
-        className="absolute z-0 opacity-10 text-zinc-500"
+        className="absolute z-0 opacity-10 text-zinc-400"
         style={{
           x,
           y,

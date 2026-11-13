@@ -66,6 +66,13 @@ export function Navigation() {
 
   useEffect(() => {
     if (!isMobileMenuOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setIsMobileMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isMobileMenuOpen]);
+
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
 
     const root = document.documentElement;
     const body = document.body;
@@ -142,12 +149,16 @@ export function Navigation() {
         className="fixed top-0 left-0 right-0 z-50 flex justify-center w-full bg-transparent transition-all duration-500">
         <div className="w-full max-w-6xl mx-auto px-6 md:px-8 py-4 flex flex-row items-center justify-between">
           {/* Logo */}
-          <motion.div
+          <motion.a
+            href="/"
+            aria-label="Victor Thai, back to top"
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="flex items-center gap-3 text-primary relative cursor-pointer group"
-            onClick={() => {
+            className="flex items-center gap-3 text-primary relative cursor-pointer group rounded-full"
+            onClick={(e) => {
+              if (window.location.pathname !== "/") return;
+              e.preventDefault();
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}>
             <div className="relative flex items-center justify-center w-10 h-10">
@@ -159,7 +170,7 @@ export function Navigation() {
                 VT
               </span>
             </div>
-          </motion.div>
+          </motion.a>
 
           {/* Desktop Links (Clean, animated pill-style with active gate indicator) */}
           <motion.div
@@ -225,6 +236,9 @@ export function Navigation() {
           {/* Mobile menu trigger */}
           <div className="md:hidden flex items-center">
             <button
+              type="button"
+              aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isMobileMenuOpen}
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className="text-primary w-10 h-10 flex items-center justify-center rounded-full bg-white/5 border border-white/10 hover:bg-white/10 transition-colors active:scale-95">
               {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -250,7 +264,7 @@ export function Navigation() {
                 transition={{ delay: 0.1 }}
                 className="flex items-center justify-between mb-12 pr-20">
                 <div className="flex flex-col">
-                  <span className="text-xs font-mono text-zinc-500 tracking-widest uppercase mb-1">
+                  <span className="text-xs font-mono text-zinc-400 tracking-widest uppercase mb-1">
                     TERMINAL 1
                   </span>
                   <span className="text-2xl font-mono font-bold text-white tracking-wide">DEPARTURES</span>
@@ -281,13 +295,13 @@ export function Navigation() {
                         <span
                           className={cn(
                             "font-mono text-xs tracking-widest mb-1 font-bold",
-                            isActive ? "text-primary" : "text-zinc-600",
+                            isActive ? "text-primary" : "text-zinc-400",
                           )}>
                           GATE {link.gate}
                         </span>
                         <span className="text-xl font-mono font-bold tracking-wide uppercase">{link.label}</span>
                       </div>
-                      <ChevronRight className={cn("w-4 h-4", isActive ? "text-primary" : "text-zinc-800")} />
+                      <ChevronRight className={cn("w-4 h-4", isActive ? "text-primary" : "text-zinc-500")} />
                     </motion.a>
                   );
                 })}
@@ -296,6 +310,8 @@ export function Navigation() {
 
             {/* Close Button UI Redesign (Pill) */}
             <button
+              type="button"
+              aria-label="Close menu"
               onClick={() => setIsMobileMenuOpen(false)}
               className="absolute top-8 right-8 w-12 h-12 flex items-center justify-center rounded-full bg-white/5 border border-white/10 text-primary active:scale-90 transition-transform">
               <X className="w-6 h-6" />

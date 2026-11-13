@@ -18,7 +18,7 @@ export function ScrollToStartButton() {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
       whileHover="hover"
-      className="absolute bottom-16 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-0.5 font-mono text-sm text-zinc-500 transition-colors duration-300 hover:text-white">
+      className="absolute bottom-16 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-0.5 font-mono text-sm text-zinc-400 transition-colors duration-300 hover:text-white">
       <span className="text-xs font-semibold tracking-widest uppercase whitespace-nowrap">Scroll to start</span>
       <motion.span
         className="mt-[-2px] text-base leading-none"

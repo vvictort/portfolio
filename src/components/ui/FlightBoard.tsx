@@ -59,7 +59,6 @@ const WELCOME_MOBILE: Flight[] = [
 const FLIP = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
 const rand = () => FLIP[Math.floor(Math.random() * FLIP.length)];
 const INITIAL_SWITCH_DELAY_MS = 2500;
-const LOOP_INTERVAL_MS = 6000;
 const FLIP_RESET_DELAY_MS = 1200;
 const ROW_STAGGER_DELAY_MS = 60;
 
@@ -138,32 +137,22 @@ export const FlightBoard: React.FC = () => {
 
   const welcomeRows = isMobile ? WELCOME_MOBILE : WELCOME;
 
+  // Flip once from the departures to the welcome message, then hold (WCAG 2.2.2: no endless auto-update).
   useEffect(() => {
-    let showingWelcome = false;
-
-    // Initial jump to welcome text after a shorter delay
-    const initialTimeout = setTimeout(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setData(welcomeRows);
+      return;
+    }
+    let resetTimeout: ReturnType<typeof setTimeout>;
+    const flipTimeout = setTimeout(() => {
       setFlip(true);
       setData(welcomeRows);
-      showingWelcome = true;
-      setTimeout(() => setFlip(false), FLIP_RESET_DELAY_MS);
+      resetTimeout = setTimeout(() => setFlip(false), FLIP_RESET_DELAY_MS);
     }, INITIAL_SWITCH_DELAY_MS);
 
-    // Then continuously loop a bit faster
-    const interval = setInterval(() => {
-      setFlip(true);
-      if (showingWelcome) {
-        setData(INITIAL_FLIGHTS);
-      } else {
-        setData(welcomeRows);
-      }
-      showingWelcome = !showingWelcome;
-      setTimeout(() => setFlip(false), FLIP_RESET_DELAY_MS);
-    }, LOOP_INTERVAL_MS);
-
     return () => {
-      clearTimeout(initialTimeout);
-      clearInterval(interval);
+      clearTimeout(flipTimeout);
+      clearTimeout(resetTimeout);
     };
   }, [welcomeRows]);
 
@@ -191,7 +180,8 @@ export const FlightBoard: React.FC = () => {
       </div>
 
       {/* Scrollable container for mobile */}
-      <div className="w-full overflow-x-auto pb-4 md:pb-0 scrollbar-hide">
+      <p className="sr-only">Welcome to my portfolio. Thanks for stopping by, view my work below.</p>
+      <div aria-hidden="true" className="w-full overflow-x-auto pb-4 md:pb-0 scrollbar-hide">
         <div className="fb-grid min-w-max pr-2 md:pr-0">
           {/* Column labels as first row */}
           <span className="fb-label">Time</span>

@@ -269,7 +269,7 @@ export function ContactSection() {
               <Send className="w-4 h-4" />
               <span>SEND TRANSMISSION</span>
             </div>
-            <span className="font-mono text-xs tracking-widest text-zinc-500 uppercase">
+            <span className="font-mono text-xs tracking-widest text-zinc-400 uppercase">
               MSG-2026
             </span>
           </div>
@@ -282,13 +282,15 @@ export function ContactSection() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-x-4 md:gap-y-4">
               <div className={fieldSlotClassName}>
                 <div className="relative group">
-                  <User className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500 group-focus-within:text-primary transition-colors" />
+                  <User className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400 group-focus-within:text-primary transition-colors" />
                   <input
                     type="text"
                     name="name"
+                    aria-label="Your name"
+                    aria-describedby={fieldErrors.name ? "name-error" : undefined}
                     placeholder="Your Name *"
                     aria-invalid={Boolean(fieldErrors.name)}
-                    className={`w-full bg-[#111] border rounded-lg py-4 pl-11 pr-4 text-white placeholder:text-zinc-600 focus:outline-none transition-colors ${fieldErrors.name
+                    className={`w-full bg-[#111] border rounded-lg py-4 pl-11 pr-4 text-white placeholder:text-zinc-400 transition-colors ${fieldErrors.name
                         ? "border-red-500/60 focus:border-red-500/80"
                         : "border-white/10 focus:border-primary/50"
                       }`}
@@ -298,18 +300,20 @@ export function ContactSection() {
                   />
                 </div>
                 {fieldErrors.name && (
-                  <p className={fieldErrorClassName}>{fieldErrors.name}</p>
+                  <p id="name-error" className={fieldErrorClassName}>{fieldErrors.name}</p>
                 )}
               </div>
               <div className={fieldSlotClassName}>
                 <div className="relative group">
-                  <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500 group-focus-within:text-primary transition-colors" />
+                  <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400 group-focus-within:text-primary transition-colors" />
                   <input
                     type="email"
                     name="email"
+                    aria-label="Email address"
+                    aria-describedby={fieldErrors.email ? "email-error" : undefined}
                     placeholder="Email Address *"
                     aria-invalid={Boolean(fieldErrors.email)}
-                    className={`w-full bg-[#111] border rounded-lg py-4 pl-11 pr-4 text-white placeholder:text-zinc-600 focus:outline-none transition-colors ${fieldErrors.email
+                    className={`w-full bg-[#111] border rounded-lg py-4 pl-11 pr-4 text-white placeholder:text-zinc-400 transition-colors ${fieldErrors.email
                         ? "border-red-500/60 focus:border-red-500/80"
                         : "border-white/10 focus:border-primary/50"
                       }`}
@@ -319,19 +323,20 @@ export function ContactSection() {
                   />
                 </div>
                 {fieldErrors.email && (
-                  <p className={fieldErrorClassName}>{fieldErrors.email}</p>
+                  <p id="email-error" className={fieldErrorClassName}>{fieldErrors.email}</p>
                 )}
               </div>
             </div>
 
             <div className={fieldSlotClassName}>
               <div className="relative group">
-                <MessageSquare className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500 group-focus-within:text-primary transition-colors" />
+                <MessageSquare className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400 group-focus-within:text-primary transition-colors" />
                 <input
                   type="text"
                   name="subject"
+                  aria-label="Subject (optional)"
                   placeholder="Subject (optional)"
-                  className="w-full bg-[#111] border border-white/10 rounded-lg py-4 pl-11 pr-4 text-white placeholder:text-zinc-600 focus:outline-none focus:border-primary/50 transition-colors"
+                  className="w-full bg-[#111] border border-white/10 rounded-lg py-4 pl-11 pr-4 text-white placeholder:text-zinc-400 focus:border-primary/50 transition-colors"
                   value={formState.subject}
                   onChange={(e) => updateField("subject", e.target.value)}
                 />
@@ -342,10 +347,12 @@ export function ContactSection() {
               <div className="relative group">
                 <textarea
                   name="message"
+                    aria-label="Your message"
+                    aria-describedby={fieldErrors.message ? "message-error" : undefined}
                   placeholder="Your Message *"
                   rows={5}
                   aria-invalid={Boolean(fieldErrors.message)}
-                  className={`w-full min-h-[13rem] bg-[#111] border rounded-lg py-4 px-4 text-white placeholder:text-zinc-600 focus:outline-none transition-colors resize-none ${fieldErrors.message
+                  className={`w-full min-h-[13rem] bg-[#111] border rounded-lg py-4 px-4 text-white placeholder:text-zinc-400 transition-colors resize-none ${fieldErrors.message
                       ? "border-red-500/60 focus:border-red-500/80"
                       : "border-white/10 focus:border-primary/50"
                     }`}
@@ -355,7 +362,7 @@ export function ContactSection() {
                 />
               </div>
               {fieldErrors.message && (
-                <p className={fieldErrorClassName}>{fieldErrors.message}</p>
+                <p id="message-error" className={fieldErrorClassName}>{fieldErrors.message}</p>
               )}
             </div>
 
@@ -436,7 +443,7 @@ export function ContactSection() {
 
             <div className="flex flex-col gap-6">
               <div className="flex flex-col gap-1.5">
-                <span className="text-zinc-500 font-mono text-xs tracking-widest uppercase">
+                <span className="text-zinc-400 font-mono text-xs tracking-widest uppercase">
                   LOCATION
                 </span>
                 <span className="text-base text-white font-medium">
@@ -444,7 +451,7 @@ export function ContactSection() {
                 </span>
               </div>
               <div className="flex flex-col gap-1.5 border-t border-white/5 pt-4">
-                <span className="text-zinc-500 font-mono text-xs tracking-widest uppercase">
+                <span className="text-zinc-400 font-mono text-xs tracking-widest uppercase">
                   STATUS
                 </span>
                 <span className="text-base text-white font-medium">
@@ -452,7 +459,7 @@ export function ContactSection() {
                 </span>
               </div>
               <div className="flex flex-col gap-1.5 border-t border-white/5 pt-4">
-                <span className="text-zinc-500 font-mono text-xs tracking-widest uppercase">
+                <span className="text-zinc-400 font-mono text-xs tracking-widest uppercase">
                   RESPONSE TIME
                 </span>
                 <span className="text-base text-white font-medium">

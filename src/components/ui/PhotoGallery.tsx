@@ -51,7 +51,7 @@ function PhotoCard({ photo, type, itemVars }: PhotoCardProps) {
         {hasPlaceholder ? (
           <div className="w-full h-full bg-zinc-900 flex flex-col items-center justify-center gap-4 group-hover:bg-zinc-800 transition-colors duration-500">
             <Camera className="w-12 h-12 text-zinc-700" />
-            <span className="font-mono text-xs text-zinc-600 tracking-widest">NO SIGNAL</span>
+            <span className="font-mono text-xs text-zinc-400 tracking-widest">NO SIGNAL</span>
           </div>
         ) : (
           <motion.div
@@ -127,7 +127,7 @@ function PhotoCard({ photo, type, itemVars }: PhotoCardProps) {
       <div className="p-5 flex flex-col gap-4 border-t border-white/5 bg-black/20">
         <div className="grid grid-cols-2 gap-4">
           <div className="flex flex-col gap-1">
-            <div className="flex items-center gap-1.5 opacity-40">
+            <div className="flex items-center gap-1.5">
               <MapPin className="w-3 h-3 text-primary" />
               <span className="text-xs font-mono tracking-widest uppercase">LOC</span>
             </div>
@@ -136,7 +136,7 @@ function PhotoCard({ photo, type, itemVars }: PhotoCardProps) {
             </span>
           </div>
           <div className="flex flex-col gap-1 items-end">
-            <div className="flex items-center gap-1.5 opacity-40">
+            <div className="flex items-center gap-1.5">
               <Calendar className="w-3 h-3 text-primary" />
               <span className="text-xs font-mono tracking-widest uppercase">DATE</span>
             </div>
@@ -145,7 +145,7 @@ function PhotoCard({ photo, type, itemVars }: PhotoCardProps) {
         </div>
 
         <div className="pt-4 border-t border-white/5 flex flex-col gap-1.5">
-          <div className="flex items-center justify-between opacity-40">
+          <div className="flex items-center justify-between">
             <div className="flex items-center gap-1.5">
               {type === "outdoor" ? <Wind className="w-3 h-3 text-primary" /> : <Utensils className="w-3 h-3 text-primary" />}
               <span className="text-xs font-mono tracking-widest uppercase">
@@ -158,7 +158,7 @@ function PhotoCard({ photo, type, itemVars }: PhotoCardProps) {
             <span className="font-mono text-xs text-zinc-400 capitalize whitespace-nowrap overflow-hidden text-ellipsis">
               {type === "outdoor" ? `Altitude: ${photo.altitude}` : `Item: ${photo.dish}`}
             </span>
-            <span className="font-mono text-xs text-zinc-500 uppercase tracking-widest whitespace-nowrap">
+            <span className="font-mono text-xs text-zinc-400 uppercase tracking-widest whitespace-nowrap">
               {totalImages} {totalImages === 1 ? "Frame" : "Frames"}
             </span>
           </div>
