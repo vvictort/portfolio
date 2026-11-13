@@ -55,7 +55,7 @@ function PhotoCard({ photo, type, itemVars }: PhotoCardProps) {
         {hasPlaceholder ? (
           <div className="w-full h-full bg-zinc-900 flex flex-col items-center justify-center gap-4 group-hover:bg-zinc-800 transition-colors duration-500">
             <Camera className="w-12 h-12 text-zinc-700 animate-pulse" />
-            <span className="font-mono text-[10px] text-zinc-600 tracking-[0.3em]">NO SIGNAL</span>
+            <span className="font-mono text-xs text-zinc-600 tracking-widest">NO SIGNAL</span>
           </div>
         ) : (
           <motion.div
@@ -80,8 +80,8 @@ function PhotoCard({ photo, type, itemVars }: PhotoCardProps) {
         <div className="absolute inset-0 bg-linear-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 p-6 flex flex-col justify-end">
           <div className="flex items-center justify-between gap-4">
             <div className="flex flex-col gap-1">
-              <span className="text-[8px] font-mono text-primary tracking-[0.3em] uppercase">Visual Record</span>
-              <h4 className="text-white font-mono font-bold tracking-widest">{photo.title}</h4>
+              <span className="text-xs font-mono text-primary tracking-widest uppercase">Visual Record</span>
+              <h4 className="text-white text-lg font-semibold tracking-tight">{photo.title}</h4>
             </div>
             <Maximize2 className="w-4 h-4 text-white/40 shrink-0" />
           </div>
@@ -90,7 +90,7 @@ function PhotoCard({ photo, type, itemVars }: PhotoCardProps) {
         {totalImages > 1 && (
           <>
             <div className="absolute top-6 right-6 flex h-5 min-w-[2.25rem] items-center justify-center px-1.5 bg-black/40 backdrop-blur-md border border-white/10 rounded-sm">
-              <span className="font-mono text-[8px] leading-none text-primary tabular-nums">{`${activeIndex + 1}/${totalImages}`}</span>
+              <span className="font-mono text-xs leading-none text-primary tabular-nums">{`${activeIndex + 1}/${totalImages}`}</span>
             </div>
 
             <div className="absolute inset-y-0 left-0 right-0 flex items-center justify-between px-4 pointer-events-none">
@@ -133,18 +133,18 @@ function PhotoCard({ photo, type, itemVars }: PhotoCardProps) {
           <div className="flex flex-col gap-1">
             <div className="flex items-center gap-1.5 opacity-40">
               <MapPin className="w-3 h-3 text-primary" />
-              <span className="text-[9px] font-mono tracking-widest uppercase">LOC</span>
+              <span className="text-xs font-mono tracking-widest uppercase">LOC</span>
             </div>
-            <span className="font-mono text-[10px] text-white overflow-hidden text-ellipsis whitespace-nowrap">
+            <span className="font-mono text-xs text-white overflow-hidden text-ellipsis whitespace-nowrap">
               {photo.location}
             </span>
           </div>
           <div className="flex flex-col gap-1 items-end">
             <div className="flex items-center gap-1.5 opacity-40">
               <Calendar className="w-3 h-3 text-primary" />
-              <span className="text-[9px] font-mono tracking-widest uppercase">DATE</span>
+              <span className="text-xs font-mono tracking-widest uppercase">DATE</span>
             </div>
-            <span className="font-mono text-[10px] text-white">{photo.date}</span>
+            <span className="font-mono text-xs text-white">{photo.date}</span>
           </div>
         </div>
 
@@ -152,17 +152,17 @@ function PhotoCard({ photo, type, itemVars }: PhotoCardProps) {
           <div className="flex items-center justify-between opacity-40">
             <div className="flex items-center gap-1.5">
               {type === "outdoor" ? <Wind className="w-3 h-3 text-primary" /> : <Utensils className="w-3 h-3 text-primary" />}
-              <span className="text-[9px] font-mono tracking-widest uppercase">
+              <span className="text-xs font-mono tracking-widest uppercase">
                 {type === "outdoor" ? "ENVIRONMENT" : "CALIBRATION"}
               </span>
             </div>
-            <span className="text-[9px] font-mono tracking-tighter">{photo.coordinates}</span>
+            <span className="text-xs font-mono">{photo.coordinates}</span>
           </div>
           <div className="flex items-center justify-between gap-4">
-            <span className="font-mono text-[10px] text-zinc-400 capitalize whitespace-nowrap overflow-hidden text-ellipsis">
+            <span className="font-mono text-xs text-zinc-400 capitalize whitespace-nowrap overflow-hidden text-ellipsis">
               {type === "outdoor" ? `Altitude: ${photo.altitude}` : `Item: ${photo.dish}`}
             </span>
-            <span className="font-mono text-[9px] text-zinc-500 uppercase tracking-widest whitespace-nowrap">
+            <span className="font-mono text-xs text-zinc-500 uppercase tracking-widest whitespace-nowrap">
               {totalImages} {totalImages === 1 ? "Frame" : "Frames"}
             </span>
           </div>

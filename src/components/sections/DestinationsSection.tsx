@@ -40,7 +40,7 @@ export function DestinationsSection({ projects }: Props) {
         transition={{ duration: 0.6 }}
         data-scroll-anchor
         className="flex flex-col gap-2 relative">
-        <span className="text-primary font-mono text-sm font-bold tracking-widest">GATE C3 //</span>
+        <span className="text-primary font-mono text-sm font-bold tracking-wide">GATE C3 //</span>
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 md:gap-0 mb-4 md:mb-0">
           <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-white">Destinations</h2>
           <a
@@ -78,7 +78,7 @@ export function DestinationsSection({ projects }: Props) {
                   SEC: {proj.code}
                 </span>
               </div>
-              <span className="font-mono text-[10px] tracking-widest text-zinc-500 uppercase border border-white/10 px-2 py-0.5 rounded-sm bg-black/40">
+              <span className="font-mono text-xs tracking-widest text-zinc-500 uppercase border border-white/10 px-2 py-0.5 rounded-sm bg-black/40">
                 SYS.DEF
               </span>
             </div>
@@ -89,16 +89,16 @@ export function DestinationsSection({ projects }: Props) {
                   GATE {proj.gate}
                 </span>
                 <div className="flex items-center gap-2">
-                  <span className="text-zinc-500 font-mono text-[10px] uppercase tracking-widest border-b border-zinc-500/30 pb-0.5">
+                  <span className="text-zinc-500 font-mono text-xs uppercase tracking-widest border-b border-zinc-500/30 pb-0.5">
                     {proj.context}
                   </span>
                 </div>
               </div>
 
-              <h3 className="text-2xl font-mono uppercase tracking-wider text-white font-bold mb-4 group-hover:text-primary transition-colors duration-300">
+              <h3 className="text-2xl font-semibold tracking-tight text-white mb-4 text-balance group-hover:text-primary transition-colors duration-300">
                 {proj.title}
               </h3>
-              <p className="text-zinc-400 text-sm leading-relaxed mb-8 flex-1">{proj.description}</p>
+              <p className="text-zinc-300 text-base leading-relaxed mb-8 flex-1 max-w-[65ch] text-pretty">{proj.description}</p>
 
               <div className="flex items-center justify-between mb-8">
                 <div className="flex items-center gap-2 bg-black/40 px-3 py-1.5 rounded-md border border-white/5">
@@ -110,7 +110,7 @@ export function DestinationsSection({ projects }: Props) {
                   />
                   <span
                     className={cn(
-                      "font-mono text-[10px] uppercase tracking-widest font-bold",
+                      "font-mono text-xs uppercase tracking-widest font-bold",
                       proj.status === "LANDED" ? "text-green-500" : "text-cyan-500",
                     )}>
                     {proj.status}
@@ -122,7 +122,7 @@ export function DestinationsSection({ projects }: Props) {
                 {proj.tags.map((tag, j) => (
                   <span
                     key={j}
-                    className="px-3 py-1 rounded font-mono text-[10px] font-bold tracking-widest text-primary bg-primary/10 border border-primary/30">
+                    className="px-3 py-1 rounded font-mono text-xs font-bold tracking-widest text-primary bg-primary/10 border border-primary/30">
                     {tag}
                   </span>
                 ))}
@@ -131,14 +131,14 @@ export function DestinationsSection({ projects }: Props) {
               <div className="flex items-center gap-4 pt-6 border-t border-white/10 mt-auto">
                 <a
                   href={proj.github}
-                  className="flex-1 flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg py-3 text-sm font-mono tracking-widest transition-colors duration-300">
+                  className="flex-1 flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg py-3 text-sm font-mono tracking-wide transition-colors duration-300">
                   <FolderGit2 className="w-4 h-4" />
                   <span>REPO</span>
                 </a>
                 {proj.live && (
                   <a
                     href={proj.live}
-                    className="flex-1 flex items-center justify-center gap-2 bg-primary/10 hover:bg-primary/20 border border-primary/30 text-primary rounded-lg py-3 text-sm font-mono tracking-widest font-bold transition-colors duration-300">
+                    className="flex-1 flex items-center justify-center gap-2 bg-primary/10 hover:bg-primary/20 border border-primary/30 text-primary rounded-lg py-3 text-sm font-mono tracking-wide font-bold transition-colors duration-300">
                     <ExternalLink className="w-4 h-4" />
                     <span>LIVE</span>
                   </a>

@@ -60,7 +60,7 @@ export function AboutSection() {
         transition={{ duration: 0.6 }}
         data-scroll-anchor
         className="flex flex-col gap-2">
-        <span className="text-primary font-mono text-sm font-bold tracking-widest">GATE A1 //</span>
+        <span className="text-primary font-mono text-sm font-bold tracking-wide">GATE A1 //</span>
         <h2 className="text-5xl font-bold tracking-tight text-white mb-4">Flight Profile</h2>
       </motion.div>
 
@@ -129,7 +129,7 @@ export function AboutSection() {
               </div>
               <div className="flex items-center gap-2 mt-3">
                 <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
-                <span className="text-green-500 font-mono text-[10px] uppercase tracking-widest font-bold">
+                <span className="text-green-500 font-mono text-xs uppercase tracking-widest font-bold">
                   Boarding
                 </span>
               </div>
@@ -138,19 +138,19 @@ export function AboutSection() {
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 relative z-10 bg-black/40 p-6 rounded-2xl border border-white/5">
             <div className="flex flex-col gap-1.5">
-              <span className="text-zinc-500 font-mono text-[10px] tracking-widest uppercase">Passenger</span>
+              <span className="text-zinc-500 font-mono text-xs tracking-widest uppercase">Passenger</span>
               <span className="font-mono text-sm text-white font-bold tracking-wider">THAI, VICTOR</span>
             </div>
             <div className="flex flex-col gap-1.5 border-none md:border-solid md:border-l border-white/5 md:pl-8">
-              <span className="text-zinc-500 font-mono text-[10px] tracking-widest uppercase">Date</span>
+              <span className="text-zinc-500 font-mono text-xs tracking-widest uppercase">Date</span>
               <span className="font-mono text-sm text-white font-bold tracking-wider">2024-PRESENT</span>
             </div>
             <div className="flex flex-col gap-1.5 border-none md:border-solid md:border-l border-white/5 md:pl-8 mt-4 md:mt-0">
-              <span className="text-zinc-500 font-mono text-[10px] tracking-widest uppercase">Flight</span>
+              <span className="text-zinc-500 font-mono text-xs tracking-widest uppercase">Flight</span>
               <span className="font-mono text-sm text-white font-bold tracking-wider">VT2026</span>
             </div>
             <div className="flex flex-col gap-1.5 border-none md:border-solid md:border-l border-white/5 md:pl-8 mt-4 md:mt-0">
-              <span className="text-zinc-500 font-mono text-[10px] tracking-widest uppercase">Seat</span>
+              <span className="text-zinc-500 font-mono text-xs tracking-widest uppercase">Seat</span>
               <span className="font-mono text-sm text-white font-bold tracking-wider">3A</span>
             </div>
           </div>
@@ -166,7 +166,7 @@ export function AboutSection() {
             <div key={i} className="bg-[#0a0a0a] border border-white/5 rounded-xl p-6 flex flex-col gap-4">
               <item.icon className="w-5 h-5 text-primary" />
               <div className="flex flex-col gap-1">
-                <span className="text-zinc-600 font-mono text-[10px] uppercase tracking-widest">{item.label}</span>
+                <span className="text-zinc-600 font-mono text-xs uppercase tracking-widest">{item.label}</span>
                 <span className="font-mono text-sm text-white uppercase tracking-wider">{item.value}</span>
               </div>
             </div>
@@ -175,7 +175,7 @@ export function AboutSection() {
 
         <motion.div
           variants={itemVars}
-          className="flex flex-col gap-6 mt-4 text-zinc-400 text-lg leading-relaxed">
+          className="flex flex-col gap-6 mt-4 max-w-[65ch] text-zinc-300 text-lg leading-relaxed text-pretty">
           <p>
             Hey there! I'm Victor, a third-year Computer Science student at the University of British Columbia. I'm
             passionate about building software that makes a difference - from full-stack web applications to machine
@@ -191,7 +191,7 @@ export function AboutSection() {
         </motion.div>
 
         <motion.div variants={itemVars} className="flex flex-col gap-6 pt-16 md:pt-24">
-          <span className="text-zinc-500 font-mono text-sm tracking-widest uppercase">IN-FLIGHT EQUIPMENT</span>
+          <span className="text-zinc-500 font-mono text-sm tracking-wide uppercase">IN-FLIGHT EQUIPMENT</span>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
             {Object.entries(skills).map(([category, items]) => (
@@ -205,7 +205,7 @@ export function AboutSection() {
                       <span className="font-mono text-xs text-white uppercase tracking-wider">{item.name}</span>
                       <span
                         className={cn(
-                          "font-mono text-[10px] tracking-widest",
+                          "font-mono text-xs tracking-widest",
                           phaseToneClasses[item.status] ??
                           "text-zinc-500 [text-shadow:0_0_8px_rgba(113,113,122,0.5)]",
                         )}>

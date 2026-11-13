@@ -5,7 +5,7 @@
   max-width: 1024px;
   margin: 0 auto;
   padding: 2rem 1.5rem;
-  font-family: "Share Tech Mono", monospace;
+  font-family: var(--font-mono);
 }
 
 @media (min-width: 768px) {
@@ -20,7 +20,7 @@
 }
 
 .fb-header h1 {
-  font-family: "Inter", system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-size: 2.2rem;
   font-weight: 700;
   color: white;
@@ -54,10 +54,10 @@
 
 /* Column labels (first row of the grid) */
 .fb-label {
-  color: #525252;
-  font-size: 0.62rem;
+  color: #a1a1aa;
+  font-size: 0.75rem;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   padding-bottom: 4px;
 }
 

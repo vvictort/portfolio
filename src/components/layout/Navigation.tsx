@@ -159,7 +159,7 @@ export function Navigation() {
               <Plane className="w-5 h-5 rotate-45 relative z-10 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform duration-300" />
             </div>
             <div className="hidden sm:flex flex-col">
-              <span className="font-mono font-bold text-lg tracking-widest text-white group-hover:text-primary transition-colors duration-300">
+              <span className="font-mono font-bold text-lg tracking-wide text-white group-hover:text-primary transition-colors duration-300">
                 VT
               </span>
             </div>
@@ -214,7 +214,7 @@ export function Navigation() {
                           initial={{ opacity: 0, scale: 0.9 }}
                           animate={{ opacity: 1, scale: 1 }}
                           exit={{ opacity: 0, scale: 0.9 }}
-                          className="flex items-center text-[9px] bg-primary/20 text-primary px-1.5 py-0.5 rounded-sm whitespace-nowrap overflow-hidden"
+                          className="flex items-center text-xs bg-primary/20 text-primary px-1.5 py-0.5 rounded-sm whitespace-nowrap overflow-hidden"
                           transition={{ type: "spring", stiffness: 500, damping: 30 }}>
                           G-{link.gate}
                         </motion.span>
@@ -256,10 +256,10 @@ export function Navigation() {
                 transition={{ delay: 0.1 }}
                 className="flex items-center justify-between mb-12 pr-20">
                 <div className="flex flex-col">
-                  <span className="text-[10px] font-mono text-zinc-500 tracking-[0.3em] uppercase mb-1">
+                  <span className="text-xs font-mono text-zinc-500 tracking-widest uppercase mb-1">
                     TERMINAL 1
                   </span>
-                  <span className="text-2xl font-mono font-bold text-white tracking-widest">DEPARTURES</span>
+                  <span className="text-2xl font-mono font-bold text-white tracking-wide">DEPARTURES</span>
                 </div>
                 <div className="hidden sm:block w-12 h-px bg-primary/30" />
               </motion.div>
@@ -286,12 +286,12 @@ export function Navigation() {
                       <div className="flex flex-col gap-1">
                         <span
                           className={cn(
-                            "font-mono text-[9px] tracking-[0.2em] mb-1 font-bold",
+                            "font-mono text-xs tracking-widest mb-1 font-bold",
                             isActive ? "text-primary" : "text-zinc-600",
                           )}>
                           GATE {link.gate}
                         </span>
-                        <span className="text-xl font-mono font-bold tracking-widest uppercase">{link.label}</span>
+                        <span className="text-xl font-mono font-bold tracking-wide uppercase">{link.label}</span>
                       </div>
                       <ChevronRight className={cn("w-4 h-4", isActive ? "text-primary" : "text-zinc-800")} />
                     </motion.a>
@@ -306,7 +306,7 @@ export function Navigation() {
                 transition={{ delay: 0.8 }}
                 className="mt-12 pt-8 border-t border-white/5 flex flex-col items-center gap-4 opacity-40">
                 <Plane className="w-6 h-6 rotate-45 text-zinc-600" />
-                <span className="font-mono text-[8px] tracking-[0.4em] text-zinc-500">READY FOR DEPARTURE</span>
+                <span className="font-mono text-xs tracking-widest text-zinc-500">READY FOR DEPARTURE</span>
               </motion.div>
             </div>
 

@@ -1,5 +1,4 @@
-/* ── Imports ──────────────────────────────────────── */
-@import url("https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@300;400;500;600;700&display=swap");
+/* ── Imports (fonts load via <link> in MainLayout) ── */
 @import "tailwindcss";
 @import "./flightboard.css";
 
@@ -73,6 +72,8 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   --color-brand: var(--color-blue-600);
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 /* ── Base styles ─────────────────────────────────── */
@@ -83,7 +84,7 @@
 
   html {
     font-size: var(--font-size);
-    font-family: "Inter", system-ui, sans-serif;
+    font-family: var(--font-sans);
     background-color: var(--background);
     color: var(--foreground);
     scrollbar-width: none; /* Firefox */
@@ -96,12 +97,7 @@
 
   body {
     @apply bg-background text-foreground;
-    font-family: "Inter", system-ui, sans-serif;
-  }
-
-  /* Monospace font for the flight board */
-  .font-mono {
-    font-family: "Share Tech Mono", monospace;
+    font-family: var(--font-sans);
   }
 
   /* ── Typography scale ──────────────────────────── */

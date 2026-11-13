@@ -21,9 +21,9 @@ export function BeyondCodeSection() {
         transition={{ duration: 0.6 }}
         data-scroll-anchor
         className="flex flex-col gap-2 items-center">
-        <span className="text-primary font-mono text-sm font-bold tracking-widest">GATE D4 //</span>
+        <span className="text-primary font-mono text-sm font-bold tracking-wide">GATE D4 //</span>
         <h2 className="text-5xl font-bold tracking-tight text-white mb-6">Beyond Code</h2>
-        <p className="text-zinc-400 text-lg max-w-2xl leading-relaxed mb-12">
+        <p className="text-zinc-300 text-lg max-w-[65ch] leading-relaxed text-pretty mb-12">
           Life outside the IDE. Exploring the physical world and finding inspiration in everyday things.
         </p>
       </motion.div>
@@ -44,8 +44,8 @@ export function BeyondCodeSection() {
             key={i}
             className="cursor-pointer bg-[#0a0a0a] border border-white/5 rounded-2xl p-8 flex flex-col items-center gap-4 group hover:border-primary/50 transition-colors">
             <item.icon className="w-8 h-8 text-zinc-600 group-hover:text-primary transition-colors" />
-            <h3 className="font-mono text-sm tracking-widest uppercase text-white font-bold mt-2">{item.label}</h3>
-            <p className="text-zinc-500 font-mono text-xs text-center leading-relaxed">{item.desc}</p>
+            <h3 className="text-xl font-semibold tracking-tight text-white mt-2">{item.label}</h3>
+            <p className="text-zinc-400 text-base text-center leading-relaxed">{item.desc}</p>
           </motion.a>
         ))}
       </motion.div>

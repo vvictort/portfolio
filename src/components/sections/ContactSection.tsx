@@ -227,7 +227,7 @@ export function ContactSection() {
     ? buildMailtoHref(fallbackEmail, formState)
     : "";
   const fieldSlotClassName = "relative mb-3";
-  const fieldErrorClassName = "absolute top-full mt-1.5 left-1 text-[11px] leading-4 text-red-400";
+  const fieldErrorClassName = "absolute top-full mt-1.5 left-1 text-sm leading-5 text-red-400";
 
   return (
     <div className="w-full max-w-6xl mx-auto px-8 py-28 flex flex-col gap-12">
@@ -239,14 +239,14 @@ export function ContactSection() {
         data-scroll-anchor
         className="flex flex-col gap-2 relative"
       >
-        <div className="flex items-center gap-2 text-primary font-mono text-sm font-bold tracking-widest uppercase mb-2">
+        <div className="flex items-center gap-2 text-primary font-mono text-sm font-bold tracking-wide uppercase mb-2">
           <PlaneTakeoff className="w-4 h-4" />
           <span>CONTROL TOWER //</span>
         </div>
         <h2 className="text-5xl md:text-6xl font-bold tracking-tight text-white mb-4">
           Get In Touch
         </h2>
-        <p className="text-zinc-400 text-lg max-w-2xl leading-relaxed">
+        <p className="text-zinc-300 text-lg max-w-[65ch] leading-relaxed text-pretty">
           Have a project in mind, want to collaborate, or just say hello? Send a
           transmission and I'll respond as soon as I land.
         </p>
@@ -270,7 +270,7 @@ export function ContactSection() {
               <Send className="w-4 h-4" />
               <span>SEND TRANSMISSION</span>
             </div>
-            <span className="font-mono text-[10px] tracking-widest text-zinc-500 uppercase">
+            <span className="font-mono text-xs tracking-widest text-zinc-500 uppercase">
               MSG-2026
             </span>
           </div>
@@ -278,7 +278,7 @@ export function ContactSection() {
           <form
             onSubmit={handleSubmit}
             noValidate
-            className="flex flex-col gap-4 relative z-10 font-mono text-sm"
+            className="flex flex-col gap-4 relative z-10 text-base"
           >
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-x-4 md:gap-y-4">
               <div className={fieldSlotClassName}>
@@ -388,7 +388,7 @@ export function ContactSection() {
             {submitStatus === "error" && fallbackEmail && (
               <a
                 href={fallbackMailtoHref}
-                className="self-start font-mono text-[11px] font-bold tracking-widest uppercase text-primary hover:text-primary/80 transition-colors"
+                className="self-start font-mono text-xs font-bold tracking-widest uppercase text-primary hover:text-primary/80 transition-colors"
               >
                 Open email draft
               </a>
@@ -409,7 +409,7 @@ export function ContactSection() {
             </div>
 
             <h3 className="text-2xl font-bold text-white mb-3">Resume / CV</h3>
-            <p className="text-zinc-400 text-sm leading-relaxed mb-6">
+            <p className="text-zinc-300 text-base leading-relaxed mb-6">
               View or download my complete resume with experience, education,
               and skills.
             </p>
@@ -439,26 +439,26 @@ export function ContactSection() {
 
             <div className="flex flex-col gap-6">
               <div className="flex flex-col gap-1.5">
-                <span className="text-zinc-500 font-mono text-[10px] tracking-widest uppercase">
+                <span className="text-zinc-500 font-mono text-xs tracking-widest uppercase">
                   LOCATION
                 </span>
-                <span className="font-mono text-sm text-white font-bold tracking-wider">
+                <span className="text-base text-white font-medium">
                   Vancouver, BC
                 </span>
               </div>
               <div className="flex flex-col gap-1.5 border-t border-white/5 pt-4">
-                <span className="text-zinc-500 font-mono text-[10px] tracking-widest uppercase">
+                <span className="text-zinc-500 font-mono text-xs tracking-widest uppercase">
                   STATUS
                 </span>
-                <span className="font-mono text-sm text-white font-bold tracking-wider">
+                <span className="text-base text-white font-medium">
                   Open to Opportunities
                 </span>
               </div>
               <div className="flex flex-col gap-1.5 border-t border-white/5 pt-4">
-                <span className="text-zinc-500 font-mono text-[10px] tracking-widest uppercase">
+                <span className="text-zinc-500 font-mono text-xs tracking-widest uppercase">
                   RESPONSE TIME
                 </span>
-                <span className="font-mono text-sm text-white font-bold tracking-wider">
+                <span className="text-base text-white font-medium">
                   ~24 hours
                 </span>
               </div>
