@@ -3,7 +3,6 @@ import {
   Send,
   FileText,
   ExternalLink,
-  PlaneTakeoff,
   User,
   Mail,
   MessageSquare,
@@ -263,10 +262,7 @@ export function ContactSection() {
         >
 
           <div className="flex items-center justify-between pb-6 border-b border-white/10 mb-6">
-            <div className="flex items-center gap-2 text-primary font-mono text-xs tracking-[0.14em] uppercase">
-              <Send className="w-4 h-4" />
-              <span>SEND TRANSMISSION</span>
-            </div>
+            <div className="font-mono text-xs tracking-[0.14em] uppercase text-zinc-400">SEND TRANSMISSION</div>
           </div>
 
           <form
@@ -416,10 +412,7 @@ export function ContactSection() {
             className="bg-[#050505] border border-white/10 rounded-sm p-6 md:p-8 flex flex-col relative overflow-hidden group shrink-0"
           >
 
-            <div className="flex items-center gap-2 text-primary font-mono text-xs tracking-[0.14em] uppercase mb-6">
-              <FileText className="w-4 h-4" />
-              <span>FLIGHT MANIFEST</span>
-            </div>
+            <div className="font-mono text-xs tracking-[0.14em] uppercase text-zinc-400 mb-6">FLIGHT MANIFEST</div>
 
             <h3 className="text-2xl font-medium tracking-tight text-white mb-3">Resume / CV</h3>
             <p className="text-zinc-300 text-base leading-relaxed mb-6">
@@ -444,10 +437,7 @@ export function ContactSection() {
             className="bg-[#050505] border border-white/10 rounded-sm p-6 md:p-8 flex flex-col relative overflow-hidden group lg:flex-1"
           >
 
-            <div className="flex items-center gap-2 text-primary font-mono text-xs tracking-[0.14em] uppercase mb-8">
-              <PlaneTakeoff className="w-4 h-4" />
-              <span>FLIGHT INFO</span>
-            </div>
+            <div className="font-mono text-xs tracking-[0.14em] uppercase text-zinc-400 mb-8">FLIGHT INFO</div>
 
             <div className="flex flex-col gap-6">
               <div className="flex flex-col gap-1.5">
