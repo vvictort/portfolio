@@ -61,7 +61,8 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --font-sans: "Inter", system-ui, sans-serif;
+  --font-sans: "Switzer", system-ui, sans-serif;
+  --font-display: "Doto", var(--font-mono);
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
