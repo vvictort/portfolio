@@ -164,7 +164,7 @@ export function Navigation() {
         className="fixed top-0 left-0 right-0 z-50 pt-3 md:pt-4 pointer-events-none">
         {/* Floating island, aligned to the content column */}
         <div className="pointer-events-auto max-w-6xl mx-auto px-5 md:px-8">
-        <div className="flex flex-row items-center justify-between rounded-sm border border-white/10 bg-black/90 backdrop-blur-xl px-3 md:px-4 py-2">
+        <div className="flex flex-row items-center justify-between rounded-sm border border-white/10 bg-black/55 backdrop-blur-md backdrop-saturate-150 px-3 md:px-4 py-2">
           {/* Logo */}
           <motion.a
             href="/"
