@@ -145,7 +145,7 @@ export function Navigation() {
     <>
       <nav
         data-site-nav
-        className="fixed top-0 left-0 right-0 z-50 flex justify-center w-full bg-transparent transition-all duration-500">
+        className="fixed top-0 left-0 right-0 z-50 flex justify-center w-full bg-black/85 border-b border-white/5">
         <div className="w-full max-w-6xl mx-auto px-6 md:px-8 py-4 flex flex-row items-center justify-between">
           {/* Logo */}
           <motion.a
@@ -176,7 +176,7 @@ export function Navigation() {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-            className="hidden md:flex items-center gap-1 p-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md">
+            className="hidden md:flex items-center gap-1 p-1.5 rounded-sm bg-white/5 border border-white/10 backdrop-blur-md">
             {navLinks.map((link) => {
               const isActive = activeSection === link.href.split("#")[1];
               const isHovered = hoveredPath === link.href;
@@ -190,7 +190,7 @@ export function Navigation() {
                   onMouseLeave={() => setHoveredPath(null)}
                   onClick={(e) => handleNavClick(e, link.href)}
                   className={cn(
-                    "relative flex items-center justify-center px-4 py-2 rounded-full overflow-hidden group",
+                    "relative flex items-center justify-center px-4 py-2 rounded-sm overflow-hidden group",
                     isActive ? "text-primary" : "text-zinc-400 hover:text-white",
                   )}
                   transition={{ type: "spring", stiffness: 400, damping: 30 }}>
@@ -198,7 +198,7 @@ export function Navigation() {
                   {isHovered && !isActive && (
                     <motion.div
                       layoutId="nav-hover"
-                      className="absolute inset-0 bg-white/5 rounded-full"
+                      className="absolute inset-0 bg-white/5 rounded-sm"
                       transition={{ type: "spring", stiffness: 500, damping: 35 }}
                     />
                   )}
@@ -207,7 +207,7 @@ export function Navigation() {
                   {isActive && (
                     <motion.div
                       layoutId="nav-pill"
-                      className="absolute inset-0 bg-primary/10 rounded-full"
+                      className="absolute inset-0 bg-primary/10 rounded-sm"
                       transition={{ type: "spring", stiffness: 500, damping: 35 }}
                     />
                   )}
@@ -239,7 +239,7 @@ export function Navigation() {
               aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={isMobileMenuOpen}
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="text-primary w-10 h-10 flex items-center justify-center rounded-full bg-white/5 border border-white/10 hover:bg-white/10 transition-colors active:scale-95">
+              className="text-primary w-10 h-10 flex items-center justify-center rounded-sm bg-white/5 border border-white/10 hover:bg-white/10 transition-colors active:scale-95">
               {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
@@ -285,7 +285,7 @@ export function Navigation() {
                       href={link.href}
                       onClick={(e) => handleNavClick(e, link.href)}
                       className={cn(
-                        "group relative flex items-center justify-between p-5 rounded-2xl transition-all duration-300 transform-gpu backface-hidden",
+                        "group relative flex items-center justify-between p-5 rounded-sm transition-all duration-300 transform-gpu backface-hidden",
                         isActive
                           ? "bg-primary/10 text-primary border border-primary/30"
                           : "bg-white/3 text-zinc-400 border border-white/5 hover:bg-white/5 hover:text-white",
@@ -312,7 +312,7 @@ export function Navigation() {
               type="button"
               aria-label="Close menu"
               onClick={() => setIsMobileMenuOpen(false)}
-              className="absolute top-8 right-8 w-12 h-12 flex items-center justify-center rounded-full bg-white/5 border border-white/10 text-primary active:scale-90 transition-transform">
+              className="absolute top-8 right-8 w-12 h-12 flex items-center justify-center rounded-sm bg-white/5 border border-white/10 text-primary active:scale-90 transition-transform">
               <X className="w-6 h-6" />
             </button>
           </motion.div>

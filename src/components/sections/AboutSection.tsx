@@ -71,7 +71,7 @@ export function AboutSection() {
         className="flex flex-col gap-8">
         <motion.div
           variants={itemVars}
-          className="w-full bg-[#0a0a0a] border border-white/10 rounded-3xl flex flex-col p-5 md:p-8 relative overflow-hidden">
+          className="w-full bg-[#0a0a0a] border border-white/10 rounded-sm flex flex-col p-5 md:p-8 relative overflow-hidden">
           <div className="flex flex-col md:flex-row items-center justify-between mb-8 relative z-10 gap-8 md:gap-0">
             <div className="flex flex-col text-center md:text-left">
               <span className="text-5xl md:text-6xl font-mono font-bold tracking-wider text-white">
@@ -97,7 +97,7 @@ export function AboutSection() {
 
             <div className="flex flex-col items-center justify-center md:pl-8 relative">
               <span className="text-zinc-400 font-mono text-xs uppercase mb-2 tracking-widest">Gate</span>
-              <div className="px-4 py-2 bg-primary/10 border border-primary/20 rounded-lg">
+              <div className="px-4 py-2 bg-primary/10 border border-primary/20 rounded-sm">
                 <span className="text-primary text-3xl md:text-4xl font-mono font-bold">
                   A1
                 </span>
@@ -111,7 +111,7 @@ export function AboutSection() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 relative z-10 bg-black/40 p-4 md:p-6 rounded-2xl border border-white/5">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 relative z-10 bg-black/40 p-4 md:p-6 rounded-sm border border-white/5">
             <div className="flex flex-col gap-1.5">
               <span className="text-zinc-400 font-mono text-xs tracking-widest uppercase">Passenger</span>
               <span className="font-mono text-sm text-white font-bold tracking-wider">THAI, VICTOR</span>
@@ -138,7 +138,7 @@ export function AboutSection() {
             { icon: Timer, label: "Year", value: "3rd Year" },
             { icon: Code, label: "Focus", value: "Full-Stack Dev" },
           ].map((item, i) => (
-            <div key={i} className="bg-[#0a0a0a] border border-white/5 rounded-xl p-6 flex flex-col gap-4">
+            <div key={i} className="bg-[#0a0a0a] border border-white/5 rounded-sm p-6 flex flex-col gap-4">
               <item.icon className="w-5 h-5 text-primary" />
               <div className="flex flex-col gap-1">
                 <span className="text-zinc-400 font-mono text-xs uppercase tracking-widest">{item.label}</span>
@@ -176,7 +176,7 @@ export function AboutSection() {
                   {items.map((item, i) => (
                     <div
                       key={i}
-                      className="flex items-center justify-between bg-[#111] border border-white/5 rounded-md px-4 py-3">
+                      className="flex items-center justify-between bg-[#111] border border-white/5 rounded-sm px-4 py-3">
                       <span className="font-mono text-xs text-white uppercase tracking-wider">{item.name}</span>
                       <span
                         className={cn(

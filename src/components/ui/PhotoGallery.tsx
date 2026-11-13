@@ -45,7 +45,7 @@ function PhotoCard({ photo, type, itemVars }: PhotoCardProps) {
   return (
     <motion.div
       variants={itemVars}
-      className="group relative bg-[#0a0a0a] border border-white/5 rounded-2xl overflow-hidden hover:border-primary/30 transition-all duration-500 flex flex-col transform-gpu backface-hidden">
+      className="group relative bg-[#0a0a0a] border border-white/5 rounded-sm overflow-hidden hover:border-primary/30 transition-all duration-500 flex flex-col transform-gpu backface-hidden">
 
       <div className="relative aspect-4/5 overflow-hidden">
         {hasPlaceholder ? (
@@ -94,19 +94,19 @@ function PhotoCard({ photo, type, itemVars }: PhotoCardProps) {
                 type="button"
                 aria-label="Previous photo"
                 onClick={goToPrevious}
-                className="pointer-events-auto w-11 h-11 rounded-full border border-white/10 bg-black/45 text-white/80 hover:text-primary hover:border-primary/40 transition-colors flex items-center justify-center">
+                className="pointer-events-auto w-11 h-11 rounded-sm border border-white/10 bg-black/45 text-white/80 hover:text-primary hover:border-primary/40 transition-colors flex items-center justify-center">
                 <ChevronLeft className="w-4 h-4" />
               </button>
               <button
                 type="button"
                 aria-label="Next photo"
                 onClick={goToNext}
-                className="pointer-events-auto w-11 h-11 rounded-full border border-white/10 bg-black/45 text-white/80 hover:text-primary hover:border-primary/40 transition-colors flex items-center justify-center">
+                className="pointer-events-auto w-11 h-11 rounded-sm border border-white/10 bg-black/45 text-white/80 hover:text-primary hover:border-primary/40 transition-colors flex items-center justify-center">
                 <ChevronRight className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-0.5 px-1 rounded-full bg-black/45 border border-white/10 backdrop-blur-sm">
+            <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-0.5 px-1 rounded-sm bg-black/45 border border-white/10 backdrop-blur-sm">
               {photo.images.map((image, index) => (
                 <button
                   key={image}

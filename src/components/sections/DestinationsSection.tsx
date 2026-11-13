@@ -61,7 +61,7 @@ export function DestinationsSection({ projects }: Props) {
           <motion.div
             variants={itemVars}
             key={i}
-            className="group relative bg-[#050505] border border-white/10 rounded-3xl hover:border-primary/30 transition-colors duration-300 flex flex-col overflow-hidden h-full transform-gpu backface-hidden">
+            className="group relative bg-[#050505] border border-white/10 rounded-sm hover:border-primary/30 transition-colors duration-300 flex flex-col overflow-hidden h-full transform-gpu backface-hidden">
 
             <div className="w-full px-8 py-4 border-b border-white/10 bg-white/5 flex items-center justify-between relative overflow-hidden z-10">
               <div className="flex items-center gap-3">
@@ -89,7 +89,7 @@ export function DestinationsSection({ projects }: Props) {
               <p className="text-zinc-300 text-base leading-relaxed mb-8 flex-1 max-w-[65ch] text-pretty">{proj.description}</p>
 
               <div className="flex items-center justify-between mb-8">
-                <div className="flex items-center gap-2 bg-black/40 px-3 py-1.5 rounded-md border border-white/5">
+                <div className="flex items-center gap-2 bg-black/40 px-3 py-1.5 rounded-sm border border-white/5">
                   <span
                     className={cn(
                       "w-1.5 h-1.5 rounded-full",
@@ -119,14 +119,14 @@ export function DestinationsSection({ projects }: Props) {
               <div className="flex items-center gap-4 pt-6 border-t border-white/10 mt-auto">
                 <a
                   href={proj.github}
-                  className="flex-1 flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg py-3 text-sm font-mono tracking-wide transition-colors duration-300">
+                  className="flex-1 flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-sm py-3 text-sm font-mono tracking-wide transition-colors duration-300">
                   <FolderGit2 className="w-4 h-4" />
                   <span>REPO</span>
                 </a>
                 {proj.live && (
                   <a
                     href={proj.live}
-                    className="flex-1 flex items-center justify-center gap-2 bg-primary/10 hover:bg-primary/20 border border-primary/30 text-primary rounded-lg py-3 text-sm font-mono tracking-wide font-bold transition-colors duration-300">
+                    className="flex-1 flex items-center justify-center gap-2 bg-primary/10 hover:bg-primary/20 border border-primary/30 text-primary rounded-sm py-3 text-sm font-mono tracking-wide font-bold transition-colors duration-300">
                     <ExternalLink className="w-4 h-4" />
                     <span>LIVE</span>
                   </a>

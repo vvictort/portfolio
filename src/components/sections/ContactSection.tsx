@@ -258,7 +258,7 @@ export function ContactSection() {
       >
         <motion.div
           variants={itemVars}
-          className="lg:col-span-3 bg-[#0a0a0a] border border-white/5 rounded-2xl p-6 md:p-8 flex flex-col relative overflow-hidden group h-full"
+          className="lg:col-span-3 bg-[#0a0a0a] border border-white/5 rounded-sm p-6 md:p-8 flex flex-col relative overflow-hidden group h-full"
         >
 
           <div className="flex items-center justify-between pb-6 border-b border-white/5 mb-6">
@@ -287,7 +287,7 @@ export function ContactSection() {
                     aria-describedby={fieldErrors.name ? "name-error" : undefined}
                     placeholder="Your Name *"
                     aria-invalid={Boolean(fieldErrors.name)}
-                    className={`w-full bg-[#111] border rounded-lg py-4 pl-11 pr-4 text-white placeholder:text-zinc-400 transition-colors ${fieldErrors.name
+                    className={`w-full bg-[#111] border rounded-sm py-4 pl-11 pr-4 text-white placeholder:text-zinc-400 transition-colors ${fieldErrors.name
                         ? "border-red-500/60 focus:border-red-500/80"
                         : "border-white/10 focus:border-primary/50"
                       }`}
@@ -310,7 +310,7 @@ export function ContactSection() {
                     aria-describedby={fieldErrors.email ? "email-error" : undefined}
                     placeholder="Email Address *"
                     aria-invalid={Boolean(fieldErrors.email)}
-                    className={`w-full bg-[#111] border rounded-lg py-4 pl-11 pr-4 text-white placeholder:text-zinc-400 transition-colors ${fieldErrors.email
+                    className={`w-full bg-[#111] border rounded-sm py-4 pl-11 pr-4 text-white placeholder:text-zinc-400 transition-colors ${fieldErrors.email
                         ? "border-red-500/60 focus:border-red-500/80"
                         : "border-white/10 focus:border-primary/50"
                       }`}
@@ -333,7 +333,7 @@ export function ContactSection() {
                   name="subject"
                   aria-label="Subject (optional)"
                   placeholder="Subject (optional)"
-                  className="w-full bg-[#111] border border-white/10 rounded-lg py-4 pl-11 pr-4 text-white placeholder:text-zinc-400 focus:border-primary/50 transition-colors"
+                  className="w-full bg-[#111] border border-white/10 rounded-sm py-4 pl-11 pr-4 text-white placeholder:text-zinc-400 focus:border-primary/50 transition-colors"
                   value={formState.subject}
                   onChange={(e) => updateField("subject", e.target.value)}
                 />
@@ -349,7 +349,7 @@ export function ContactSection() {
                   placeholder="Your Message *"
                   rows={5}
                   aria-invalid={Boolean(fieldErrors.message)}
-                  className={`w-full min-h-[13rem] bg-[#111] border rounded-lg py-4 px-4 text-white placeholder:text-zinc-400 transition-colors resize-none ${fieldErrors.message
+                  className={`w-full min-h-[13rem] bg-[#111] border rounded-sm py-4 px-4 text-white placeholder:text-zinc-400 transition-colors resize-none ${fieldErrors.message
                       ? "border-red-500/60 focus:border-red-500/80"
                       : "border-white/10 focus:border-primary/50"
                     }`}
@@ -366,7 +366,7 @@ export function ContactSection() {
             <button
               type="submit"
               disabled={submitStatus === "submitting"}
-              className="w-full flex items-center justify-center gap-2 cursor-pointer bg-primary/90 hover:bg-primary text-black font-bold uppercase tracking-widest px-6 py-4 rounded-lg transition-all  disabled:cursor-not-allowed disabled:opacity-70"
+              className="w-full flex items-center justify-center gap-2 cursor-pointer bg-primary/90 hover:bg-primary text-black font-bold uppercase tracking-widest px-6 py-4 rounded-sm transition-all  disabled:cursor-not-allowed disabled:opacity-70"
             >
               <Send className="w-4 h-4" />
               <span>
@@ -402,7 +402,7 @@ export function ContactSection() {
         <div className="lg:col-span-2 flex flex-col gap-6 h-full">
           <motion.div
             variants={itemVars}
-            className="bg-[#0a0a0a] border border-white/5 rounded-2xl p-6 md:p-8 flex flex-col relative overflow-hidden group shrink-0"
+            className="bg-[#0a0a0a] border border-white/5 rounded-sm p-6 md:p-8 flex flex-col relative overflow-hidden group shrink-0"
           >
 
             <div className="flex items-center gap-2 text-primary font-mono text-xs font-bold tracking-widest uppercase mb-6">
@@ -420,7 +420,7 @@ export function ContactSection() {
               href="/resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex mt-auto self-start items-center gap-2 border border-primary/30 text-primary hover:bg-primary/10 transition-colors font-mono text-xs font-bold uppercase tracking-widest px-4 py-2.5 rounded-lg z-10"
+              className="inline-flex mt-auto self-start items-center gap-2 border border-primary/30 text-primary hover:bg-primary/10 transition-colors font-mono text-xs font-bold uppercase tracking-widest px-4 py-2.5 rounded-sm z-10"
             >
               <FileText className="w-4 h-4" />
               <span>OPEN RESUME</span>
@@ -430,7 +430,7 @@ export function ContactSection() {
 
           <motion.div
             variants={itemVars}
-            className="bg-[#0a0a0a] border border-white/5 rounded-2xl p-6 md:p-8 flex flex-col relative overflow-hidden group lg:flex-1"
+            className="bg-[#0a0a0a] border border-white/5 rounded-sm p-6 md:p-8 flex flex-col relative overflow-hidden group lg:flex-1"
           >
 
             <div className="flex items-center gap-2 text-primary font-mono text-xs font-bold tracking-widest uppercase mb-8">
