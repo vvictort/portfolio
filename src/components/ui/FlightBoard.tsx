@@ -141,12 +141,8 @@ export const FlightBoard: React.FC = () => {
 
   const welcomeRows = isMobile ? WELCOME_MOBILE : WELCOME;
 
-  // Alternate between the departures and the welcome message. Reduced motion: hold on the welcome.
+  // Alternate between the departures and the welcome message.
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setData(welcomeRows);
-      return;
-    }
     let showingWelcome = false;
     let resetTimeout: ReturnType<typeof setTimeout>;
 

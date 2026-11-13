@@ -85,7 +85,6 @@ export function HeroStars() {
     const context = canvas.getContext("2d");
     if (!context) return;
 
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const maskElement = document.querySelector("[data-hero-sky-mask]");
     const stars: Star[] = [];
     const meteors: Meteor[] = [];
@@ -130,10 +129,8 @@ export function HeroStars() {
         stars.push(createStar(width, height));
       }
 
-      if (!prefersReducedMotion) {
-        for (let i = 0; i < 2; i += 1) {
-          meteors.push(createMeteor(width, height, i * 3600));
-        }
+      for (let i = 0; i < 2; i += 1) {
+        meteors.push(createMeteor(width, height, i * 3600));
       }
 
       updateMaskRect();
@@ -232,10 +229,8 @@ export function HeroStars() {
         drawStar(star, time);
       }
 
-      if (!prefersReducedMotion) {
-        for (const meteor of meteors) {
-          drawMeteor(meteor, delta, time);
-        }
+      for (const meteor of meteors) {
+        drawMeteor(meteor, delta, time);
       }
 
       if (maskRect) {
@@ -253,28 +248,18 @@ export function HeroStars() {
         context.restore();
       }
 
-      // Reduced motion: a still sky, redrawn only when the layout changes.
-      if (!prefersReducedMotion) frameId = window.requestAnimationFrame(draw);
-    };
-
-    const onResize = () => {
-      setCanvasSize();
-      if (prefersReducedMotion) frameId = window.requestAnimationFrame(draw);
-    };
-    const onScroll = () => {
-      updateMaskRect();
-      if (prefersReducedMotion) frameId = window.requestAnimationFrame(draw);
+      frameId = window.requestAnimationFrame(draw);
     };
 
     setCanvasSize();
     frameId = window.requestAnimationFrame(draw);
-    window.addEventListener("resize", onResize);
-    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", setCanvasSize);
+    window.addEventListener("scroll", updateMaskRect, { passive: true });
 
     return () => {
       window.cancelAnimationFrame(frameId);
-      window.removeEventListener("resize", onResize);
-      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", setCanvasSize);
+      window.removeEventListener("scroll", updateMaskRect);
     };
   }, []);
 

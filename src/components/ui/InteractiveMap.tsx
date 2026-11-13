@@ -6,7 +6,6 @@ import {
   animate,
   useMotionValue,
   useMotionValueEvent,
-  useReducedMotion,
   useTransform,
 } from "framer-motion";
 import { cn } from "../../utils";
@@ -83,7 +82,6 @@ const legPaths = nodes.map((_, i) => arc(stops[i], stops[i + 1]));
 export function InteractiveMap() {
   const [activeNodeIndex, setActiveNodeIndex] = useState(0);
   const activeNode = nodes[activeNodeIndex];
-  const reduceMotion = useReducedMotion();
   const progress = useMotionValue(0);
   const legRefs = useRef<(SVGPathElement | null)[]>([]);
   const planeRef = useRef<SVGGElement>(null);
@@ -106,7 +104,7 @@ export function InteractiveMap() {
   useEffect(() => {
     progress.set(0);
     place(0);
-    const controls = animate(progress, 1, { duration: reduceMotion ? 0 : 1.8, ease: [0.45, 0, 0.25, 1] });
+    const controls = animate(progress, 1, { duration: 1.8, ease: [0.45, 0, 0.25, 1] });
     return () => controls.stop();
   }, [activeNodeIndex]);
 
