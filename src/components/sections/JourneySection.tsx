@@ -2,6 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { InteractiveMap } from "../ui/InteractiveMap";
 import { cn } from "../../utils";
+import { DeckBar, deckPanel } from "../ui/Deck";
 import projects from "../../data/projects.json";
 
 // Flight phase doubles as a skill level: one yellow scale instead of a colour per phase.
@@ -65,19 +66,8 @@ export function JourneySection() {
         {/* One instrument panel; gap-px over a hairline background draws the dividers. */}
         <motion.div
           variants={itemVars}
-          className="grid grid-cols-[minmax(0,1fr)] gap-px bg-white/10 border border-white/10 rounded-sm overflow-hidden">
-          <div className="bg-[#050505] px-5 md:px-6 h-11 flex items-center justify-between gap-4 font-mono text-xs uppercase tracking-[0.14em]">
-            <div className="flex items-center gap-4 min-w-0">
-              <span aria-hidden="true" className="flex gap-1.5">
-                {[0, 1, 2].map((d) => <span key={d} className="w-2 h-2 rounded-full bg-white/15" />)}
-              </span>
-              <span className="text-zinc-300 truncate">Flight deck · VT2026 · Sector YVR</span>
-            </div>
-            <span className="flex items-center gap-2 text-primary shrink-0">
-              <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-              Live
-            </span>
-          </div>
+          className={deckPanel}>
+          <DeckBar title="Flight deck · VT2026 · Sector YVR" status="Live" />
 
           <dl className="grid grid-cols-2 md:grid-cols-4 gap-px">
             {stats.map((s) => (
@@ -107,7 +97,7 @@ export function JourneySection() {
                     "px-5 pb-5 pt-5 md:px-6 flex flex-col gap-1",
                     i > 0 && "border-t md:border-t-0 md:border-l border-white/10",
                   )}>
-                  <span className="text-primary font-mono text-xs tracking-[0.14em]">{category}</span>
+                  <span className="text-zinc-300 font-mono text-xs tracking-[0.14em]">{category}</span>
                   <ul>
                     {items.map((item) => (
                       <li

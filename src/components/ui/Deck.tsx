@@ -3,13 +3,14 @@ import { cn } from "../../utils";
 
 // Flight-deck building blocks shared by every section.
 // A panel draws hairline dividers by laying cells over a 1px-gap white/10 grid.
-export const deckPanel = "grid gap-px bg-white/10 border border-white/10 rounded-sm overflow-hidden";
+// minmax(0,1fr): without it the track grows to the title bar's min-content and overflows on phones.
+export const deckPanel = "grid grid-cols-[minmax(0,1fr)] gap-px bg-white/10 border border-white/10 rounded-sm overflow-hidden";
 export const deckCell = "bg-[#050505]";
 
 const tones = {
   primary: "text-primary bg-primary",
   green: "text-green-400 bg-green-400",
-  cyan: "text-cyan-400 bg-cyan-400",
+  sky: "text-sky-400 bg-sky-400",
   muted: "text-zinc-400 bg-zinc-400",
 };
 
