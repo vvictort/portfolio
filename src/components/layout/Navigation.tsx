@@ -161,8 +161,10 @@ export function Navigation() {
     <>
       <nav
         data-site-nav
-        className="fixed top-0 left-0 right-0 z-50 flex justify-center w-full bg-black border-b border-white/5">
-        <div className="w-full max-w-6xl mx-auto px-6 md:px-8 py-4 flex flex-row items-center justify-between">
+        className="fixed top-0 left-0 right-0 z-50 pt-3 md:pt-4 pointer-events-none">
+        {/* Floating island, aligned to the content column */}
+        <div className="pointer-events-auto max-w-6xl mx-auto px-5 md:px-8">
+        <div className="flex flex-row items-center justify-between rounded-sm border border-white/10 bg-black/90 backdrop-blur-xl px-3 md:px-4 py-2">
           {/* Logo */}
           <motion.a
             href="/"
@@ -192,7 +194,7 @@ export function Navigation() {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-            className="hidden md:flex items-center gap-1 p-1 rounded-sm border border-white/10">
+            className="hidden md:flex items-center gap-1">
             {navLinks.map((link) => {
               const isActive = activeSection === link.href.split("#")[1];
               const isHovered = hoveredPath === link.href;
@@ -243,6 +245,7 @@ export function Navigation() {
               {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
+        </div>
         </div>
       </nav>
 
