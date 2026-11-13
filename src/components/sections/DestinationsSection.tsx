@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, FolderGit2, ExternalLink, Trophy, X } from "lucide-react";
+import { ArrowUpRight, ExternalLink, Trophy, X } from "lucide-react";
 import { motion } from "framer-motion";
 import { cn } from "../../utils";
 
@@ -25,59 +25,42 @@ interface Props {
 }
 
 function ProjectLinks({ proj }: { proj: Project }) {
+  const links = [
+    ["Repo", proj.github],
+    ["Live", proj.live],
+    ["Devpost", proj.devpost],
+  ].filter(([, href]) => href);
   return (
-    <div className="relative z-20 flex items-center gap-4">
-      {proj.github && (
+    <div className="relative z-20 flex items-center gap-5 font-mono text-xs uppercase tracking-[0.14em]">
+      {links.map(([label, href]) => (
         <a
-          href={proj.github}
+          key={label}
+          href={href}
           target="_blank"
           rel="noreferrer"
-          className="flex-1 flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-sm py-3 text-sm font-medium transition-colors duration-300">
-          <FolderGit2 className="w-4 h-4" />
-          <span>Repo</span>
+          className="flex items-center gap-1 py-2 text-zinc-300 hover:text-primary transition-colors">
+          {label}
+          <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
         </a>
-      )}
-      {proj.live && (
-        <a
-          href={proj.live}
-          target="_blank"
-          rel="noreferrer"
-          className="flex-1 flex items-center justify-center gap-2 bg-primary/10 hover:bg-primary/20 border border-primary/30 text-primary rounded-sm py-3 text-sm font-medium transition-colors duration-300">
-          <ExternalLink className="w-4 h-4" />
-          <span>Live site</span>
-        </a>
-      )}
-      {proj.devpost && (
-        <a
-          href={proj.devpost}
-          target="_blank"
-          rel="noreferrer"
-          className="flex-1 flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-sm py-3 text-sm font-medium transition-colors duration-300">
-          <ExternalLink className="w-4 h-4" />
-          <span>Devpost</span>
-        </a>
-      )}
+      ))}
     </div>
   );
 }
 
-function StatusBadge({ status }: { status: string }) {
-  const landed = status === "LANDED";
+function FlightMeta({ proj }: { proj: Project }) {
+  const landed = proj.status === "LANDED";
   return (
-    <div className="inline-flex self-start items-center gap-2 px-3 py-1.5 rounded-sm border border-white/10">
-      <span className={cn("w-1.5 h-1.5 rounded-full", landed ? "bg-green-400" : "bg-sky-400")} />
-      <span className={cn("font-mono text-xs uppercase tracking-[0.14em]", landed ? "text-green-400" : "text-sky-400")}>
-        {status}
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs uppercase tracking-[0.14em]">
+      <span className={cn("flex items-center gap-2", landed ? "text-green-400" : "text-sky-400")}>
+        <span className={cn("w-1.5 h-1.5 rounded-full", landed ? "bg-green-400" : "bg-sky-400")} />
+        {proj.status}
       </span>
-    </div>
-  );
-}
-
-function AwardBadge({ award }: { award: string }) {
-  return (
-    <div className="inline-flex self-start items-center gap-2 px-3 py-1.5 rounded-sm border border-primary/40 bg-primary/10 text-primary">
-      <Trophy className="w-3.5 h-3.5 shrink-0" />
-      <span className="font-mono text-xs uppercase tracking-[0.14em]">Winner · {award}</span>
+      {proj.awards?.map((a) => (
+        <span key={a} className="flex items-center gap-1.5 text-primary">
+          <Trophy className="w-3.5 h-3.5" aria-hidden="true" />
+          {a}
+        </span>
+      ))}
     </div>
   );
 }
@@ -154,17 +137,8 @@ export function DestinationsSection({ projects }: Props) {
                 />
               </h3>
 
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-5 font-mono text-xs uppercase tracking-[0.14em]">
-                <span className={cn("flex items-center gap-2", proj.status === "LANDED" ? "text-green-400" : "text-sky-400")}>
-                  <span className={cn("w-1.5 h-1.5 rounded-full", proj.status === "LANDED" ? "bg-green-400" : "bg-sky-400")} />
-                  {proj.status}
-                </span>
-                {proj.awards?.map((a) => (
-                  <span key={a} className="flex items-center gap-1.5 text-primary">
-                    <Trophy className="w-3.5 h-3.5" aria-hidden="true" />
-                    {a}
-                  </span>
-                ))}
+              <div className="mb-5">
+                <FlightMeta proj={proj} />
               </div>
 
               <p className="text-zinc-300 text-base leading-relaxed mb-6 flex-1 max-w-[65ch] text-pretty">{proj.summary}</p>
@@ -187,25 +161,7 @@ export function DestinationsSection({ projects }: Props) {
 
               <div className="pt-5 border-t border-white/10 mt-auto flex items-center justify-between gap-4 font-mono text-xs uppercase tracking-[0.14em]">
                 <span className="text-zinc-400 group-hover:text-white transition-colors">Flight details</span>
-                <div className="relative z-20 flex items-center gap-5">
-                  {[
-                    ["Repo", proj.github],
-                    ["Live", proj.live],
-                    ["Devpost", proj.devpost],
-                  ]
-                    .filter(([, href]) => href)
-                    .map(([label, href]) => (
-                      <a
-                        key={label}
-                        href={href}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="flex items-center gap-1 py-2 text-zinc-300 hover:text-primary transition-colors">
-                        {label}
-                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                      </a>
-                    ))}
-                </div>
+                <ProjectLinks proj={proj} />
               </div>
             </div>
           </motion.div>
@@ -230,8 +186,7 @@ export function DestinationsSection({ projects }: Props) {
                   {selected.title}
                 </h3>
                 <div className="flex flex-wrap gap-2">
-                  <StatusBadge status={selected.status} />
-                  {selected.awards?.map((a) => <AwardBadge key={a} award={a} />)}
+                  <FlightMeta proj={selected} />
                 </div>
               </div>
               <button
