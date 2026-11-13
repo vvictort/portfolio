@@ -66,6 +66,19 @@ export function JourneySection() {
         <motion.div
           variants={itemVars}
           className="grid gap-px bg-white/10 border border-white/10 rounded-sm overflow-hidden">
+          <div className="bg-[#050505] px-5 md:px-6 h-11 flex items-center justify-between gap-4 font-mono text-xs uppercase tracking-[0.14em]">
+            <div className="flex items-center gap-4 min-w-0">
+              <span aria-hidden="true" className="flex gap-1.5">
+                {[0, 1, 2].map((d) => <span key={d} className="w-2 h-2 rounded-full bg-white/15" />)}
+              </span>
+              <span className="text-zinc-300 truncate">Flight deck · VT2026 · Sector YVR</span>
+            </div>
+            <span className="flex items-center gap-2 text-primary shrink-0">
+              <span className="w-1.5 h-1.5 rounded-full bg-primary" />
+              Live
+            </span>
+          </div>
+
           <dl className="grid grid-cols-2 md:grid-cols-4 gap-px">
             {stats.map((s) => (
               <div key={s.label} className="bg-[#050505] px-5 py-5 md:px-6 flex flex-col gap-2">
