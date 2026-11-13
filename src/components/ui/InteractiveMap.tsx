@@ -82,13 +82,38 @@ const stops = [
   { code: nodes[3].dest, x: 860, y: 300 },
 ];
 
-// Topographic contours: [cx, cy, rx, ry, rotation, rings]
-const terrain: [number, number, number, number, number, number][] = [
-  [300, 190, 210, 130, -12, 5],
-  [760, 120, 150, 95, 18, 4],
-  [700, 400, 190, 110, -20, 4],
-  [90, 470, 140, 90, 10, 3],
+// Topographic hills: [cx, cy, rx, ry, rotation, rings, seed]
+const hills: [number, number, number, number, number, number, number][] = [
+  [250, 170, 230, 140, -12, 7, 1],
+  [720, 110, 170, 110, 18, 6, 2],
+  [720, 430, 220, 120, -20, 6, 3],
+  [80, 480, 160, 100, 10, 5, 4],
+  [470, 470, 120, 70, 5, 4, 5],
+  [960, 250, 130, 160, -30, 5, 6],
+  [470, 40, 120, 60, 0, 4, 7],
+  [40, 230, 90, 120, 15, 4, 8],
 ];
+
+// One wobbly closed contour; sine harmonics keep it organic but deterministic.
+function contour(cx: number, cy: number, rx: number, ry: number, rot: number, f: number, seed: number) {
+  const pts: string[] = [];
+  const r0 = (rot * Math.PI) / 180;
+  for (let i = 0; i < 64; i++) {
+    const t = (i / 64) * Math.PI * 2;
+    const w = 1 + 0.09 * Math.sin(3 * t + seed) + 0.05 * Math.sin(5 * t + seed * 2.3 + f * 4);
+    const x = Math.cos(t) * rx * f * w, y = Math.sin(t) * ry * f * w;
+    pts.push(`${(cx + x * Math.cos(r0) - y * Math.sin(r0)).toFixed(1)},${(cy + x * Math.sin(r0) + y * Math.cos(r0)).toFixed(1)}`);
+  }
+  return `M${pts.join("L")}Z`;
+}
+
+// Precomputed once; peaks drift slightly off-centre like real terrain.
+const terrain = hills.flatMap(([cx, cy, rx, ry, rot, rings, seed]) =>
+  Array.from({ length: rings }, (_, k) => ({
+    d: contour(cx + k * 5, cy + k * 3, rx, ry, rot, 1 - k / (rings + 0.5), seed),
+    o: 0.05 + (k / rings) * 0.05,
+  })),
+);
 
 const MONO_CHAR = 11.6; // advance of 16px JetBrains Mono at 0.12em tracking, in viewBox units
 
@@ -119,22 +144,10 @@ export function InteractiveMap() {
           </g>
 
           {/* Terrain contours */}
-          <g fill="none" stroke="rgba(255,255,255,0.07)" strokeWidth="1">
-            {terrain.map(([cx, cy, rx, ry, rot, rings]) =>
-              Array.from({ length: rings }, (_, k) => {
-                const f = 1 - k / rings;
-                return (
-                  <ellipse
-                    key={`${cx}-${k}`}
-                    cx={cx + k * 6}
-                    cy={cy + k * 4}
-                    rx={rx * f}
-                    ry={ry * f}
-                    transform={`rotate(${rot} ${cx} ${cy})`}
-                  />
-                );
-              }),
-            )}
+          <g fill="none" strokeWidth="1">
+            {terrain.map((c, i) => (
+              <path key={i} d={c.d} stroke={`rgba(255,255,255,${c.o.toFixed(3)})`} />
+            ))}
           </g>
 
           {/* Route: flown legs solid, the rest dotted */}
