@@ -111,7 +111,7 @@ export function DestinationsSection({ projects }: Props) {
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 md:gap-0 mb-4 md:mb-0">
           <h2 className="text-4xl md:text-6xl font-medium tracking-[-0.04em] leading-[1.05] text-white text-balance">
             Destinations
-            <span className="block text-white/40">What I've built.</span>
+            <span className="block mt-2 text-2xl md:text-4xl tracking-[-0.03em] text-white/40">What I've built.</span>
           </h2>
           <a
             href="https://github.com/vvictort"

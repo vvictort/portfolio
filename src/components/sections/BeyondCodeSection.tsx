@@ -24,7 +24,7 @@ export function BeyondCodeSection() {
         <span className="text-zinc-400 font-mono text-xs tracking-[0.14em] uppercase">GATE D4 / BEYOND CODE</span>
         <h2 className="text-4xl md:text-6xl font-medium tracking-[-0.04em] leading-[1.05] text-white text-balance mb-6">
             Beyond Code
-            <span className="block text-white/40">Off the clock.</span>
+            <span className="block mt-2 text-2xl md:text-4xl tracking-[-0.03em] text-white/40">Off the clock.</span>
           </h2>
         <p className="text-zinc-300 text-lg max-w-[65ch] leading-relaxed text-pretty mb-12">
           Life outside the IDE. Exploring the physical world and finding inspiration in everyday things.

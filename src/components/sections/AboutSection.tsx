@@ -1,37 +1,8 @@
 import React from "react";
 import { Plane } from "lucide-react";
 import { motion } from "framer-motion";
-import { cn } from "../../utils";
-
-// Flight phase doubles as a skill level: one yellow scale instead of a colour per phase.
-const phaseLevel: Record<string, number> = { TAXIING: 1, CLIMBING: 2, CRUISING: 3 };
 
 export function AboutSection() {
-  const skills = {
-    LANGUAGES: [
-      { name: "Java", status: "CRUISING" },
-      { name: "TypeScript", status: "CLIMBING" },
-      { name: "JavaScript", status: "CLIMBING" },
-      { name: "Python", status: "CLIMBING" },
-      { name: "R", status: "CLIMBING" },
-      { name: "HTML/CSS", status: "CRUISING" },
-    ],
-    FRAMEWORKS: [
-      { name: "React", status: "CLIMBING" },
-      { name: "Tailwind CSS", status: "CLIMBING" },
-      { name: "Node.js", status: "CLIMBING" },
-      { name: "Astro", status: "TAXIING" },
-      { name: "ThreeJS", status: "TAXIING" },
-    ],
-    "TOOLS & OTHER": [
-      { name: "Git", status: "CLIMBING" },
-      { name: "scikit-learn", status: "CLIMBING" },
-      { name: "Jupyter", status: "CLIMBING" },
-      { name: "Figma", status: "CLIMBING" },
-      { name: "VS Code", status: "CRUISING" },
-    ],
-  };
-
   const containerVars = {
     hidden: { opacity: 0 },
     show: {
@@ -59,7 +30,7 @@ export function AboutSection() {
         <span className="text-zinc-400 font-mono text-xs tracking-[0.14em] uppercase">GATE A1 / ABOUT</span>
         <h2 className="text-4xl md:text-6xl font-medium tracking-[-0.04em] leading-[1.05] text-white text-balance mb-4">
             Flight Profile
-            <span className="block text-white/40">Who's on board.</span>
+            <span className="block mt-2 text-2xl md:text-4xl tracking-[-0.03em] text-white/40">Who's on board.</span>
           </h2>
       </motion.div>
 
@@ -145,40 +116,6 @@ export function AboutSection() {
           </p>
         </motion.div>
 
-        <motion.div variants={itemVars} className="flex flex-col gap-3 pt-16 md:pt-20">
-          <h3 className="text-2xl font-medium tracking-tight text-white">In-flight equipment</h3>
-          <p className="text-sm text-zinc-400 max-w-[65ch]">
-            Taxiing: learning it. Climbing: building with it regularly. Cruising: comfortable.
-          </p>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 mt-6">
-            {Object.entries(skills).map(([category, items]) => (
-              <div key={category} className="flex flex-col gap-2">
-                <span className="text-primary font-mono text-xs tracking-widest">{category}</span>
-                <ul>
-                  {items.map((item) => (
-                    <li
-                      key={item.name}
-                      className="flex items-center justify-between gap-4 py-2.5 border-b border-white/5">
-                      <span className="text-sm text-zinc-200">{item.name}</span>
-                      <span className="flex items-center gap-3">
-                        <span className="font-mono text-xs text-zinc-400">{item.status}</span>
-                        <span aria-hidden="true" className="flex gap-0.5">
-                          {[1, 2, 3].map((n) => (
-                            <span
-                              key={n}
-                              className={cn("w-3 h-1 rounded-[1px]", n <= phaseLevel[item.status] ? "bg-primary" : "bg-white/10")}
-                            />
-                          ))}
-                        </span>
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </motion.div>
       </motion.div>
     </div>
   );

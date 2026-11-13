@@ -111,9 +111,9 @@ export function InteractiveMap() {
   const select = (i: number) => setActiveNodeIndex(Math.max(0, Math.min(nodes.length - 1, i)));
 
   return (
-    <div className="w-full flex flex-col md:flex-row gap-8 bg-[#050505] border border-white/10 rounded-sm p-4 md:p-6 relative overflow-hidden">
+    <div className="w-full flex flex-col md:flex-row relative overflow-hidden">
       {/* Map Area */}
-      <div className="flex-1 relative aspect-4/3 md:aspect-2/1 border border-white/5 bg-black/40 rounded-sm overflow-hidden">
+      <div className="flex-1 relative aspect-4/3 md:aspect-2/1 overflow-hidden">
         <svg viewBox="0 0 1000 500" className="w-full h-full absolute inset-0" role="group" aria-label="Flight path">
           {/* Graticule */}
           <g stroke="rgba(255,255,255,0.04)" strokeWidth="1">
@@ -188,7 +188,7 @@ export function InteractiveMap() {
                 <circle cx={stop.x} cy={stop.y} r={2} className={isDest ? "fill-black" : visited ? "fill-primary" : "fill-zinc-500"} />
                 <text
                   x={stop.x}
-                  y={stop.y + 30}
+                  y={stop.y + 44}
                   textAnchor="middle"
                   className={cn(
                     "hidden md:block font-mono text-[18px] font-medium tracking-wider uppercase transition-colors duration-500",
@@ -196,7 +196,7 @@ export function InteractiveMap() {
                   )}>
                   {stop.code}
                 </text>
-                <text x={stop.x} y={stop.y + 52} textAnchor="middle" className="hidden md:block font-mono text-[18px] fill-zinc-400">
+                <text x={stop.x} y={stop.y + 66} textAnchor="middle" className="hidden md:block font-mono text-[18px] fill-zinc-400">
                   {i === 0 ? "ORIGIN" : nodes[i - 1].year}
                 </text>
               </g>
@@ -219,7 +219,7 @@ export function InteractiveMap() {
       </div>
 
       {/* Details Panel (Avionics style) */}
-      <div className="w-full md:w-80 flex flex-col relative z-10">
+      <div className="w-full md:w-80 flex flex-col relative z-10 border-t md:border-t-0 md:border-l border-white/10">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeNodeIndex}
@@ -227,11 +227,11 @@ export function InteractiveMap() {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -20 }}
             transition={{ duration: 0.4 }}
-            className="flex flex-col h-full bg-black/55 border border-white/10 p-6 rounded-sm">
+            className="flex flex-col h-full p-6">
             <div className="flex justify-between items-center mb-6">
               <div className="flex flex-col">
                 <span className="text-xs font-mono text-zinc-400 tracking-widest uppercase mb-1">Nav log</span>
-                <span className="text-3xl font-mono font-medium text-primary">
+                <span className="text-4xl font-display text-primary">
                   {activeNode.year}
                 </span>
               </div>
