@@ -5,15 +5,6 @@ import { DeckBar, DeckLabel, deckCell, deckPanel } from "../ui/Deck";
 import photos from "../../data/photography.json";
 
 export function BeyondCodeSection() {
-  const containerVars = {
-    hidden: { opacity: 0 },
-    show: { opacity: 1, transition: { staggerChildren: 0.15 } },
-  };
-  const itemVars = {
-    hidden: { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-  };
-
   return (
     <div className="w-full max-w-6xl mx-auto px-5 md:px-8 py-28 flex flex-col gap-8">
       <motion.div
@@ -34,10 +25,10 @@ export function BeyondCodeSection() {
       </motion.div>
 
       <motion.div
-        variants={containerVars}
-        initial="hidden"
-        whileInView="show"
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-100px" }}
+        transition={{ duration: 0.5 }}
         className={deckPanel}>
         <DeckBar title="Layover · Off the clock · Gate D4" />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-px">
@@ -45,9 +36,8 @@ export function BeyondCodeSection() {
             { icon: Mountain, label: "Outdoors", desc: "Touching grass activities", href: "/outdoor", logs: photos.outdoor },
             { icon: UtensilsCrossed, label: "Food", desc: "Trying new spots and dishes", href: "/food", logs: photos.food },
           ].map((item) => (
-            <motion.a
+            <a
               href={item.href}
-              variants={itemVars}
               key={item.label}
               className={`${deckCell} p-6 md:p-8 flex flex-col gap-6 group hover:bg-[#0a0a0a] transition-colors`}>
               <div className="flex items-center justify-between">
@@ -64,7 +54,7 @@ export function BeyondCodeSection() {
                 </span>
               </div>
               <p className="text-zinc-400 text-base leading-relaxed">{item.desc}</p>
-            </motion.a>
+            </a>
           ))}
         </div>
       </motion.div>
