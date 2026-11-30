@@ -1,7 +1,7 @@
 import React from "react";
 import { ArrowUpRight, Plane } from "lucide-react";
 import { motion } from "framer-motion";
-import { DeckBar, deckCell, deckPanel } from "../ui/Deck";
+import { deckCell, deckPanel } from "../ui/Deck";
 
 const contacts = [
   {
@@ -31,7 +31,6 @@ export function ArrivalsSection() {
   return (
     <div className="w-full max-w-6xl mx-auto px-5 md:px-8 flex flex-col pb-12">
       <div className={deckPanel}>
-        <DeckBar shortTitle="Arrivals · Gate F6" title="Arrivals · Find me online · Gate F6" />
         <motion.div
           variants={containerVars}
           initial="hidden"

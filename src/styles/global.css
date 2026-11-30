@@ -116,6 +116,22 @@
   scrollbar-width: none;
 }
 
+.terrain-accent {
+  position: relative;
+  isolation: isolate;
+}
+
+.terrain-accent::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("/terrain.svg") right center / cover no-repeat;
+  mask-image: radial-gradient(ellipse at right center, #000 25%, transparent 100%);
+  opacity: 0.9;
+}
+
 .backface-hidden {
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;

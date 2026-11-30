@@ -10,7 +10,7 @@ const navLinks = [
   { href: "/#journey", label: "Journey", gate: "B2" },
   { href: "/#destinations", label: "Projects", gate: "C3" },
   { href: "/#beyond-code", label: "Beyond Code", gate: "D4" },
-  { href: "/#contact", label: "Contact", gate: "E5" },
+  { href: "/contact", label: "Contact", gate: "E5" },
 ];
 
 export function Navigation() {
@@ -27,6 +27,11 @@ export function Navigation() {
   };
 
   useEffect(() => {
+    if (window.location.pathname.replace(/\/$/, "") === "/contact") {
+      setActiveSection("contact");
+      return;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -194,7 +199,7 @@ export function Navigation() {
             transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
             className="pointer-events-auto hidden md:flex items-center gap-0.5 p-1 rounded-sm border border-white/10 bg-black/55 backdrop-blur-md backdrop-saturate-150">
             {navLinks.filter((l) => l.label !== "Contact").map((link) => {
-              const isActive = activeSection === link.href.split("#")[1];
+              const isActive = activeSection === (link.href === "/contact" ? "contact" : link.href.split("#")[1]);
               return (
                 <a
                   key={link.href}
@@ -219,8 +224,8 @@ export function Navigation() {
           </motion.div>
 
           <motion.a
-            href="/#contact"
-            onClick={(e) => handleNavClick(e, "/#contact")}
+            href="/contact"
+            onClick={(e) => handleNavClick(e, "/contact")}
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
@@ -273,7 +278,7 @@ export function Navigation() {
 
               <div className="flex flex-col gap-2">
                 {navLinks.map((link, i) => {
-                  const isActive = activeSection === link.href.split("#")[1];
+                  const isActive = activeSection === (link.href === "/contact" ? "contact" : link.href.split("#")[1]);
                   return (
                     <motion.a
                       initial={{ opacity: 0, x: -16 }}

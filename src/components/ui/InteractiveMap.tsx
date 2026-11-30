@@ -81,38 +81,6 @@ const stops = [
   { code: nodes[3].dest, x: 860, y: 300 },
 ];
 
-// Topographic hills: [cx, cy, rx, ry, rotation, rings, seed]
-const hills: [number, number, number, number, number, number, number][] = [
-  [250, 170, 230, 140, -12, 7, 1],
-  [720, 110, 170, 110, 18, 6, 2],
-  [720, 430, 220, 120, -20, 6, 3],
-  [80, 480, 160, 100, 10, 5, 4],
-  [470, 470, 120, 70, 5, 4, 5],
-  [960, 250, 130, 160, -30, 5, 6],
-  [470, 40, 120, 60, 0, 4, 7],
-  [40, 230, 90, 120, 15, 4, 8],
-];
-
-// One wobbly closed contour; sine harmonics keep it organic but deterministic.
-function contour(cx: number, cy: number, rx: number, ry: number, rot: number, f: number, seed: number) {
-  const pts: string[] = [];
-  const r0 = (rot * Math.PI) / 180;
-  for (let i = 0; i < 64; i++) {
-    const t = (i / 64) * Math.PI * 2;
-    const w = 1 + 0.09 * Math.sin(3 * t + seed) + 0.05 * Math.sin(5 * t + seed * 2.3 + f * 4);
-    const x = Math.cos(t) * rx * f * w, y = Math.sin(t) * ry * f * w;
-    pts.push(`${(cx + x * Math.cos(r0) - y * Math.sin(r0)).toFixed(1)},${(cy + x * Math.sin(r0) + y * Math.cos(r0)).toFixed(1)}`);
-  }
-  return `M${pts.join("L")}Z`;
-}
-
-const terrain = hills.flatMap(([cx, cy, rx, ry, rot, rings, seed]) =>
-  Array.from({ length: rings - 1 }, (_, k) => ({
-    d: contour(cx + k * 5, cy + k * 3, rx, ry, rot, 1 - k / (rings + 0.5), seed),
-    o: 0.05 + (k / rings) * 0.05,
-  })),
-);
-
 const MONO_CHAR = 11.9; // advance of 16px JetBrains Mono at 0.14em tracking, in viewBox units
 
 export function InteractiveMap() {
@@ -139,11 +107,7 @@ export function InteractiveMap() {
             {[200, 400, 600, 800].map((x) => <line key={`v${x}`} y1="0" y2="500" x1={x} x2={x} />)}
           </g>
 
-          <g fill="none" strokeWidth="1">
-            {terrain.map((c, i) => (
-              <path key={i} d={c.d} stroke={`rgba(255,255,255,${c.o.toFixed(3)})`} />
-            ))}
-          </g>
+          <image href="/terrain.svg" width="1000" height="500" opacity="0.5" aria-hidden="true" className="pointer-events-none" />
 
           {nodes.map((n, i) => {
             const a = stops[i], b = stops[i + 1];

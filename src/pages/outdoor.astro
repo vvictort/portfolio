@@ -24,7 +24,7 @@ const totalCaptures = photos.reduce((total, photo) => total + photo.images.lengt
                     <span>Back to home</span>
                 </a>
 
-                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-white/10">
+                <div class="terrain-accent flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-white/10">
                     <div class="flex flex-col gap-2 max-w-[34rem] pr-2 sm:pr-4 md:pr-0">
                         <div class="flex items-center gap-3 pr-1 sm:pr-0">
                             <span class="text-zinc-400 font-mono text-xs tracking-[0.14em] uppercase">Log D4-A / Outdoor</span>
@@ -40,7 +40,7 @@ const totalCaptures = photos.reduce((total, photo) => total + photo.images.lengt
                     </div>
 
                     <dl class="flex flex-wrap gap-x-8 gap-y-3 font-mono text-xs uppercase tracking-[0.14em] md:pb-1">
-                        <div><dt class="text-zinc-400">Sector</dt><dd class="mt-1 text-white">NORTH // WEST</dd></div>
+                        <div><dt class="text-zinc-400">Sector</dt><dd class="mt-1 text-white">TRAVEL</dd></div>
                         <div><dt class="text-zinc-400">Logs</dt><dd class="mt-1 text-white">{String(photos.length).padStart(2, "0")}</dd></div>
                         <div><dt class="text-zinc-400">Photos</dt><dd class="mt-1 text-white">{String(totalCaptures).padStart(2, "0")}</dd></div>
                     </dl>

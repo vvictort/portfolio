@@ -190,13 +190,6 @@ export const FlightBoard: React.FC = () => {
             className="px-4 py-2.5 rounded-sm text-sm font-medium text-black bg-primary hover:bg-primary/90 transition-colors">
             View projects
           </a>
-          <a
-            href="/resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-4 py-2.5 rounded-sm text-sm font-medium text-zinc-200 border border-white/15 hover:border-white/40 hover:text-white transition-colors">
-            Resume
-          </a>
         </motion.div>
       </div>
 

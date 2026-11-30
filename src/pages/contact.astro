@@ -1,0 +1,12 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import { Navigation } from '../components/layout/Navigation';
+import { ContactForm } from '../components/ui/ContactForm';
+---
+
+<MainLayout title="Contact | Victor Thai" description="Get in touch with Victor Thai about projects, collaborations, and opportunities.">
+  <Navigation client:load />
+  <main id="main" class="min-h-screen bg-airport-grid">
+    <ContactForm client:load />
+  </main>
+</MainLayout>

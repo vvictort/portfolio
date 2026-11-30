@@ -45,6 +45,7 @@ src/
 │   └── contactRateLimit.ts # Server-side limiter for contact submissions
 ├── pages/
 │   ├── api/contact.ts     # Resend-backed contact endpoint
+│   ├── contact.astro      # Contact form page
 │   ├── food.astro         # Food photography page
 │   ├── index.astro        # Main landing page
 │   └── outdoor.astro      # Outdoor photography page

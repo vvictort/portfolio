@@ -9,7 +9,7 @@
     "summary": "Turns two devices a family already owns into a baby monitor: one streams, the other watches, on any network. AI flags risky movement and sends alerts, so parents don't have to keep checking the feed.",
     "stack": {
       "Frontend": [
-        "React 19",
+        "React",
         "TypeScript",
         "Vite",
         "Tailwind CSS",
@@ -42,41 +42,45 @@
     ]
   },
   {
-    "code": "AIC",
-    "context": "TELUS Tech 2026",
+    "code": "ALT",
+    "context": "HackCamp 2026",
     "gate": "C5",
-    "title": "MediCare+",
-    "date": "2026-01-25",
+    "title": "Altamyra",
+    "date": "2026-11-08",
     "category": "Web App",
-    "summary": "Helps patients understand their own medical records. Upload a prescription or PDF and get a plain-language summary, plus questions to ask at the next appointment. Each record is visible only to its owner.",
+    "summary": "Helps BC teachers and education assistants adapt lessons to each student's individual education plan and track daily progress. AI drafts lesson changes and family summaries, with staff approval before anything is shared.",
     "stack": {
       "Frontend": [
-        "Next.js",
-        "React 19",
+        "React",
         "TypeScript",
+        "Vite",
         "Tailwind CSS",
-        "Framer Motion"
+        "React Router",
+        "Base UI"
       ],
       "Backend": [
-        "Node/Express",
-        "MongoDB",
-        "Firebase Auth",
-        "Multer"
+        "Hono",
+        "Cloudflare Workers",
+        "DeepSpace",
+        "SQLite Durable Objects"
       ],
-      "AI & Data": [
-        "Gemma 3 27B",
-        "Python",
-        "Tesseract OCR"
+      "AI": [
+        "Gemini",
+        "Maritime"
       ]
     },
     "contributions": [
-      "Built the entire Next.js frontend solo, including a reusable claymorphism component library and Framer Motion navigation.",
-      "Built a medical-records dashboard with authenticated uploads, cached in-app PDF and image previews, and file type and size checks.",
-      "Wired AI explanations end to end: extracted PDF text in the browser with pdf.js and sent it to the LLM for plain-language summaries.",
-      "Implemented Firebase email and Google sign-in with protected routes, live password criteria and readable error messages.",
-      "Added transactional email via Resend for analysis-ready and security alerts, with per-user preferences stored in Firestore."
+      "Built role-based workflows for lesson planning, evidence capture, AI-assisted scoring and progress summaries across six school and family roles.",
+      "Implemented student-data de-identification for AI requests, replacing names with anonymous codes and blocking requests when identifiers remain.",
+      "Built the Lesson Lens agent on Maritime to suggest lesson adaptations from student IEP goals, with direct Gemini and fixture fallbacks.",
+      "Required staff approval before AI-generated plans, scores and summaries could be shared with families.",
+      "Built multilingual family progress summaries and an interface supporting 36 languages."
     ],
-    "github": "https://github.com/vvictort/telustech-2026"
+    "github": "https://github.com/vvictort/hackcamp-2026",
+    "devpost": "https://devpost.com/software/lol-ba6dx1",
+    "awards": [
+      "Best Use of Maritime"
+    ]
   },
   {
     "code": "PIF",
@@ -88,14 +92,14 @@
     "summary": "A toy-donation marketplace: donors list pre-loved toys by snapping a photo, and families in need browse and claim them. It keeps toys out of landfills and makes donating take seconds.",
     "stack": {
       "Frontend": [
-        "React 19",
+        "React",
         "Vite",
         "Tailwind CSS",
         "Framer Motion",
         "React Router"
       ],
       "Backend": [
-        "Express 5",
+        "Express",
         "TypeScript",
         "Snowflake",
         "Firebase Admin"
@@ -112,7 +116,6 @@
       "Hardened forms with sanitization, phone formatting and consistent validation, and added a demo account for judges."
     ],
     "github": "https://github.com/vvictort/nwhacks-2026",
-    "live": "http://playitfwd.tech:5173/",
     "devpost": "https://devpost.com/software/toyshare",
     "awards": [
       "MLH Best .Tech Domain"

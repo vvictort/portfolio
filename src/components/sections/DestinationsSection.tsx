@@ -22,6 +22,8 @@ interface Props {
   projects: Project[];
 }
 
+const supportingTools = new Set(["Vite", "Framer Motion", "React Router", "Base UI"]);
+
 function ProjectLinks({ proj }: { proj: Project }) {
   const links = [
     ["Repo", proj.github],
@@ -139,7 +141,9 @@ export function DestinationsSection({ projects }: Props) {
               <p className="text-zinc-300 text-base leading-relaxed mb-8 flex-1 max-w-[65ch] text-pretty">{proj.summary}</p>
 
               {(() => {
-                const all = Object.values(proj.stack).flat();
+                const all = Object.values(proj.stack).flat().sort(
+                  (a, b) => Number(supportingTools.has(a)) - Number(supportingTools.has(b)),
+                );
                 return (
                   <div className="flex flex-wrap gap-2 mb-10">
                     {all.slice(0, 5).map((tag) => (

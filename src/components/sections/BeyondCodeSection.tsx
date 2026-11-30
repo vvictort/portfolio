@@ -1,7 +1,7 @@
 import React from "react";
 import { UtensilsCrossed, Mountain, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
-import { DeckBar, DeckLabel, deckCell, deckPanel } from "../ui/Deck";
+import { DeckLabel, deckCell, deckPanel } from "../ui/Deck";
 import photos from "../../data/photography.json";
 
 export function BeyondCodeSection() {
@@ -30,7 +30,6 @@ export function BeyondCodeSection() {
         viewport={{ once: true, margin: "-100px" }}
         transition={{ duration: 0.5 }}
         className={deckPanel}>
-        <DeckBar shortTitle="Layover · Gate D4" title="Layover · Off the clock · Gate D4" />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-px">
           {[
             { icon: Mountain, label: "Outdoors", desc: "Touching grass activities", href: "/outdoor", logs: photos.outdoor },
