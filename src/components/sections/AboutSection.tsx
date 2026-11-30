@@ -30,8 +30,12 @@ export function AboutSection() {
         <span className="text-zinc-400 font-mono text-xs tracking-[0.14em] uppercase">GATE A1 / ABOUT</span>
         <h2 className="text-4xl md:text-6xl font-medium tracking-[-0.04em] leading-[1.05] text-white text-balance mb-4">
             Flight Profile
-            <span className="block mt-2 text-2xl md:text-4xl tracking-[-0.03em] text-white/40">Who's on board.</span>
+            <span className="block mt-3 text-xl md:text-2xl font-normal tracking-[-0.02em] leading-snug text-zinc-400">Who's on board.</span>
           </h2>
+        <p className="text-zinc-300 text-lg leading-relaxed text-pretty">
+          I'm Victor, a third-year Computer Science student at UBC. I build full-stack web apps,
+          explore machine learning and data science, and enjoy figuring out how larger codebases fit together.
+        </p>
       </motion.div>
 
       <motion.div
@@ -93,20 +97,6 @@ export function AboutSection() {
               <span className="font-mono text-sm text-white">3A</span>
             </div>
           </div>
-        </motion.div>
-
-        <motion.div
-          variants={itemVars}
-          className="flex flex-col gap-6 mt-4 mx-auto max-w-[65ch] text-center text-zinc-300 text-lg leading-relaxed text-pretty">
-          <p>
-            I'm Victor, a third-year Computer Science student at UBC. I mostly build full-stack web apps, and lately
-            I've been getting into machine learning and data science. Right now I'm learning Three.js and thinking a
-            lot about how to structure bigger codebases.
-          </p>
-          <p>
-            Outside of school I like to travel, or pick a part of Vancouver I haven't been to and just walk around.
-            It usually ends with me looking for somewhere good to eat.
-          </p>
         </motion.div>
 
       </motion.div>

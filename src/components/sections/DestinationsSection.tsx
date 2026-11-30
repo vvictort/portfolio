@@ -31,14 +31,14 @@ function ProjectLinks({ proj }: { proj: Project }) {
     ["Devpost", proj.devpost],
   ].filter(([, href]) => href);
   return (
-    <div className="relative z-20 flex flex-wrap items-center gap-x-4 gap-y-2 sm:gap-x-5 font-mono text-xs uppercase tracking-[0.14em]">
+    <div className="relative z-20 flex flex-wrap items-center gap-x-4 gap-y-2 sm:gap-x-5 text-sm">
       {links.map(([label, href]) => (
         <a
           key={label}
           href={href}
           target="_blank"
           rel="noreferrer"
-          className="flex items-center gap-1 py-2 text-zinc-300 hover:text-primary transition-colors">
+          className="flex items-center gap-1.5 py-2 text-zinc-300 hover:text-primary focus-visible:text-primary transition-colors">
           {label}
           <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
         </a>
@@ -49,7 +49,7 @@ function ProjectLinks({ proj }: { proj: Project }) {
 
 function ProjectAwards({ proj }: { proj: Project }) {
   return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs uppercase tracking-[0.14em]">
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
       {proj.awards?.map((a) => (
         <span key={a} className="flex items-center gap-1.5 text-primary">
           <Trophy className="w-3.5 h-3.5" aria-hidden="true" />
@@ -89,14 +89,14 @@ export function DestinationsSection({ projects }: Props) {
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 md:gap-0 mb-4 md:mb-0">
           <h2 className="text-4xl md:text-6xl font-medium tracking-[-0.04em] leading-[1.05] text-white text-balance">
             Destinations
-            <span className="block mt-2 text-2xl md:text-4xl tracking-[-0.03em] text-white/40">What I've built.</span>
+            <span className="block mt-3 text-xl md:text-2xl font-normal tracking-[-0.02em] leading-snug text-zinc-400">What I've built.</span>
           </h2>
           <a
             href="https://github.com/vvictort"
             target="_blank"
             rel="noreferrer"
-            className="flex items-center gap-1 py-2 font-mono text-xs uppercase tracking-[0.14em] text-zinc-300 hover:text-primary transition-colors mt-2 md:mt-0">
-            All flights on GitHub <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+            className="flex items-center gap-1.5 py-2 text-sm text-zinc-300 hover:text-primary focus-visible:text-primary transition-colors mt-2 md:mt-0">
+            More on GitHub <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
           </a>
         </div>
       </motion.div>
@@ -111,7 +111,7 @@ export function DestinationsSection({ projects }: Props) {
           <motion.div
             variants={itemVars}
             key={i}
-            className="group relative cursor-pointer bg-[#050505] border border-white/10 rounded-sm hover:border-primary/30 transition-colors duration-300 flex flex-col overflow-hidden h-full transform-gpu backface-hidden">
+            className="group relative cursor-pointer bg-[#050505] border border-white/10 rounded-sm hover:border-primary/30 focus-within:border-primary/30 transition-colors duration-300 flex flex-col overflow-hidden h-full transform-gpu backface-hidden">
             <div className="p-7 md:p-10 relative z-10 flex flex-col flex-1">
               <div className="flex items-center justify-between gap-4 mb-8 font-mono text-xs uppercase tracking-[0.14em]">
                 <span className="text-primary shrink-0 whitespace-nowrap">
@@ -127,7 +127,7 @@ export function DestinationsSection({ projects }: Props) {
                 <button
                   type="button"
                   onClick={() => setSelected(proj)}
-                  className="text-left group-hover:text-primary transition-colors duration-300 after:absolute after:inset-0 after:z-10 focus-visible:outline-none after:rounded-sm focus-visible:after:ring-2 focus-visible:after:ring-primary/60">
+                  className="text-left group-hover:text-primary group-focus-within:text-primary transition-colors duration-300 after:absolute after:inset-0 after:z-10 focus-visible:outline-none after:rounded-sm focus-visible:after:ring-2 focus-visible:after:ring-primary/60">
                   {proj.title}
                 </button>
               </h3>
@@ -158,10 +158,10 @@ export function DestinationsSection({ projects }: Props) {
                 );
               })()}
 
-              <div className="pt-6 border-t border-white/10 mt-auto flex flex-wrap items-center justify-between gap-4 font-mono text-xs uppercase tracking-[0.14em]">
-                <span className="flex items-center gap-1.5 text-zinc-200 group-hover:text-primary transition-colors">
-                  Flight details
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
+              <div className="pt-6 border-t border-white/10 mt-auto flex flex-wrap items-center justify-between gap-4 text-sm">
+                <span className="flex items-center gap-1.5 text-zinc-200 group-hover:text-primary group-focus-within:text-primary transition-colors">
+                  Project details
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-focus-within:translate-x-0.5 transition-transform" aria-hidden="true" />
                 </span>
                 <ProjectLinks proj={proj} />
               </div>

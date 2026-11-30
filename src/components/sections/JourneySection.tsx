@@ -58,7 +58,7 @@ export function JourneySection() {
           <span className="text-zinc-400 font-mono text-xs tracking-[0.14em] uppercase">GATE B2 / JOURNEY</span>
           <h2 className="text-4xl md:text-6xl font-medium tracking-[-0.04em] leading-[1.05] text-white text-balance">
             Flight Deck
-            <span className="block mt-2 text-2xl md:text-4xl tracking-[-0.03em] text-white/40">How I got here.</span>
+            <span className="block mt-3 text-xl md:text-2xl font-normal tracking-[-0.02em] leading-snug text-zinc-400">How I got here.</span>
           </h2>
         </div>
 
@@ -82,7 +82,7 @@ export function JourneySection() {
 
           <div className="bg-[#050505] flex flex-col">
             <div className="px-5 md:px-6 py-3 border-b border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-1 md:gap-4">
-              <span className="font-mono text-xs uppercase tracking-[0.14em] text-zinc-400">In-flight equipment</span>
+              <span className="font-mono text-xs uppercase tracking-[0.14em] text-zinc-400">Skills</span>
             </div>
             <div className="grid grid-cols-1 lg:grid-cols-3">
               {Object.entries(skills).map(([category, items], i) => (

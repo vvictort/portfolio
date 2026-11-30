@@ -132,6 +132,10 @@
   opacity: 0.9;
 }
 
+#contact .terrain-accent::before {
+  opacity: 0.65;
+}
+
 .backface-hidden {
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;

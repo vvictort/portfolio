@@ -45,7 +45,7 @@ function PhotoCard({ photo, type, itemVars }: PhotoCardProps) {
   return (
     <motion.div
       variants={itemVars}
-      className="group relative bg-[#050505] border border-white/10 rounded-sm overflow-hidden hover:border-primary/30 transition-all duration-500 flex flex-col transform-gpu backface-hidden">
+      className="group relative bg-[#050505] border border-white/10 rounded-sm overflow-hidden hover:border-primary/30 focus-within:border-primary/30 transition-all duration-500 flex flex-col transform-gpu backface-hidden">
 
       <div className="relative aspect-4/5 overflow-hidden">
         {hasPlaceholder ? (
