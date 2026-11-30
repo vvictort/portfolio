@@ -54,6 +54,14 @@ export function AboutSection() {
           </div>
 
           <div className="flex flex-col md:flex-row items-center justify-between mb-8 relative z-10 gap-8 md:gap-0">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-3 bottom-3 flex h-14 flex-col items-end justify-between text-white/20 md:-right-5 md:bottom-auto md:top-1/2 md:-translate-y-1/2">
+              {[true, false, false, true, false, false, true].map((major, i) => (
+                <span key={i} className={major ? "w-2.5 border-t border-current" : "w-1 border-t border-current"} />
+              ))}
+            </div>
+
             <div className="flex flex-col text-center md:text-left">
               <span className="text-5xl md:text-7xl font-display tracking-wider text-white">
                 YVR
