@@ -19,7 +19,7 @@ export function AboutSection() {
   };
 
   return (
-    <div className="w-full max-w-6xl mx-auto px-5 md:px-8 py-28 flex flex-col gap-8">
+    <div className="w-full max-w-6xl mx-auto px-5 md:px-8 flex flex-col gap-8 md:gap-12">
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -47,6 +47,12 @@ export function AboutSection() {
         <motion.div
           variants={itemVars}
           className="w-full bg-[#050505] border border-white/10 rounded-sm flex flex-col p-5 md:p-8 relative overflow-hidden">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-1.5 text-zinc-400/70">
+            <span className="absolute left-0 top-0 size-2.5 border-l border-t border-current" />
+            <span className="absolute right-0 top-0 size-2.5 border-r border-t border-current" />
+            <span className="absolute bottom-0 left-0 size-2.5 border-b border-l border-current" />
+            <span className="absolute bottom-0 right-0 size-2.5 border-b border-r border-current" />
+          </div>
           <div className="flex flex-col md:flex-row items-center justify-between mb-8 relative z-10 gap-8 md:gap-0">
             <div className="flex flex-col text-center md:text-left">
               <span className="text-5xl md:text-7xl font-display tracking-wider text-white">
@@ -71,11 +77,9 @@ export function AboutSection() {
             <div className="flex flex-col items-center justify-center md:pl-8 relative">
               <span className="text-zinc-400 font-mono text-xs uppercase mb-2 tracking-[0.14em]">Gate</span>
               <span className="text-primary text-5xl md:text-6xl font-display">A1</span>
-              <div className="flex items-center gap-2 mt-3">
-                <span className="text-green-400 font-mono text-xs uppercase tracking-[0.14em]">
-                  Boarding
-                </span>
-              </div>
+              <span className="mt-3 inline-flex items-center border border-white/15 bg-white/[0.03] px-2 py-1 font-mono text-xs uppercase tracking-[0.14em] text-green-400">
+                Boarding
+              </span>
             </div>
           </div>
 

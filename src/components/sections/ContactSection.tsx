@@ -2,7 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 
 export function ContactSection() {
   return (
-    <div data-scroll-anchor className="terrain-accent w-full max-w-6xl mx-auto px-5 md:px-8 py-28 flex flex-col items-start gap-6">
+    <div data-scroll-anchor className="terrain-accent w-full max-w-6xl mx-auto px-5 md:px-8 flex flex-col items-start gap-6">
       <span className="text-zinc-400 font-mono text-xs tracking-[0.14em] uppercase">GATE E5 / CONTACT</span>
       <h2 className="text-4xl md:text-6xl font-medium tracking-[-0.04em] leading-[1.05] text-white text-balance">
         Get in touch

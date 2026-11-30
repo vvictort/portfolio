@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowRight, ArrowUpRight, Trophy, X } from "lucide-react";
+import { ArrowUpRight, Trophy, X } from "lucide-react";
 import { motion } from "framer-motion";
 
 export interface Project {
@@ -77,7 +77,7 @@ export function DestinationsSection({ projects }: Props) {
   };
 
   return (
-    <div className="w-full max-w-6xl mx-auto px-5 md:px-8 py-28 flex flex-col gap-8">
+    <div className="w-full max-w-6xl mx-auto px-5 md:px-8 flex flex-col gap-8 md:gap-12">
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -106,7 +106,7 @@ export function DestinationsSection({ projects }: Props) {
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, margin: "-100px" }}
-        className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+        className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {projects.map((proj, i) => (
           <motion.div
             variants={itemVars}
@@ -159,9 +159,8 @@ export function DestinationsSection({ projects }: Props) {
               })()}
 
               <div className="pt-6 border-t border-white/10 mt-auto flex flex-wrap items-center justify-between gap-4 text-sm">
-                <span className="flex items-center gap-1.5 text-zinc-200 group-hover:text-primary group-focus-within:text-primary transition-colors">
+                <span className="text-zinc-200 group-hover:text-primary group-focus-within:text-primary transition-colors">
                   Project details
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-focus-within:translate-x-0.5 transition-transform" aria-hidden="true" />
                 </span>
                 <ProjectLinks proj={proj} />
               </div>
