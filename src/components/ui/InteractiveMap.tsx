@@ -101,13 +101,21 @@ export function InteractiveMap() {
   return (
     <div className="w-full flex flex-col lg:flex-row relative overflow-hidden">
       <div className="flex-1 relative aspect-4/3 md:aspect-2/1 overflow-hidden">
-        <svg viewBox="0 0 1000 500" className="w-full h-full absolute inset-0" role="group" aria-label="Journey map">
+        <img
+          src="/terrain.svg"
+          alt=""
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-50"
+        />
+        <svg
+          viewBox="0 0 1000 500"
+          preserveAspectRatio="xMidYMid meet"
+          className="w-full h-full absolute inset-0"
+          role="group"
+          aria-label="Journey map">
           <g stroke="rgba(255,255,255,0.035)" strokeWidth="1">
             {[100, 200, 300, 400].map((y) => <line key={`h${y}`} x1="0" x2="1000" y1={y} y2={y} />)}
             {[200, 400, 600, 800].map((x) => <line key={`v${x}`} y1="0" y2="500" x1={x} x2={x} />)}
           </g>
-
-          <image href="/terrain.svg" width="1000" height="500" opacity="0.5" aria-hidden="true" className="pointer-events-none" />
 
           {nodes.map((n, i) => {
             const a = stops[i], b = stops[i + 1];
