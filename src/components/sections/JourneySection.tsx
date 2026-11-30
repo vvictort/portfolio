@@ -2,8 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { InteractiveMap } from "../ui/InteractiveMap";
 import { cn } from "../../utils";
-import { DeckBar, deckPanel } from "../ui/Deck";
-import projects from "../../data/projects.json";
+import { deckCell, deckPanel } from "../ui/Deck";
 
 const phaseLevel: Record<string, number> = { TAXIING: 1, CLIMBING: 2, CRUISING: 3 };
 
@@ -32,14 +31,6 @@ const skills = {
   ],
 };
 
-const pad = (n: number) => String(n).padStart(2, "0");
-const stats = [
-  { label: "Projects", value: pad(projects.length) },
-  { label: "Prizes won", value: pad(projects.reduce((n, p) => n + (p.awards?.length ?? 0), 0)) },
-  { label: "Tools on board", value: pad(Object.values(skills).flat().length) },
-  { label: "Home base", value: "YVR" },
-];
-
 export function JourneySection() {
   const itemVars = {
     hidden: { opacity: 0, y: 20 },
@@ -65,16 +56,13 @@ export function JourneySection() {
         <motion.div
           variants={itemVars}
           className={deckPanel}>
-          <DeckBar shortTitle="Flight deck" title="Flight deck · VT2026 · Sector YVR" status="Live" tone="green" />
-
-          <dl className="grid grid-cols-2 md:grid-cols-4 gap-px">
-            {stats.map((s) => (
-              <div key={s.label} className="bg-[#050505] px-5 py-5 md:px-6 flex flex-col gap-2">
-                <dt className="font-mono text-xs uppercase tracking-[0.14em] text-zinc-400">{s.label}</dt>
-                <dd className="font-display text-4xl md:text-5xl text-white">{s.value}</dd>
-              </div>
-            ))}
-          </dl>
+          <div className={`${deckCell} px-5 md:px-6 h-11 flex items-center gap-4`}>
+            <span aria-hidden="true" className="flex gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-white/15" />
+              <span className="w-2 h-2 rounded-full bg-white/15" />
+              <span className="w-2 h-2 rounded-full bg-white/15" />
+            </span>
+          </div>
 
           <div className="bg-[#050505]">
             <InteractiveMap />
