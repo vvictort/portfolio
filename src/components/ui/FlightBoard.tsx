@@ -1,7 +1,6 @@
 import React, { useEffect, useState, useRef } from "react";
 import { motion } from "framer-motion";
 
-// ── Data ───────────────────────────────────────────
 interface Flight {
   time: string;
   flight: string;
@@ -141,7 +140,6 @@ export const FlightBoard: React.FC = () => {
 
   const welcomeRows = isMobile ? WELCOME_MOBILE : WELCOME;
 
-  // Alternate between the departures and the welcome message.
   useEffect(() => {
     let showingWelcome = false;
     let resetTimeout: ReturnType<typeof setTimeout>;
@@ -202,11 +200,9 @@ export const FlightBoard: React.FC = () => {
         </motion.div>
       </div>
 
-      {/* Scrollable container for mobile */}
       <p className="sr-only">Welcome to my portfolio. Thanks for stopping by, view my work below.</p>
       <div aria-hidden="true" className="w-full overflow-x-auto pb-4 md:pb-0 scrollbar-hide">
         <div className="fb-grid min-w-max">
-          {/* Column labels as first row */}
           <span className="fb-label">Time</span>
           <span className="fb-label fb-wide">Flight</span>
           <span className="fb-label">IATA</span>
@@ -214,7 +210,6 @@ export const FlightBoard: React.FC = () => {
           <span className="fb-label fb-wide">Gate</span>
           <span className="fb-label fb-wide">Remarks</span>
 
-          {/* Data rows: each FlapField is a grid cell */}
           {data.map((f, i) => (
             <React.Fragment key={i}>
               <FlapField value={f.time} width={5} scramble={flip} delay={i * ROW_STAGGER_DELAY_MS} />

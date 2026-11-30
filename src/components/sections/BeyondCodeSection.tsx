@@ -44,6 +44,7 @@ export function BeyondCodeSection() {
                 <DeckLabel className="text-zinc-200">{item.label}</DeckLabel>
                 <item.icon className="w-5 h-5 text-zinc-500 group-hover:text-primary transition-colors" />
               </div>
+              <p className="text-zinc-400 text-base leading-relaxed">{item.desc}</p>
               <div className="flex items-end justify-between gap-4">
                 <div className="flex flex-col gap-1">
                   <span className="font-display text-5xl text-white">{String(item.logs.length).padStart(2, "0")}</span>
@@ -53,7 +54,6 @@ export function BeyondCodeSection() {
                   Open log <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                 </span>
               </div>
-              <p className="text-zinc-400 text-base leading-relaxed">{item.desc}</p>
             </a>
           ))}
         </div>

@@ -5,7 +5,6 @@ import { cn } from "../../utils";
 import { DeckBar, deckPanel } from "../ui/Deck";
 import projects from "../../data/projects.json";
 
-// Flight phase doubles as a skill level: one yellow scale instead of a colour per phase.
 const phaseLevel: Record<string, number> = { TAXIING: 1, CLIMBING: 2, CRUISING: 3 };
 
 const skills = {
@@ -63,7 +62,6 @@ export function JourneySection() {
           </h2>
         </div>
 
-        {/* One instrument panel; gap-px over a hairline background draws the dividers. */}
         <motion.div
           variants={itemVars}
           className={deckPanel}>
@@ -85,17 +83,14 @@ export function JourneySection() {
           <div className="bg-[#050505] flex flex-col">
             <div className="px-5 md:px-6 py-3 border-b border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-1 md:gap-4">
               <span className="font-mono text-xs uppercase tracking-[0.14em] text-zinc-400">In-flight equipment</span>
-              <span className="font-mono text-xs text-zinc-500">
-                Taxiing: learning · Climbing: build with it often · Cruising: comfortable
-              </span>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3">
+            <div className="grid grid-cols-1 lg:grid-cols-3">
               {Object.entries(skills).map(([category, items], i) => (
                 <div
                   key={category}
                   className={cn(
                     "px-5 pb-5 pt-5 md:px-6 flex flex-col gap-1",
-                    i > 0 && "border-t md:border-t-0 md:border-l border-white/10",
+                    i > 0 && "border-t lg:border-t-0 lg:border-l border-white/10",
                   )}>
                   <span className="text-zinc-300 font-mono text-xs tracking-[0.14em]">{category}</span>
                   <ul>
@@ -105,7 +100,7 @@ export function JourneySection() {
                         className="flex items-center justify-between gap-4 py-2 border-b border-white/5 last:border-b-0">
                         <span className="text-sm text-zinc-200">{item.name}</span>
                         <span className="flex items-center gap-3">
-                          <span className="font-mono text-xs text-zinc-500">{item.status}</span>
+                          <span className="font-mono text-xs text-zinc-400">{item.status}</span>
                           <span aria-hidden="true" className="flex gap-0.5">
                             {[1, 2, 3].map((n) => (
                               <span

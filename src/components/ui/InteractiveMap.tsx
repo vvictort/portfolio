@@ -73,7 +73,6 @@ const nodes: Node[] = [
   },
 ];
 
-// Waypoints: the origin plus each leg's destination, placed on the terrain.
 const stops = [
   { code: nodes[0].origin, x: 110, y: 410 },
   { code: nodes[0].dest, x: 300, y: 260 },
@@ -107,7 +106,6 @@ function contour(cx: number, cy: number, rx: number, ry: number, rot: number, f:
   return `M${pts.join("L")}Z`;
 }
 
-// Precomputed once; peaks drift slightly off-centre like real terrain.
 const terrain = hills.flatMap(([cx, cy, rx, ry, rot, rings, seed]) =>
   Array.from({ length: rings - 1 }, (_, k) => ({
     d: contour(cx + k * 5, cy + k * 3, rx, ry, rot, 1 - k / (rings + 0.5), seed),
@@ -133,24 +131,20 @@ export function InteractiveMap() {
   const select = (i: number) => setActiveNodeIndex(Math.max(0, Math.min(nodes.length - 1, i)));
 
   return (
-    <div className="w-full flex flex-col md:flex-row relative overflow-hidden">
-      {/* Map Area */}
+    <div className="w-full flex flex-col lg:flex-row relative overflow-hidden">
       <div className="flex-1 relative aspect-4/3 md:aspect-2/1 overflow-hidden">
         <svg viewBox="0 0 1000 500" className="w-full h-full absolute inset-0" role="group" aria-label="Journey map">
-          {/* Grid */}
           <g stroke="rgba(255,255,255,0.035)" strokeWidth="1">
             {[100, 200, 300, 400].map((y) => <line key={`h${y}`} x1="0" x2="1000" y1={y} y2={y} />)}
             {[200, 400, 600, 800].map((x) => <line key={`v${x}`} y1="0" y2="500" x1={x} x2={x} />)}
           </g>
 
-          {/* Terrain contours */}
           <g fill="none" strokeWidth="1">
             {terrain.map((c, i) => (
               <path key={i} d={c.d} stroke={`rgba(255,255,255,${c.o.toFixed(3)})`} />
             ))}
           </g>
 
-          {/* Route: flown legs solid, the rest dotted */}
           {nodes.map((n, i) => {
             const a = stops[i], b = stops[i + 1];
             const flown = i <= activeNodeIndex;
@@ -172,7 +166,6 @@ export function InteractiveMap() {
             );
           })}
 
-          {/* Waypoints */}
           {stops.map((stop, i) => {
             const leg = Math.max(0, i - 1); // a waypoint selects the leg that ends there
             const isDest = i === activeNodeIndex + 1;
@@ -213,7 +206,6 @@ export function InteractiveMap() {
                     isDest ? "fill-primary" : visited ? "fill-zinc-200" : "fill-zinc-500 group-hover/node:fill-zinc-300",
                   )}
                 />
-                {/* Track tag */}
                 <g className="hidden md:block">
                   <rect
                     x={tagX}
@@ -258,7 +250,6 @@ export function InteractiveMap() {
             );
           })}
 
-          {/* Radar lock: brackets glide to the selected waypoint */}
           <motion.g
             className="pointer-events-none"
             aria-hidden="true"
@@ -281,8 +272,7 @@ export function InteractiveMap() {
         </svg>
       </div>
 
-      {/* Details Panel (Avionics style) */}
-      <div className="w-full md:w-80 flex flex-col relative z-10 border-t md:border-t-0 md:border-l border-white/10">
+      <div className="w-full lg:w-80 flex flex-col relative z-10 border-t lg:border-t-0 lg:border-l border-white/10">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeNodeIndex}

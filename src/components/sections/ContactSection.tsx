@@ -211,7 +211,7 @@ export function ContactSection() {
     ? buildMailtoHref(fallbackEmail, formState)
     : "";
   const fieldSlotClassName = "relative mb-3";
-  const fieldErrorClassName = "absolute top-full mt-1.5 left-1 text-sm leading-5 text-red-400";
+  const fieldErrorClassName = "mt-1.5 text-sm leading-5 text-red-400";
 
   return (
     <div className="w-full max-w-6xl mx-auto px-5 md:px-8 py-28 flex flex-col gap-12">
@@ -266,6 +266,8 @@ export function ContactSection() {
                     type="text"
                     name="name"
                     id="contact-name"
+                    required
+                    autoComplete="name"
                     aria-describedby={fieldErrors.name ? "name-error" : undefined}
                     placeholder="Ada Lovelace"
                     aria-invalid={Boolean(fieldErrors.name)}
@@ -291,6 +293,8 @@ export function ContactSection() {
                     type="email"
                     name="email"
                     id="contact-email"
+                    required
+                    autoComplete="email"
                     aria-describedby={fieldErrors.email ? "email-error" : undefined}
                     placeholder="you@example.com"
                     aria-invalid={Boolean(fieldErrors.email)}
@@ -334,6 +338,7 @@ export function ContactSection() {
                 <textarea
                   name="message"
                     id="contact-message"
+                    required
                     aria-describedby={fieldErrors.message ? "message-error" : undefined}
                   placeholder="What's on your mind?"
                   rows={5}
@@ -368,7 +373,7 @@ export function ContactSection() {
               <p
                 className={`text-sm leading-relaxed ${submitStatus === "error"
                     ? fallbackEmail
-                      ? "text-primary/90"
+                      ? "text-zinc-300"
                       : "text-red-400"
                     : "text-green-400"
                   }`}

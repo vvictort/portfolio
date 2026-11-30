@@ -19,6 +19,12 @@ export function Navigation() {
   const lockedScrollYRef = useRef(0);
   const pendingSectionIdRef = useRef<string | null>(null);
   const menuRef = useRef<HTMLDivElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  const closeMenu = () => {
+    setIsMobileMenuOpen(false);
+    menuButtonRef.current?.focus();
+  };
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -67,7 +73,7 @@ export function Navigation() {
     if (!isMobileMenuOpen) return;
     menuRef.current?.querySelector<HTMLElement>("a, button")?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") return setIsMobileMenuOpen(false);
+      if (e.key === "Escape") return closeMenu();
       if (e.key !== "Tab" || !menuRef.current) return;
       // Keep Tab focus inside the open menu.
       const items = menuRef.current.querySelectorAll<HTMLElement>("a, button");
@@ -97,6 +103,11 @@ export function Navigation() {
     const previousBodyLeft = body.style.left;
     const previousBodyRight = body.style.right;
     const previousBodyWidth = body.style.width;
+    const desktopQuery = window.matchMedia("(min-width: 768px)");
+    const closeOnDesktop = () => {
+      if (desktopQuery.matches) setIsMobileMenuOpen(false);
+    };
+    desktopQuery.addEventListener("change", closeOnDesktop);
 
     lockedScrollYRef.current = window.scrollY;
     root.style.overflow = "hidden";
@@ -108,6 +119,7 @@ export function Navigation() {
     body.style.width = "100%";
 
     return () => {
+      desktopQuery.removeEventListener("change", closeOnDesktop);
       root.style.overflow = previousRootOverflow;
       body.style.overflow = previousBodyOverflow;
       body.style.position = previousBodyPosition;
@@ -136,7 +148,6 @@ export function Navigation() {
       window.location.pathname === "" ||
       window.location.pathname.endsWith("/index.html");
 
-    // If it's a hash link and we're on the home page
     if (isHome && href.startsWith("/#")) {
       const id = href.split("#")[1];
       const element = document.getElementById(id);
@@ -151,7 +162,6 @@ export function Navigation() {
         scrollSectionIntoView(id);
       }
     } else {
-      // For any other link (or we're on a subpage), allow default behavior
       setIsMobileMenuOpen(false);
     }
   };
@@ -161,9 +171,7 @@ export function Navigation() {
       <nav
         data-site-nav
         className="fixed top-0 left-0 right-0 z-50 pt-3 md:pt-4 pointer-events-none">
-        {/* Three floating islands (logo / tabs / CTA), aligned to the content column */}
         <div className="max-w-6xl mx-auto px-5 md:px-8 flex items-center justify-between gap-4">
-          {/* Logo */}
           <motion.a
             href="/"
             aria-label="Victor Thai, back to top"
@@ -180,7 +188,6 @@ export function Navigation() {
             <span className="font-mono text-sm tracking-[0.14em] text-white">VT</span>
           </motion.a>
 
-          {/* Segmented tabs: the active section is a filled tab */}
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -211,7 +218,6 @@ export function Navigation() {
             })}
           </motion.div>
 
-          {/* CTA */}
           <motion.a
             href="/#contact"
             onClick={(e) => handleNavClick(e, "/#contact")}
@@ -225,8 +231,8 @@ export function Navigation() {
             <span className="text-sm font-medium text-white">Get in touch</span>
           </motion.a>
 
-          {/* Mobile menu trigger */}
           <button
+            ref={menuButtonRef}
             type="button"
             aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={isMobileMenuOpen}
@@ -237,7 +243,6 @@ export function Navigation() {
         </div>
       </nav>
 
-      {/* Mobile Menu Overlay (Immersive "Boarding Pass" style) */}
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
@@ -266,7 +271,6 @@ export function Navigation() {
                 <div className="hidden sm:block w-12 h-px bg-primary/30" />
               </motion.div>
 
-              {/* Main Nav */}
               <div className="flex flex-col gap-2">
                 {navLinks.map((link, i) => {
                   const isActive = activeSection === link.href.split("#")[1];
@@ -303,11 +307,10 @@ export function Navigation() {
               </div>
             </div>
 
-            {/* Close Button UI Redesign (Pill) */}
             <button
               type="button"
               aria-label="Close menu"
-              onClick={() => setIsMobileMenuOpen(false)}
+              onClick={closeMenu}
               className="absolute top-3 md:top-4 right-5 w-12 h-12 flex items-center justify-center rounded-sm bg-white/5 border border-white/10 text-white active:scale-90 transition-transform">
               <X className="w-6 h-6" />
             </button>

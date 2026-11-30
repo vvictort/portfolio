@@ -65,6 +65,12 @@ That means most edits to projects or galleries can be done without touching comp
 
 ## Local Development
 
+Use Node.js 24 to match the Vercel runtime:
+
+```bash
+nvm use
+```
+
 Install dependencies:
 
 ```bash

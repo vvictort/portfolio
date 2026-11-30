@@ -1,13 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowRight, ArrowUpRight, Plus, Trophy, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Trophy, X } from "lucide-react";
 import { motion } from "framer-motion";
-import { cn } from "../../utils";
 
 export interface Project {
   code: string;
   context: string;
   gate: string;
-  status: string;
   title: string;
   date: string;
   category: string;
@@ -31,7 +29,7 @@ function ProjectLinks({ proj }: { proj: Project }) {
     ["Devpost", proj.devpost],
   ].filter(([, href]) => href);
   return (
-    <div className="relative z-20 flex items-center gap-5 font-mono text-xs uppercase tracking-[0.14em]">
+    <div className="relative z-20 flex flex-wrap items-center gap-x-4 gap-y-2 sm:gap-x-5 font-mono text-xs uppercase tracking-[0.14em]">
       {links.map(([label, href]) => (
         <a
           key={label}
@@ -47,14 +45,9 @@ function ProjectLinks({ proj }: { proj: Project }) {
   );
 }
 
-function FlightMeta({ proj }: { proj: Project }) {
-  const landed = proj.status === "LANDED";
+function ProjectAwards({ proj }: { proj: Project }) {
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs uppercase tracking-[0.14em]">
-      <span className={cn("flex items-center gap-2", landed ? "text-green-400" : "text-sky-400")}>
-        <span className={cn("w-1.5 h-1.5 rounded-full", landed ? "bg-green-400" : "bg-sky-400")} />
-        {proj.status}
-      </span>
       {proj.awards?.map((a) => (
         <span key={a} className="flex items-center gap-1.5 text-primary">
           <Trophy className="w-3.5 h-3.5" aria-hidden="true" />
@@ -135,15 +128,13 @@ export function DestinationsSection({ projects }: Props) {
                   className="text-left group-hover:text-primary transition-colors duration-300 after:absolute after:inset-0 after:z-10 focus-visible:outline-none after:rounded-sm focus-visible:after:ring-2 focus-visible:after:ring-primary/60">
                   {proj.title}
                 </button>
-                <Plus
-                  aria-hidden="true"
-                  className="w-5 h-5 mt-1.5 shrink-0 text-zinc-500 group-hover:text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300"
-                />
               </h3>
 
-              <div className="mb-8">
-                <FlightMeta proj={proj} />
-              </div>
+              {!!proj.awards?.length && (
+                <div className="mb-8">
+                  <ProjectAwards proj={proj} />
+                </div>
+              )}
 
               <p className="text-zinc-300 text-base leading-relaxed mb-8 flex-1 max-w-[65ch] text-pretty">{proj.summary}</p>
 
@@ -163,7 +154,7 @@ export function DestinationsSection({ projects }: Props) {
                 );
               })()}
 
-              <div className="pt-6 border-t border-white/10 mt-auto flex items-center justify-between gap-4 font-mono text-xs uppercase tracking-[0.14em]">
+              <div className="pt-6 border-t border-white/10 mt-auto flex flex-wrap items-center justify-between gap-4 font-mono text-xs uppercase tracking-[0.14em]">
                 <span className="flex items-center gap-1.5 text-zinc-200 group-hover:text-primary transition-colors">
                   Flight details
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
@@ -192,9 +183,7 @@ export function DestinationsSection({ projects }: Props) {
                 <h3 id="project-dialog-title" className="text-3xl font-medium tracking-tight text-balance">
                   {selected.title}
                 </h3>
-                <div className="flex flex-wrap gap-2">
-                  <FlightMeta proj={selected} />
-                </div>
+                {!!selected.awards?.length && <ProjectAwards proj={selected} />}
               </div>
               <button
                 type="button"
@@ -212,7 +201,6 @@ export function DestinationsSection({ projects }: Props) {
               <ul className="flex flex-col gap-3">
                 {selected.contributions.map((c) => (
                   <li key={c} className="flex gap-3 text-zinc-300 text-sm leading-relaxed">
-                    <span className="mt-2 w-1 h-1 shrink-0 rounded-full bg-white/40" />
                     {c}
                   </li>
                 ))}

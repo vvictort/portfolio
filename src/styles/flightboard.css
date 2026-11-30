@@ -1,5 +1,3 @@
-/* ── Flight Board ─────────────────────────────────── */
-
 .fb {
   width: 100%;
   max-width: 1024px;
@@ -14,7 +12,6 @@
   }
 }
 
-/* ── Header ──────────────────────────────────────── */
 .fb-header {
   margin-bottom: 2.5rem;
   text-align: center;
@@ -48,7 +45,6 @@
   text-wrap: balance;
 }
 
-/* ── Unified grid: labels + data ─────────────────── */
 .fb-grid {
   display: grid;
   grid-template-columns: auto auto auto auto auto auto;
@@ -58,7 +54,6 @@
   align-items: center;
 }
 
-/* Column labels (first row of the grid) */
 .fb-label {
   color: #a1a1aa;
   font-size: 0.75rem;
@@ -67,13 +62,11 @@
   padding-bottom: 4px;
 }
 
-/* ── Flap field: tight group of tiles ────────────── */
 .flap-field {
   display: inline-flex;
   gap: 1px;
 }
 
-/* ── Character tile ──────────────────────────────── */
 .flap-cell {
   display: inline-flex;
   align-items: center;
@@ -89,7 +82,6 @@
     inset 0 -1px 0 rgba(0, 0, 0, 0.25);
 }
 
-/* Split line */
 .flap-cell::after {
   content: "";
   position: absolute;
@@ -102,7 +94,6 @@
   pointer-events: none;
 }
 
-/* Bottom half darkening */
 .flap-cell::before {
   content: "";
   position: absolute;
@@ -115,7 +106,6 @@
   pointer-events: none;
 }
 
-/* ── Desktop sizing ──────────────────────────────── */
 @media (min-width: 768px) {
   .flap-cell {
     width: 1.35em;
@@ -132,7 +122,6 @@
   }
 }
 
-/* ── Mobile: smaller cells ───────────────────────── */
 @media (max-width: 767px) {
   .fb {
     padding: 1rem 0;
