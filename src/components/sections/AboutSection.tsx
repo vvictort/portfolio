@@ -47,6 +47,12 @@ export function AboutSection() {
         <motion.div
           variants={itemVars}
           className="w-full bg-[#050505] border border-white/10 rounded-sm flex flex-col p-5 md:p-8 relative overflow-hidden">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 w-2/3 max-w-sm opacity-40 sm:w-1/2">
+            <div className="terrain-accent h-full" />
+          </div>
+
           <div className="flex flex-col md:flex-row items-center justify-between mb-8 relative z-10 gap-8 md:gap-0">
             <div className="flex flex-col text-center md:text-left">
               <span className="text-5xl md:text-7xl font-display tracking-wider text-white">
