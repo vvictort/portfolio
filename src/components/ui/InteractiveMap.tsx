@@ -111,7 +111,8 @@ export function InteractiveMap() {
 
           {nodes.map((n, i) => {
             const a = stops[i], b = stops[i + 1];
-            const flown = i <= activeNodeIndex;
+            const isActive = i === activeNodeIndex;
+            const flown = i < activeNodeIndex;
             return (
               <g key={n.id} className="cursor-pointer" onClick={() => select(i)}>
                 <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="transparent" strokeWidth="24" />
@@ -121,10 +122,13 @@ export function InteractiveMap() {
                   x2={b.x}
                   y2={b.y}
                   strokeLinecap="round"
-                  className="transition-all duration-500"
-                  stroke={flown ? "rgba(255,255,255,0.55)" : "rgba(255,255,255,0.25)"}
-                  strokeWidth={flown ? 1.5 : 1.5}
-                  strokeDasharray={flown ? undefined : "2 7"}
+                  className={cn(
+                    "pointer-events-none transition-[stroke,stroke-width] duration-300",
+                    isActive ? "stroke-primary" : flown ? "stroke-white/30" : "stroke-white/20",
+                  )}
+                  strokeWidth={isActive ? 2 : 1.5}
+                  strokeDasharray={isActive || flown ? undefined : "2 7"}
+                  vectorEffect="non-scaling-stroke"
                 />
               </g>
             );
@@ -223,11 +227,11 @@ export function InteractiveMap() {
             <path
               d="M-28 -18V-28H-18M18 -28H28V-18M28 18V28H18M-18 28H-28V18"
               fill="none"
-              stroke="#facc15"
+              className="stroke-primary"
               strokeWidth="2"
             />
             <g className="hidden md:block">
-              <rect x={-28} y={-58} width={56} height={22} fill="#facc15" />
+              <rect x={-28} y={-58} width={56} height={22} className="fill-primary" />
               <text x={0} y={-42} textAnchor="middle" className="fill-black font-mono text-[16px] tracking-[0.14em]">
                 LOCK
               </text>
@@ -253,7 +257,7 @@ export function InteractiveMap() {
                 </span>
               </div>
               <div className="flex flex-col items-end">
-                <span className="text-xs font-mono text-zinc-400 tracking-[0.14em] uppercase mb-1">En route</span>
+                <span className="text-xs font-mono text-zinc-400 tracking-[0.14em] uppercase mb-1">Flight leg</span>
                 <span className="bg-primary/10 border border-primary/20 px-2.5 py-1 rounded-sm text-primary font-mono text-xs">
                   GATE {activeNode.gate}
                 </span>
@@ -267,9 +271,9 @@ export function InteractiveMap() {
               </div>
               <div className="flex-1 relative h-4 flex items-center">
                 <div className="w-full h-px bg-zinc-700" />
-                <motion.div className="absolute left-0 h-px w-full bg-white/60 origin-left" style={{ scaleX: progress }} />
+                <motion.div className="absolute left-0 h-px w-full bg-primary/70 origin-left" style={{ scaleX: progress }} />
                 <motion.div className="absolute -translate-x-1/2" style={{ left: routeLeft }}>
-                  <Plane className="w-3 h-3 text-white rotate-45" />
+                  <Plane className="w-3 h-3 text-primary rotate-45" />
                 </motion.div>
               </div>
               <div className="flex flex-col items-end">
@@ -306,7 +310,7 @@ export function InteractiveMap() {
                     <span
                       className={cn(
                         "h-1.5 rounded-full transition-all duration-300",
-                        i === activeNodeIndex ? "w-5 bg-white" : "w-1.5 bg-white/20 group-hover/leg:bg-white/40",
+                        i === activeNodeIndex ? "w-5 bg-primary" : "w-1.5 bg-white/20 group-hover/leg:bg-white/40",
                       )}
                     />
                   </button>
