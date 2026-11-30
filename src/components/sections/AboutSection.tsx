@@ -55,9 +55,24 @@ export function AboutSection() {
               <span className="text-zinc-400 font-mono text-xs mt-2 uppercase tracking-[0.14em]">Origin</span>
             </div>
 
-            <div className="flex-1 w-full md:w-auto md:mx-12 flex items-center relative gap-4">
+            <div aria-hidden="true" className="relative isolate flex w-full flex-1 items-center gap-4 md:mx-12 md:w-auto">
+              <img
+                src="/terrain.svg"
+                alt=""
+                className="pointer-events-none absolute bottom-0 left-1/2 -z-10 h-24 w-full max-w-80 -translate-x-1/2 translate-y-1/3 object-cover opacity-70 [mask-image:radial-gradient(ellipse_at_center,#000_12%,transparent_72%)]"
+              />
               <div className="flex-1 border-t border-dashed border-white/20" />
-              <Plane className="w-5 h-5 text-primary rotate-45" aria-hidden="true" />
+              <div className="relative shrink-0">
+                <div className="pointer-events-none absolute bottom-full left-1/2 mb-2 flex w-24 -translate-x-1/2 items-end justify-between md:w-28">
+                  {Array.from({ length: 9 }, (_, i) => (
+                    <span
+                      key={i}
+                      className={`w-px ${i === 4 ? "h-3 bg-primary" : i % 2 === 0 ? "h-2 bg-white/55" : "h-1 bg-white/35"}`}
+                    />
+                  ))}
+                </div>
+                <Plane className="h-5 w-5 rotate-45 text-primary" />
+              </div>
               <div className="flex-1 border-t border-dashed border-white/20" />
             </div>
 
@@ -68,18 +83,9 @@ export function AboutSection() {
               <span className="text-zinc-400 font-mono text-xs mt-2 uppercase tracking-[0.14em]">Destination</span>
             </div>
 
-            <div className="relative isolate flex flex-col items-center justify-center md:pl-8">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -inset-y-2 left-1/2 -z-10 w-48 -translate-x-1/2 md:-right-8 md:left-auto md:w-60 md:translate-x-0">
-                <div className="terrain-accent h-full opacity-80" />
-              </div>
+            <div className="flex flex-col items-center justify-center md:pl-8 relative">
               <span className="text-zinc-400 font-mono text-xs uppercase mb-2 tracking-[0.14em]">Gate</span>
-              <span className="relative text-primary text-5xl md:text-6xl font-display">
-                <span aria-hidden="true" className="absolute -left-2 top-1 size-1.5 border-l border-t border-primary/45" />
-                A1
-                <span aria-hidden="true" className="absolute -right-2 bottom-1 size-1.5 border-b border-r border-primary/45" />
-              </span>
+              <span className="text-primary text-5xl md:text-6xl font-display">A1</span>
               <div className="flex items-center gap-2 mt-3">
                 <span className="text-green-400 font-mono text-xs uppercase tracking-[0.14em]">
                   Boarding
