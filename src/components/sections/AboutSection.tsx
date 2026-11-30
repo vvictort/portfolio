@@ -76,7 +76,7 @@ export function AboutSection() {
 
             <div className="flex flex-col items-center justify-center md:pl-8 relative">
               <span className="text-zinc-400 font-mono text-xs uppercase mb-2 tracking-[0.14em]">Gate</span>
-              <span className="text-primary text-5xl md:text-6xl font-display">A1</span>
+              <span className="font-mono text-5xl font-medium leading-none text-primary md:text-6xl">A1</span>
               <span className="mt-3 inline-flex items-center gap-2 border border-white/15 bg-white/[0.03] px-2 py-1 font-mono text-xs uppercase tracking-[0.14em] text-green-400">
                 <span aria-hidden="true" className="size-1.5 shrink-0 bg-current" />
                 Boarding
