@@ -38,13 +38,13 @@ export function JourneySection() {
   };
 
   return (
-    <div className="w-full max-w-6xl mx-auto px-5 md:px-8 py-28">
+    <div className="w-full max-w-6xl mx-auto px-5 md:px-8">
       <motion.div
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, margin: "-100px" }}
         transition={{ staggerChildren: 0.15 }}
-        className="flex flex-col gap-12">
+        className="flex flex-col gap-8 md:gap-12">
         <div data-scroll-anchor className="flex flex-col gap-2">
           <span className="text-zinc-400 font-mono text-xs tracking-[0.14em] uppercase">GATE B2 / JOURNEY</span>
           <h2 className="text-4xl md:text-6xl font-medium tracking-[-0.04em] leading-[1.05] text-white text-balance">

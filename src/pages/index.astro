@@ -27,28 +27,30 @@ const projects = [...projectsData].sort((a, b) => new Date(b.date).getTime() - n
             </div>
 		</section>
 
-		<section id="about" class="w-full relative">
-			<AboutSection client:load />
-		</section>
+			<div class="flex flex-col gap-20 pt-20 md:gap-28 md:pt-28">
+				<section id="about" class="w-full relative">
+					<AboutSection client:load />
+				</section>
 
-		<section id="journey" class="w-full relative">
-			<JourneySection client:load />
-		</section>
+				<section id="journey" class="w-full relative">
+					<JourneySection client:load />
+				</section>
 
-		<section id="destinations" class="w-full relative">
-			<DestinationsSection client:load projects={projects} />
-		</section>
+				<section id="destinations" class="w-full relative">
+					<DestinationsSection client:load projects={projects} />
+				</section>
 
-		<section id="beyond-code" class="w-full relative">
-			<BeyondCodeSection client:load />
-		</section>
+				<section id="beyond-code" class="w-full relative">
+					<BeyondCodeSection client:load />
+				</section>
 
-		<section id="contact" class="w-full relative">
-			<ContactSection />
-		</section>
+				<section id="contact" class="w-full relative">
+					<ContactSection />
+				</section>
 
-		<section id="arrivals" class="w-full relative">
-			<ArrivalsSection client:load />
-		</section>
+				<section id="arrivals" class="w-full relative">
+					<ArrivalsSection client:load />
+				</section>
+			</div>
 		</main>
 </MainLayout>

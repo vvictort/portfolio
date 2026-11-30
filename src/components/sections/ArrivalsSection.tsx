@@ -62,7 +62,7 @@ export function ArrivalsSection() {
         </motion.div>
       </div>
 
-      <div className="mt-24 md:mt-32 pt-8 pb-8 flex flex-col md:flex-row items-center justify-between border-t border-white/10 text-zinc-400 font-mono text-xs uppercase tracking-[0.14em] gap-4 text-center md:text-left">
+      <div className="mt-20 md:mt-28 pt-8 pb-8 flex flex-col md:flex-row items-center justify-between border-t border-white/10 text-zinc-400 font-mono text-xs uppercase tracking-[0.14em] gap-4 text-center md:text-left">
         <div className="flex items-center gap-2">
           <span className="w-12 border-t border-dashed border-white/25" aria-hidden="true" />
           <Plane className="w-4 h-4 rotate-45 text-primary" aria-hidden="true" /> VICTOR THAI

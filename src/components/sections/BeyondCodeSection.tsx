@@ -6,7 +6,7 @@ import photos from "../../data/photography.json";
 
 export function BeyondCodeSection() {
   return (
-    <div className="w-full max-w-6xl mx-auto px-5 md:px-8 py-28 flex flex-col gap-8">
+    <div className="w-full max-w-6xl mx-auto px-5 md:px-8 flex flex-col gap-8 md:gap-12">
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         whileInView={{ opacity: 1, y: 0 }}
