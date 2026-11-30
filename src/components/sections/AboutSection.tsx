@@ -2,6 +2,13 @@ import React from "react";
 import { Plane } from "lucide-react";
 import { motion } from "framer-motion";
 
+const flightDetails = [
+  ["Passenger", "THAI, VICTOR"],
+  ["Date", "2024-PRESENT"],
+  ["Flight", "VT2026"],
+  ["Seat", "3A"],
+];
+
 export function AboutSection() {
   const containerVars = {
     hidden: { opacity: 0 },
@@ -46,71 +53,62 @@ export function AboutSection() {
         className="flex flex-col gap-8">
         <motion.div
           variants={itemVars}
-          className="w-full bg-[#050505] border border-white/10 rounded-sm flex flex-col p-5 md:p-8 relative overflow-hidden">
-          <div className="flex flex-col md:flex-row items-center justify-between mb-8 relative z-10 gap-8 md:gap-0">
-            <div className="flex flex-col text-center md:text-left">
-              <span className="text-5xl md:text-7xl font-display tracking-wider text-white">
-                YVR
-              </span>
-              <span className="text-zinc-400 font-mono text-xs mt-2 uppercase tracking-[0.14em]">Origin</span>
-            </div>
-
-            <div aria-hidden="true" className="relative isolate flex w-full flex-1 items-center gap-4 md:mx-12 md:w-auto">
-              <img
-                src="/terrain.svg"
-                alt=""
-                className="pointer-events-none absolute bottom-0 left-1/2 -z-10 h-24 w-full max-w-80 -translate-x-1/2 translate-y-1/3 object-cover opacity-70 [mask-image:radial-gradient(ellipse_at_center,#000_12%,transparent_72%)]"
-              />
-              <div className="flex-1 border-t border-dashed border-white/20" />
-              <div className="relative shrink-0">
-                <div className="pointer-events-none absolute bottom-full left-1/2 mb-2 flex w-24 -translate-x-1/2 items-end justify-between md:w-28">
-                  {Array.from({ length: 9 }, (_, i) => (
-                    <span
-                      key={i}
-                      className={`w-px ${i === 4 ? "h-3 bg-primary" : i % 2 === 0 ? "h-2 bg-white/55" : "h-1 bg-white/35"}`}
-                    />
-                  ))}
+          className="grid overflow-hidden rounded-sm border border-white/15 bg-[#050505] md:grid-cols-[minmax(0,1fr)_26%]">
+          <div className="flex min-w-0 flex-col">
+            <div className="flex flex-1 items-center px-5 py-8 sm:px-8 sm:py-10">
+              <div className="grid w-full max-w-lg grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 sm:gap-x-6">
+                <div className="flex flex-col gap-2">
+                  <span className="font-display text-4xl leading-none tracking-wider text-white sm:text-6xl">YVR</span>
+                  <span className="font-mono text-xs uppercase tracking-[0.14em] text-zinc-400">Origin</span>
                 </div>
-                <Plane className="h-5 w-5 rotate-45 text-primary" />
-              </div>
-              <div className="flex-1 border-t border-dashed border-white/20" />
-            </div>
 
-            <div className="flex flex-col text-center md:text-right md:pr-8 md:border-r border-white/10">
-              <span className="text-5xl md:text-7xl font-display tracking-wider text-white">
-                DEV
-              </span>
-              <span className="text-zinc-400 font-mono text-xs mt-2 uppercase tracking-[0.14em]">Destination</span>
-            </div>
+                <div aria-hidden="true" className="flex items-center gap-1.5 sm:gap-3">
+                  <span className="h-px flex-1 bg-primary/55" />
+                  <Plane className="size-4 shrink-0 rotate-45 text-primary sm:size-5" />
+                  <span className="flex-1 border-t border-dashed border-white/40" />
+                </div>
 
-            <div className="flex flex-col items-center justify-center md:pl-8 relative">
-              <span className="text-zinc-400 font-mono text-xs uppercase mb-2 tracking-[0.14em]">Gate</span>
-              <span className="text-primary text-5xl md:text-6xl font-display">A1</span>
-              <div className="flex items-center gap-2 mt-3">
-                <span className="text-green-400 font-mono text-xs uppercase tracking-[0.14em]">
-                  Boarding
-                </span>
+                <div className="flex flex-col items-end gap-2">
+                  <span className="font-display text-4xl leading-none tracking-wider text-white sm:text-6xl">DEV</span>
+                  <span className="font-mono text-xs uppercase tracking-[0.14em] text-zinc-400">Destination</span>
+                </div>
               </div>
             </div>
+
+            <dl className="grid grid-cols-2 gap-px border-t border-white/10 bg-white/10 sm:grid-cols-[1.2fr_1.1fr_1fr_0.7fr]">
+              {flightDetails.map(([label, value]) => (
+                <div key={label} className="flex flex-col gap-1.5 bg-[#050505] px-5 py-3.5 font-mono sm:px-4 sm:first:pl-8">
+                  <dt className="text-xs uppercase tracking-[0.14em] text-zinc-400">{label}</dt>
+                  <dd className="text-sm text-white">{value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 relative z-10 pt-6 border-t border-white/10">
-            <div className="flex flex-col gap-1.5">
-              <span className="text-zinc-400 font-mono text-xs tracking-[0.14em] uppercase">Passenger</span>
-              <span className="font-mono text-sm text-white">THAI, VICTOR</span>
-            </div>
-            <div className="flex flex-col gap-1.5 border-none md:border-solid md:border-l border-white/10 md:pl-8">
-              <span className="text-zinc-400 font-mono text-xs tracking-[0.14em] uppercase">Date</span>
-              <span className="font-mono text-sm text-white">2024-PRESENT</span>
-            </div>
-            <div className="flex flex-col gap-1.5 border-none md:border-solid md:border-l border-white/10 md:pl-8 mt-4 md:mt-0">
-              <span className="text-zinc-400 font-mono text-xs tracking-[0.14em] uppercase">Flight</span>
-              <span className="font-mono text-sm text-white">VT2026</span>
-            </div>
-            <div className="flex flex-col gap-1.5 border-none md:border-solid md:border-l border-white/10 md:pl-8 mt-4 md:mt-0">
-              <span className="text-zinc-400 font-mono text-xs tracking-[0.14em] uppercase">Seat</span>
-              <span className="font-mono text-sm text-white">3A</span>
-            </div>
+          <div className="relative isolate flex min-h-40 flex-col items-center justify-center gap-2.5 border-t border-dashed border-white/30 bg-[#121417] px-5 py-6 md:border-l md:border-t-0">
+            <img
+              src="/terrain.svg"
+              alt=""
+              className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover object-[68%_50%]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,#101113_12%,#10111350_57%,transparent_90%)]"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute left-0 top-0 z-10 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/20 bg-black"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute right-0 top-0 z-10 size-4 translate-x-1/2 -translate-y-1/2 rounded-full border border-white/20 bg-black md:bottom-0 md:left-0 md:right-auto md:top-auto md:-translate-x-1/2 md:translate-y-1/2"
+            />
+            <span className="font-mono text-xs uppercase tracking-[0.18em] text-zinc-200">Gate</span>
+            <span className="font-display text-6xl leading-none text-primary">A1</span>
+            <span className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-green-400">
+              <span aria-hidden="true" className="size-1.5 shrink-0 bg-current" />
+              Boarding
+            </span>
           </div>
         </motion.div>
 
